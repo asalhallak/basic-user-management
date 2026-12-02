@@ -24,7 +24,7 @@
             </td>
         </tr>
         <tr *ngIf="users && users.length === 0">
-            <td colspan="4" class="text-center text-muted">
+            <td colspan="4" class="text-center text-muted" role="status" aria-live="polite" aria-label="No users yet">
                 No users yet. Use <strong>Add User</strong> above to create one.
             </td>
         </tr>
