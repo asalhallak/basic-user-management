@@ -8,7 +8,8 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # ubuntu-latest (26.04) lacks ICU packages .NET Core 3.1 test host expects; 22.04 matches prior CI behavior.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 

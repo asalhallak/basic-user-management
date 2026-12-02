@@ -15,6 +15,10 @@ On every push and pull request to `main`, [`.github/workflows/ci.yml`](../.githu
 
 The workflow uses **.NET SDK 3.1.x** and **Node.js 16** (matching [`.nvmrc`](../.nvmrc)).
 
+### GitHub Actions runner image
+
+CI pins `runs-on: ubuntu-22.04` instead of `ubuntu-latest`. Newer runner images (for example Ubuntu 26.04) can break the .NET Core 3.1 test host with missing ICU libraries even when `dotnet build` succeeds. Pinning the image keeps PR checks stable until the solution targets a supported LTS .NET release.
+
 ### .NET Core 3.1 and OpenSSL on Ubuntu
 
 GitHub Actions runners use Ubuntu 22.04+, which ships OpenSSL 3.x. The .NET Core 3.1 test host still depends on **libssl1.1**, so CI installs it before `dotnet test`:
