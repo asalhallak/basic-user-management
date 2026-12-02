@@ -54,8 +54,8 @@ The dark Bootstrap navbar renders only when `AccountService.isLoggedIn()` is tru
 
 | Link / control | Target | Notes |
 |----------------|--------|-------|
-| Home | `/` | `routerLinkActive` with `exact: true` |
-| Users | `/users` | Lazy-loaded `UsersModule` |
+| Home | `/` | `routerLinkActive` with `exact: true`; `aria-label="Go to home page"` |
+| Users | `/users` | Lazy-loaded `UsersModule`; `aria-label="Go to users list"` |
 | Logout | click handler | `<button type="button">` with `aria-label="Log out"` — calls `AccountService.logout()` (clears `localStorage` and navigates to `/account/login`) |
 
 Login and register pages **do not** show the navbar because `user` is null until after sign-in.
@@ -103,8 +103,8 @@ Post-login landing page declared in `AppModule` (not lazy-loaded).
 | File | Role |
 |------|------|
 | [`home/home.component.ts`](../front-end/src/app/home/home.component.ts) | Reads `accountService.userValue` once in the constructor |
-| [`home/home.component.html`](../front-end/src/app/home/home.component.html) | Greeting and link to `/users` |
-| [`home/home.component.spec.ts`](../front-end/src/app/home/home.component.spec.ts) | Unit tests: session greeting, null session, and manage-users link |
+| [`home/home.component.html`](../front-end/src/app/home/home.component.html) | Greeting and link to `/users` (`aria-label="Go to user management"`) |
+| [`home/home.component.spec.ts`](../front-end/src/app/home/home.component.spec.ts) | Unit tests: session greeting, null session, manage-users link, and link `aria-label` |
 
 ### Home greeting
 

@@ -65,4 +65,13 @@ describe('HomeComponent', () => {
         expect(link).toBeTruthy();
         expect(link.textContent).toContain('Manage Users');
     });
+
+    it('sets aria-label on the manage users link', () => {
+        userValue = { userName: 'admin', token: 'jwt-token' } as User;
+
+        fixture = TestBed.createComponent(HomeComponent);
+        fixture.detectChanges();
+
+        expect(fixture.nativeElement.querySelector('a[aria-label="Go to user management"]')).toBeTruthy();
+    });
 });
