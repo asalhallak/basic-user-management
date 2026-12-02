@@ -6,7 +6,7 @@ Short answers to common setup and behavior questions. For step-by-step setup, se
 
 ### Which Node.js version should I use?
 
-Use **Node.js 16** (see `.nvmrc` and [CI](../.github/workflows/ci.yml)). Angular 11 can fail on Node 17+ with OpenSSL/Webpack errors. Fix: switch to Node 16, or run `NODE_OPTIONS=--openssl-legacy-provider npm run build`. Details: [ci-and-builds.md](ci-and-builds.md).
+Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](../.github/workflows/ci.yml)). Angular 11 can fail on Node 17+ with OpenSSL/Webpack errors. Fix: switch to Node 16, or run `NODE_OPTIONS=--openssl-legacy-provider npm run build`. Details: [ci-and-builds.md](ci-and-builds.md).
 
 ### `make ci` passes but `make verify` fails — why?
 

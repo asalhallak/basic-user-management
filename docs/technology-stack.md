@@ -9,7 +9,7 @@ For setup commands, see [quick-start.md](quick-start.md). For CI build steps and
 | Tool | Version | Where defined |
 |------|---------|---------------|
 | .NET SDK | **3.1.x** | `UserManagementAPI/**/*.csproj` (`netcoreapp3.1`), [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) |
-| Node.js | **16** | [`.nvmrc`](../.nvmrc), CI workflow |
+| Node.js | **16** | [`.nvmrc`](../.nvmrc), [`front-end/package.json`](../front-end/package.json) (`engines.node`), CI workflow |
 | npm | Bundled with Node 16 | Used via `npm ci` / `npm install` in `front-end/` |
 | Docker | Required for SQL Server | [docker-compose.yml](../docker-compose.yml) |
 | dotnet-ef | Global tool (latest compatible) | Installed by `make install-ef` |
