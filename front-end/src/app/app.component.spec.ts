@@ -60,7 +60,8 @@ describe('AppComponent', () => {
         const navbar = fixture.nativeElement.querySelector('nav.navbar');
         expect(navbar).toBeTruthy();
         expect(navbar.getAttribute('aria-label')).toBe('Main navigation');
-        expect(fixture.nativeElement.querySelector('a[routerLink="/users"]')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('a[aria-label="Go to home page"]')).toBeTruthy();
+        expect(fixture.nativeElement.querySelector('a[aria-label="Go to users list"]')).toBeTruthy();
         expect(fixture.nativeElement.querySelector('button[aria-label="Log out"]')).toBeTruthy();
     });
 
