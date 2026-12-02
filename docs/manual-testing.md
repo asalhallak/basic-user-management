@@ -23,6 +23,7 @@ Copy this into your pull request description when you changed runtime behavior:
 - [ ] `make setup` succeeds on a clean database (when migrations or Docker config changed)
 - [ ] `make verify` or `make verify-api` passes (when API, auth, or scripts changed)
 - [ ] Manual UI walkthrough completed (when front-end or auth flow changed)
+- [ ] Accessibility spot checks completed (when templates, labels, or loading states changed — see [section 3.1](#31-accessibility-spot-checks-optional))
 - [ ] README, `docs/`, or CONTRIBUTING updated (when setup or workflow changed)
 
 ## 1. Build verification
@@ -74,6 +75,23 @@ Use this when you touched Angular components, routing, interceptors, or the logi
 
 **Register page note:** `POST /users` requires a JWT. The register form is not public sign-up — log in first. See [README — Authentication vs user data](../README.md#authentication-vs-user-data) and [front-end-login-register.md](front-end-login-register.md#submit-flow).
 
+### 3.1 Accessibility spot checks (optional)
+
+Run these when you change templates, button types, loading spinners, or navigation links. They complement the unit tests that assert `aria-label` and `aria-busy` on key controls — see [front-end-shell.md](front-end-shell.md), [front-end-login-register.md](front-end-login-register.md), and [front-end-users.md](front-end-users.md).
+
+Use browser DevTools → **Accessibility** tree (or VoiceOver/NVDA if available) while logged in:
+
+| Area | What to confirm |
+|------|-----------------|
+| Navbar | `<nav>` is exposed with **Main navigation**; **Home**, **Users**, and **Log out** have distinct accessible names (not only visible text) |
+| Home | **Manage Users** link has an accessible name that mentions user management |
+| Login | During submit, the form is **busy** and the submit control name changes (e.g. signing in); decorative spinner is hidden from the accessibility tree |
+| Register | Same busy/loading pattern as login; **Cancel** link has an accessible name |
+| Users list | Table has a caption; column headers use `scope="col"`; **Add User**, per-row **Edit**, and **Delete** have row-specific labels; delete-in-progress spinner is decorative only |
+| Add / edit user | Address fields are grouped; **Save** and **Cancel** have clear names; busy state during save |
+
+If you add a new primary action button, prefer `<button type="button">` for non-submit actions (delete, log out) so it never acts as an implicit form submit.
+
 ## 4. API spot checks
 
 When you changed controllers, services, or DTOs, exercise endpoints beyond the smoke script:
@@ -113,4 +131,6 @@ Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting)
 - [ci-and-builds.md](ci-and-builds.md) — what CI runs vs local smoke checks
 - [scripts.md](scripts.md) — shell scripts reference and when to use status vs verify
 - [front-end-users.md](front-end-users.md) — Users module list/editor UI walkthrough reference
+- [front-end-shell.md](front-end-shell.md) — navbar and home link accessibility patterns
+- [front-end-login-register.md](front-end-login-register.md) — login/register busy states and link labels
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
