@@ -207,6 +207,23 @@ describe('ListComponent', () => {
         deleteSubject.complete();
     });
 
+    it('marks the delete spinner as aria-hidden while delete is in flight', () => {
+        const deleteSubject = new Subject<void>();
+        accountServiceSpy.getAll.and.returnValue(of(sampleUsers.map(user => ({ ...user }))));
+        accountServiceSpy.delete.and.returnValue(deleteSubject.asObservable());
+
+        fixture.detectChanges();
+        component.deleteUser('1');
+        fixture.detectChanges();
+
+        const compiled = fixture.nativeElement as HTMLElement;
+        const spinner = compiled.querySelector('.btn-delete-user .spinner-border-sm');
+        expect(spinner?.getAttribute('aria-hidden')).toBe('true');
+
+        deleteSubject.next();
+        deleteSubject.complete();
+    });
+
     it('does nothing when delete is called before users load', () => {
         accountServiceSpy.getAll.and.returnValue(of(sampleUsers));
 
