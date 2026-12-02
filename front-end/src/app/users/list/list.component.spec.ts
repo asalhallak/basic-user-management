@@ -127,12 +127,14 @@ describe('ListComponent', () => {
         expect(compiled.querySelector('.spinner-border-lg')).toBeTruthy();
         expect(loadingCell?.getAttribute('aria-label')).toBe('Loading users');
         expect(loadingCell?.getAttribute('aria-live')).toBe('polite');
+        expect(compiled.querySelector('table')?.getAttribute('aria-busy')).toBe('true');
 
         getAllSubject.next(sampleUsers);
         getAllSubject.complete();
         fixture.detectChanges();
 
         expect(compiled.querySelector('.spinner-border-lg')).toBeFalsy();
+        expect(compiled.querySelector('table')?.hasAttribute('aria-busy')).toBe(false);
         expect(component.users.length).toBe(2);
     });
 
