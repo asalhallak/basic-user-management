@@ -110,6 +110,9 @@ describe('ListComponent', () => {
 
         const compiled = fixture.nativeElement as HTMLElement;
         expect(compiled.textContent).toContain('No users yet');
+        const emptyCell = compiled.querySelector('[role="status"][aria-label="No users yet"]');
+        expect(emptyCell).toBeTruthy();
+        expect(emptyCell?.getAttribute('aria-live')).toBe('polite');
     });
 
     it('shows a loading spinner with status semantics while users are loading', () => {
