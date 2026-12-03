@@ -71,6 +71,18 @@ describe('AppComponent', () => {
 
         const main = fixture.nativeElement.querySelector('.app-container[role="main"]');
         expect(main).toBeTruthy();
+        expect(main.id).toBe('main-content');
+    });
+
+    it('provides a skip link that targets the main content landmark', () => {
+        fixture = TestBed.createComponent(AppComponent);
+        fixture.detectChanges();
+
+        const skip = fixture.nativeElement.querySelector('a[href="#main-content"]');
+        expect(skip).toBeTruthy();
+        expect(skip.textContent.trim()).toBe('Skip to main content');
+        expect(skip.classList.contains('sr-only')).toBe(true);
+        expect(skip.classList.contains('sr-only-focusable')).toBe(true);
     });
 
     it('hides the navbar when logged out', () => {

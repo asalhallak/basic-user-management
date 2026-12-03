@@ -84,7 +84,7 @@ Use browser DevTools → **Accessibility** tree (or VoiceOver/NVDA if available)
 | Area | What to confirm |
 |------|-----------------|
 | Navbar | `<nav>` is exposed with **Main navigation**; **Home**, **Users**, and **Log out** have distinct accessible names (not only visible text) |
-| App shell | Primary content is inside a **main** landmark (`.app-container` with `role="main"`) below the navbar |
+| App shell | **Skip to main content** link is the first focusable control and moves focus to `#main-content`; primary content is inside a **main** landmark (`.app-container` with `role="main"`) below the navbar |
 | Home | **Manage Users** link has an accessible name that mentions user management |
 | Login | During submit, the form is **busy** and the submit control name changes (e.g. signing in); decorative spinner is hidden from the accessibility tree |
 | Register | Same busy/loading pattern as login; **Cancel** link has an accessible name |
