@@ -66,7 +66,7 @@ Login and register pages **do not** show the navbar because `user` is null until
 
 ### Main content landmark
 
-The root `.app-container` wrapper uses `role="main"` so assistive tech can jump to primary page content (home, users, or auth routes rendered in the nested `router-outlet`). The navbar remains a separate `<nav aria-label="Main navigation">` region above this landmark.
+The root `.app-container` wrapper uses `id="main-content"` and `role="main"` so assistive tech can jump to primary page content (home, users, or auth routes rendered in the nested `router-outlet`). A Bootstrap **skip link** (`sr-only sr-only-focusable`, `href="#main-content"`) appears at the top of the document so keyboard users can bypass the navbar and move focus directly into the main region. The navbar remains a separate `<nav aria-label="Main navigation">` region above this landmark.
 
 ### Session subscription
 

@@ -1,3 +1,5 @@
+<a class="sr-only sr-only-focusable" href="#main-content">Skip to main content</a>
+
 <!-- nav -->
 <nav class="navbar navbar-expand navbar-dark bg-dark" *ngIf="isLoggedIn" aria-label="Main navigation">
     <div class="navbar-nav">
@@ -8,7 +10,7 @@
 </nav>
 
 <!-- main app container -->
-<div class="app-container" role="main" [ngClass]="{ 'bg-light': isLoggedIn }">
+<div id="main-content" class="app-container" role="main" [ngClass]="{ 'bg-light': isLoggedIn }">
     <alert></alert>
     <router-outlet></router-outlet>
 </div>
