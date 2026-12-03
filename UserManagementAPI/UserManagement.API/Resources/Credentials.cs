@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
+using UserManagementAPI.Helpers;
 
 namespace UserManagementAPI.Resources
 {
@@ -15,6 +16,7 @@ namespace UserManagementAPI.Resources
         [JsonProperty("userName")]
         [Required]
         [MinLength(1)]
+        [NotWhiteSpace]
         public string UserName { get; set; }
 
         /// <summary>
@@ -23,6 +25,7 @@ namespace UserManagementAPI.Resources
         [JsonProperty("password")]
         [Required]
         [MinLength(1)]
+        [NotWhiteSpace]
         public string Password { get; set; }
     }
 }

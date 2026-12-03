@@ -85,6 +85,30 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task Login_WhitespaceOnlyUserName_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = "   ",
+                Password = "123456789"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_WhitespaceOnlyPassword_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = "admin",
+                Password = "   "
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task Login_MissingPasswordField_ReturnsBadRequest()
         {
             var content = new StringContent(
@@ -133,6 +157,36 @@ namespace UserManagementAPI.Tests
             {
                 LoginName = "valid-login",
                 DisplayName = ""
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WhitespaceOnlyLoginName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "  ",
+                DisplayName = "Whitespace Login Name"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WhitespaceOnlyDisplayName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "whitespace-displayname",
+                DisplayName = "\t"
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -209,6 +263,52 @@ namespace UserManagementAPI.Tests
             {
                 LoginName = "update-empty-displayname",
                 DisplayName = ""
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WhitespaceOnlyLoginName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-whitespace-loginname",
+                DisplayName = "Update Whitespace Login Name"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = " ",
+                DisplayName = "Still Has Display Name"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WhitespaceOnlyDisplayName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-whitespace-displayname",
+                DisplayName = "Update Whitespace Display Name"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-whitespace-displayname",
+                DisplayName = "  "
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
