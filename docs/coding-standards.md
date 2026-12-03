@@ -20,6 +20,18 @@ The root [`.editorconfig`](../.editorconfig) file is the source of truth. Most e
 
 **Shell scripts:** Keep the shebang on line 1 (`#!/usr/bin/env bash`) and use LF endings (enforced by `.gitattributes`).
 
+## API input validation
+
+DTO properties that must be present and non-blank use data annotations in this order:
+
+1. `[Required]` — rejects a missing JSON property (`null` after model binding).
+2. `[MinLength(1)]` — rejects an empty string (`""`).
+3. `[NotWhiteSpace]` — custom validator in `UserManagement.API/Helpers/NotWhiteSpaceAttribute.cs` that rejects whitespace-only strings (for example `"   "` or `"\t"`).
+
+`NotWhiteSpaceAttribute` intentionally returns `true` for `null` so `[Required]` owns the missing-field error. Pair it with `[Required]` on every string that must not be blank. It is used on `Credentials` and `UserResource` today; see [api-resources.md](api-resources.md) and [api-errors.md](api-errors.md).
+
+Unit tests: `UserManagementAPI/UserManagement.API.Tests/NotWhiteSpaceAttributeTests.cs`.
+
 ## Git line endings
 
 [`.gitattributes`](../.gitattributes) normalizes line endings on checkout and commit:
