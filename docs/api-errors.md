@@ -66,6 +66,6 @@ In **non-Development** environments, unhandled exceptions return a generic `500`
 ## Related docs
 
 - [api-responses.md](api-responses.md) — success response JSON
-- [api-examples.http](api-examples.http) — includes invalid-login and missing-token examples
+- [api-examples.http](api-examples.http) — includes invalid-login, missing-field `400` cases, and missing-token examples
 - [code-map.md](code-map.md) — where to change `UsersController` and `UsersService`
 - [README — HTTP status codes](../README.md#http-status-codes)

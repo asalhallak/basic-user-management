@@ -154,6 +154,44 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_MissingLoginNameField_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var content = new StringContent(
+                "{\"displayName\":\"Missing Login Name Field\"}",
+                Encoding.UTF8,
+                "application/json");
+            var response = await authedClient.PostAsync("/api/v1/users", content);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_EmptyLoginName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-empty-loginname",
+                DisplayName = "Update Empty Login Name"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "",
+                DisplayName = "Still Has Display Name"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();
@@ -220,6 +258,13 @@ namespace UserManagementAPI.Tests
             var json = JsonConvert.SerializeObject(payload);
             var content = new StringContent(json, Encoding.UTF8, "application/json");
             return client.PostAsync(url, content);
+        }
+
+        private static Task<HttpResponseMessage> PutJsonAsync<T>(HttpClient client, string url, T payload)
+        {
+            var json = JsonConvert.SerializeObject(payload);
+            var content = new StringContent(json, Encoding.UTF8, "application/json");
+            return client.PutAsync(url, content);
         }
 
         private static async Task<T> ReadJsonAsync<T>(HttpResponseMessage response)

@@ -111,6 +111,25 @@ Content-Type: application/json
   "loginName": "missing-display-name-example"
 }
 
+### Create user with missing loginName field (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "displayName": "Missing Login Name Example"
+}
+
+### Update user with empty loginName (expect 400; replace id with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "",
+  "displayName": "Empty Login Name On Update"
+}
+
 ### Users endpoint without a token (expect 401)
 GET {{baseUrl}}/users
 
