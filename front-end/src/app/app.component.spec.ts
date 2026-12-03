@@ -65,6 +65,14 @@ describe('AppComponent', () => {
         expect(fixture.nativeElement.querySelector('button[aria-label="Log out"]')).toBeTruthy();
     });
 
+    it('exposes a main landmark for primary page content', () => {
+        fixture = TestBed.createComponent(AppComponent);
+        fixture.detectChanges();
+
+        const main = fixture.nativeElement.querySelector('.app-container[role="main"]');
+        expect(main).toBeTruthy();
+    });
+
     it('hides the navbar when logged out', () => {
         userSubject.next(null);
 

@@ -64,6 +64,10 @@ Login and register pages **do not** show the navbar because `user` is null until
 
 `<alert></alert>` sits above the root `router-outlet`. All `AlertService` messages render here, including login/register feedback from nested routes. See [front-end-alerts.md](front-end-alerts.md).
 
+### Main content landmark
+
+The root `.app-container` wrapper uses `role="main"` so assistive tech can jump to primary page content (home, users, or auth routes rendered in the nested `router-outlet`). The navbar remains a separate `<nav aria-label="Main navigation">` region above this landmark.
+
 ### Session subscription
 
 `AppComponent` mirrors the logged-in user for template binding:
