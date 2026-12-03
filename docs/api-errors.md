@@ -9,7 +9,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 | Situation | Status | Body | Notes |
 |-----------|--------|------|-------|
 | Valid credentials | `200` | `{ userName, token }` | See [api-responses.md](api-responses.md) |
-| Missing or empty `userName` / `password` | `400` | validation problem details | `[Required]` on `Credentials`; automatic `[ApiController]` validation |
+| Missing or empty `userName` / `password` | `400` | validation problem details | `[Required]` and `[MinLength(1)]` on `Credentials`; automatic `[ApiController]` validation |
 | Wrong username or password | `401` | empty | `AuthService.Login` returns `null`; controller responds with `Unauthorized()` |
 | Missing `Authorization` on a protected route | `401` | empty | JWT middleware rejects the request |
 | Expired or malformed JWT | `401` | empty | Re-login via `POST /auth/login` |
@@ -34,7 +34,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 |-----------|----------------|--------------|
 | `POST /users` with a duplicate `loginName` | `409` | `{ "message": "A user with this loginName already exists." }` |
 | `PUT /users/{id}` with a `loginName` already used by another user | `409` | Same message as duplicate `POST` |
-| `POST /users` with `loginName: null` | `200` or `500` | Multiple `null` values are allowed by the filtered unique index |
+| `POST /users` with `loginName: null` or empty | `400` | `[Required]` and `[MinLength(1)]` on `UserResource`; no row is created |
 
 The controller checks for an existing `loginName` before insert or update via `UsersService.LoginNameExists`.
 
