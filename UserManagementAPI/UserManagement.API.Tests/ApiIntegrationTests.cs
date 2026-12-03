@@ -33,6 +33,16 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUsers_WithInvalidBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await authedClient.GetAsync("/api/v1/users");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task Login_ValidCredentials_ReturnsToken()
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
