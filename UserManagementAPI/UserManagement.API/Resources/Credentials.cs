@@ -14,6 +14,7 @@ namespace UserManagementAPI.Resources
         /// </summary>
         [JsonProperty("userName")]
         [Required]
+        [MinLength(1)]
         public string UserName { get; set; }
 
         /// <summary>
@@ -21,6 +22,7 @@ namespace UserManagementAPI.Resources
         /// </summary>
         [JsonProperty("password")]
         [Required]
+        [MinLength(1)]
         public string Password { get; set; }
     }
 }
