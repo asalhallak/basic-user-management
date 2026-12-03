@@ -101,6 +101,10 @@ When a logged-in session receives `401` or `403`, `ErrorInterceptor` calls `logo
 
 `Users.LoginName` has a unique database constraint. Duplicate create or update requests return `409 Conflict` with a clear message. See [api-errors.md](api-errors.md).
 
+### Why does login or user create/update return `400` for whitespace-only strings?
+
+Required string fields are validated with `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `Credentials` (login) and `UserResource` (user CRUD). Values such as `"   "` or `"\t"` fail before business logic runs, with ASP.NET Core validation problem details in the response body. Trim inputs on the client or send non-blank strings. Reproduce with the `400` examples in [`api-examples.http`](api-examples.http). See [api-errors.md](api-errors.md), [coding-standards.md](coding-standards.md#api-input-validation), and [glossary.md](glossary.md).
+
 ## Front-end behavior
 
 ### Why does delete ask for confirmation in the browser?

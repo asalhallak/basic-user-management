@@ -24,6 +24,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`loginName`** | Unique identifier for a user **record** in the database and API (`UserResource`). Not the same as the hardcoded login username. |
 | **`displayName`** | Human-readable name shown in the user list and editor. |
 | **UserResource** | API DTO in `Resources/UserResource.cs`—the JSON shape returned and accepted by user endpoints. See [api-resources.md](api-resources.md). |
+| **NotWhiteSpace** | Custom validation attribute (`Helpers/NotWhiteSpaceAttribute.cs`) paired with `[Required]` and `[MinLength(1)]` on `Credentials` and `UserResource`. Rejects whitespace-only strings (`"   "`, `"\t"`) with `400 Bad Request` before controller logic runs. See [coding-standards.md](coding-standards.md#api-input-validation) and [faq.md](faq.md). |
 | **AddressResource** | Nested address object on create/update user requests. See [api-resources.md](api-resources.md). |
 | **Entity** | Domain model class in `UserManagement.Domain/Entities/` (e.g. `User`, `Address`). Mapped to database tables by EF Core. See [domain-model.md](domain-model.md) for field mapping. |
 | **Migration** | EF Core schema change file under `Migrations/`. Applied with `make migrate` or `dotnet ef database update`. |
