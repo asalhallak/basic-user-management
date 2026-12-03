@@ -39,7 +39,19 @@ Login credentials are hardcoded in `AuthService` for local development (`admin` 
 2. **`AuthService.Login`** (`Services/AuthService.cs`) compares credentials against the hardcoded values. On success it builds a `Claims` DTO and calls `JwtHelper.GenerateToken`.
 3. **`JwtHelper.GenerateToken`** (`Helpers/JwtHelper.cs`) signs a JWT and returns the string. The `Claims` object is serialized as `{ "userName": "...", "token": "..." }` for the HTTP response.
 
-Missing or empty `userName` / `password` return `400 Bad Request` with validation problem details (`[Required]` and `[MinLength(1)]` on `Credentials`). Invalid credentials return `401 Unauthorized` with an empty body. Example response shapes are in [api-responses.md](api-responses.md).
+Missing, empty, or whitespace-only `userName` / `password` return `400 Bad Request` with validation problem details (`[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `Credentials` in `Resources/Credentials.cs`). Invalid credentials return `401 Unauthorized` with an empty body. Example response shapes are in [api-responses.md](api-responses.md). Reproduce whitespace cases with the login `400` requests in [`api-examples.http`](api-examples.http).
+
+### Login field validation
+
+`Credentials` uses the same three-attribute pattern as `UserResource` (see [api-resources.md](api-resources.md)):
+
+| Annotation | Purpose |
+|------------|---------|
+| `[Required]` | Rejects a missing JSON property (`null` after model binding) |
+| `[MinLength(1)]` | Rejects empty strings (`""`) |
+| `[NotWhiteSpace]` | Rejects whitespace-only values (`"   "`, `"\t"`); see `Helpers/NotWhiteSpaceAttribute.cs` and [coding-standards.md](coding-standards.md#api-input-validation) |
+
+ASP.NET Core `[ApiController]` validation runs before `AuthService.Login` is called, so whitespace-only credentials never reach the hardcoded credential check.
 
 ### Request and response DTOs
 
@@ -122,7 +134,7 @@ For environment overrides and deployment guidance, see [environment-variables.md
 | Change token lifetime, claims, or signing | `Helpers/JwtHelper.cs` |
 | Change validation rules (issuer, audience, HTTPS) | `Startup.cs` — `AddJwtBearer` block |
 | Add or remove protected endpoints | Controller `[Authorize]` attributes in `Controllers/V1/` |
-| Change login request/response JSON shape | `Resources/Credentials.cs`, `Resources/Claim.cs` |
+| Change login request/response JSON shape or login validation | `Resources/Credentials.cs`, `Resources/Claim.cs`, `Helpers/NotWhiteSpaceAttribute.cs` |
 
 See also [code-map.md](code-map.md) and [improvement-ideas.md](improvement-ideas.md) for hardening suggestions (refresh tokens, shorter TTL, ASP.NET Identity).
 
