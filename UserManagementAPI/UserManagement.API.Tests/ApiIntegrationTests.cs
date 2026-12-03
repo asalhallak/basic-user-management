@@ -97,6 +97,18 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task Login_MissingUserNameField_ReturnsBadRequest()
+        {
+            var content = new StringContent(
+                "{\"password\":\"123456789\"}",
+                Encoding.UTF8,
+                "application/json");
+            var response = await _client.PostAsync("/api/v1/auth/login", content);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_EmptyLoginName_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();
@@ -122,6 +134,21 @@ namespace UserManagementAPI.Tests
                 LoginName = "valid-login",
                 DisplayName = ""
             });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_MissingDisplayNameField_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var content = new StringContent(
+                "{\"loginName\":\"missing-display-name-field\"}",
+                Encoding.UTF8,
+                "application/json");
+            var response = await authedClient.PostAsync("/api/v1/users", content);
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
         }

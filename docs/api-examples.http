@@ -84,6 +84,33 @@ Content-Type: application/json
   "userName": "{{userName}}"
 }
 
+### Login with missing userName field (expect 400)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "password": "{{password}}"
+}
+
+### Create user with empty loginName (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "",
+  "displayName": "Empty Login Name"
+}
+
+### Create user with missing displayName field (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "missing-display-name-example"
+}
+
 ### Users endpoint without a token (expect 401)
 GET {{baseUrl}}/users
 
