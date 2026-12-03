@@ -87,7 +87,7 @@ Use browser DevTools → **Accessibility** tree (or VoiceOver/NVDA if available)
 | Home | **Manage Users** link has an accessible name that mentions user management |
 | Login | During submit, the form is **busy** and the submit control name changes (e.g. signing in); decorative spinner is hidden from the accessibility tree |
 | Register | Same busy/loading pattern as login; **Cancel** link has an accessible name |
-| Users list | Table has a caption; column headers use `scope="col"`; **Add User**, per-row **Edit**, and **Delete** have row-specific labels; delete-in-progress spinner is decorative only; after login with no rows, the empty-state message is announced (`role="status"`, `aria-live="polite"`) |
+| Users list | Table has a caption; column headers use `scope="col"`; while the list is loading, the table is **busy** and the loading row is announced (`role="status"`, `aria-live="polite"`); **Add User**, per-row **Edit**, and **Delete** have row-specific labels; delete-in-progress spinner is decorative only; after login with no rows, the empty-state message is announced (`role="status"`, `aria-live="polite"`) |
 | Add / edit user | Address fields are grouped; **Save** and **Cancel** have clear names; busy state during save |
 
 If you add a new primary action button, prefer `<button type="button">` for non-submit actions (delete, log out) so it never acts as an implicit form submit.
