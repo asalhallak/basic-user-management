@@ -100,7 +100,7 @@ When you changed controllers, services, or DTOs, exercise endpoints beyond the s
 - **REST Client:** Follow [rest-client-guide.md](rest-client-guide.md), then send requests from [api-examples.http](api-examples.http).
 - **curl:** `TOKEN=$(make token)` then use the examples in [README — Try it with curl](../README.md#try-it-with-curl).
 - **Response shapes:** Compare bodies against [api-responses.md](api-responses.md).
-- **Edge cases:** Try invalid login, missing JWT, and duplicate `loginName` per [api-errors.md](api-errors.md).
+- **Edge cases:** Try invalid login, missing JWT, forged bearer token, and duplicate `loginName` per [api-errors.md](api-errors.md). Missing and invalid JWT on `GET /users` are also covered by `ApiIntegrationTests` in CI.
 
 ## 5. Database changes
 
