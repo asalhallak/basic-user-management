@@ -192,6 +192,75 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task UpdateUser_EmptyDisplayName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-empty-displayname",
+                DisplayName = "Update Empty Display Name"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-empty-displayname",
+                DisplayName = ""
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_MissingDisplayNameField_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-missing-displayname-field",
+                DisplayName = "Update Missing Display Name Field"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var content = new StringContent(
+                "{\"loginName\":\"update-missing-displayname-field\"}",
+                Encoding.UTF8,
+                "application/json");
+            var updateResponse = await authedClient.PutAsync($"/api/v1/users/{created.Id}", content);
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_MissingLoginNameField_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-missing-loginname-field",
+                DisplayName = "Update Missing Login Name Field"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var content = new StringContent(
+                "{\"displayName\":\"Only Display Name On Update\"}",
+                Encoding.UTF8,
+                "application/json");
+            var updateResponse = await authedClient.PutAsync($"/api/v1/users/{created.Id}", content);
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();
