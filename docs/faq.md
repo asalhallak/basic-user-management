@@ -85,6 +85,10 @@ When you open a protected route (for example `/users` or `/users/add`) without a
 
 That is expected. Protected routes require `Authorization: Bearer <token>`. A `401` without a token means the API is up and JWT protection is working. Log in via `POST /api/v1/auth/login` or run `make token`.
 
+### Why does `GET /api/v1/users` return `401` when I send `Authorization: Bearer`?
+
+The header must carry a **valid** JWT, not merely the `Bearer` scheme. The API returns `401` when the token is malformed, signed with the wrong key, or past its `exp` claim (default lifetime is seven days — see `JwtHelper.cs`). Paste an arbitrary string or an old token from a previous clone and you will see the same behavior as a missing header. Integration tests cover missing, invalid, and expired bearer values in `ApiIntegrationTests.cs`; try the invalid-token request in [`api-examples.http`](api-examples.http). Log in again via `POST /api/v1/auth/login` or run `make token` to obtain a fresh token.
+
 ### Why can I open protected pages but API calls fail with "session expired"?
 
 `AccountService.isLoggedIn()` only checks that `localStorage.user.token` is a **non-empty string**. It does **not** decode the JWT or validate expiry. `AuthGuard` and `JwtInterceptor` use the same rule, so an expired token still unlocks routes and attaches the `Authorization` header until the API rejects it.

@@ -1,8 +1,12 @@
+using System;
+using System.IdentityModel.Tokens.Jwt;
 using System.Net;
 using System.Net.Http;
 using System.Net.Http.Headers;
+using System.Security.Claims;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Newtonsoft.Json;
 using UserManagementAPI.Resources;
@@ -36,6 +40,17 @@ namespace UserManagementAPI.Tests
         public async Task GetUsers_WithInvalidBearerToken_ReturnsUnauthorized()
         {
             using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await authedClient.GetAsync("/api/v1/users");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetUsers_WithExpiredBearerToken_ReturnsUnauthorized()
+        {
+            var expiredToken = CreateExpiredToken("admin");
+            using var authedClient = CreateAuthedClient(expiredToken);
 
             var response = await authedClient.GetAsync("/api/v1/users");
 
@@ -427,6 +442,34 @@ namespace UserManagementAPI.Tests
             });
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
             return client;
+        }
+
+        /// <summary>
+        /// Builds a JWT that is already past its <c>exp</c> claim, signed with the same
+        /// secret as <see cref="ApiWebApplicationFactory"/> so only expiry causes rejection.
+        /// </summary>
+        private static string CreateExpiredToken(string userName)
+        {
+            const string testJwtSecret = "integration-test-jwt-secret-key-min-32-chars";
+            var key = Encoding.ASCII.GetBytes(testJwtSecret);
+            var tokenHandler = new JwtSecurityTokenHandler();
+            var notBefore = DateTime.UtcNow.AddDays(-2);
+            var expires = DateTime.UtcNow.AddDays(-1);
+            var tokenDescriptor = new SecurityTokenDescriptor
+            {
+                Subject = new ClaimsIdentity(new[]
+                {
+                    new Claim(ClaimTypes.Name, userName)
+                }),
+                NotBefore = notBefore,
+                Expires = expires,
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
+                    SecurityAlgorithms.HmacSha256Signature)
+            };
+
+            var token = tokenHandler.CreateToken(tokenDescriptor);
+            return tokenHandler.WriteToken(token);
         }
 
         private Task<HttpResponseMessage> PostJsonAsync<T>(string url, T payload) =>
