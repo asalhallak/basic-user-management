@@ -97,6 +97,36 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_EmptyLoginName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "",
+                DisplayName = "No Login Name"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_EmptyDisplayName_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "valid-login",
+                DisplayName = ""
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();

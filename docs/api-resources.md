@@ -69,8 +69,8 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | JSON property | C# property | Type | Create (`POST`) | Update (`PUT`) | Response (`GET`) |
 |---------------|-------------|------|-----------------|----------------|------------------|
 | `id` | `Id` | int | Omit (server assigns) | Set in URL path; controller overwrites body `id` | Always present |
-| `loginName` | `LoginName` | string | Required for meaningful create | Can change (unique constraint) | Present |
-| `displayName` | `DisplayName` | string | Send explicitly | Send fields to update | Present |
+| `loginName` | `LoginName` | string | **Required** (non-empty) for meaningful create | Can change (unique constraint) | Present |
+| `displayName` | `DisplayName` | string | **Required** (non-empty) | Send fields to update | Present |
 | `dateOfBirth` | `DateOfBirth` | datetime (ISO 8601) | Send explicitly | Send fields to update | Present |
 | `country` | `Country` | string | User-level country (separate from address) | Same | Present |
 | `address` | `Address` | `AddressResource` | Optional nested object | Optional nested object | Present when linked |
@@ -78,7 +78,7 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | `salary` | `Salary` | float | Send explicitly | Send fields to update | Present |
 | `profilePictureUrl` | `ProfilePictureUrl` | string | Optional | Optional | Present (may be null) |
 
-`loginName` and `displayName` are marked `[Required]` on `UserResource`. Missing or empty values on `POST` or `PUT` return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
+`loginName` and `displayName` are marked `[Required]` and `[MinLength(1)]` on `UserResource` (same pattern as `Credentials`). Missing or empty values on `POST` or `PUT` return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
 
 **Example create body:**
 

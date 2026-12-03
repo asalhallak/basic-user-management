@@ -40,7 +40,7 @@ The controller checks for an existing `loginName` before insert or update via `U
 
 ## Malformed or incomplete JSON
 
-`UserResource` requires `loginName` and `displayName` on `POST /users` and `PUT /users/{id}`. When either is missing or empty, ASP.NET Core returns `400 Bad Request` with a validation problem details body (automatic `[ApiController]` behavior).
+`UserResource` requires `loginName` and `displayName` on `POST /users` and `PUT /users/{id}`. When either is missing or empty, ASP.NET Core returns `400 Bad Request` with a validation problem details body (`[Required]` and `[MinLength(1)]`; automatic `[ApiController]` validation).
 
 Other fields still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). Additional validation (for example on nested `address` or numeric ranges) is not implemented yet — see [improvement-ideas.md](improvement-ideas.md).
 
