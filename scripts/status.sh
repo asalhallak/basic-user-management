@@ -17,6 +17,10 @@ Environment variables:
   FRONTEND_URL  Angular dev server (default: http://localhost:4200)
 
 Also available as: make status
+
+After fixing anything that shows stopped or not reachable, run:
+  make verify        # full stack smoke test (fails on error)
+  make verify-api    # API-only (SKIP_FRONTEND=1; no Angular dev server)
 EOF
 }
 
@@ -67,4 +71,4 @@ else
 fi
 
 echo ""
-echo "Run make verify for smoke checks that fail when something is wrong."
+echo "Next: make verify (full stack) or make verify-api (API-only) for smoke checks that fail on error."
