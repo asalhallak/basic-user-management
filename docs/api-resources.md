@@ -39,8 +39,8 @@ Controllers bind JSON to these types via ASP.NET Core model binding. Outbound se
 
 | JSON property | C# property | Type | Notes |
 |---------------|-------------|------|-------|
-| `userName` | `UserName` | string | **Required** (non-empty); hardcoded login is `admin`; not the same as user-record `loginName` |
-| `password` | `Password` | string | **Required** (non-empty); hardcoded development password |
+| `userName` | `UserName` | string | **Required** (non-empty, non-whitespace); hardcoded login is `admin`; not the same as user-record `loginName` |
+| `password` | `Password` | string | **Required** (non-empty, non-whitespace); hardcoded development password |
 
 The Angular app sends `{ userName, password }` from `AccountService.login()`, matching the API contract. See [front-end-models.md](front-end-models.md).
 
@@ -78,7 +78,7 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | `salary` | `Salary` | float | Send explicitly | Send fields to update | Present |
 | `profilePictureUrl` | `ProfilePictureUrl` | string | Optional | Optional | Present (may be null) |
 
-`loginName` and `displayName` are marked `[Required]` and `[MinLength(1)]` on `UserResource` (same pattern as `Credentials`). Missing or empty values on `POST` or `PUT` return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
+`loginName` and `displayName` are marked `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource` (same pattern as `Credentials`). Missing, empty, or whitespace-only values on `POST` or `PUT` return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
 
 **Example create body:**
 

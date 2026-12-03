@@ -9,7 +9,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 | Situation | Status | Body | Notes |
 |-----------|--------|------|-------|
 | Valid credentials | `200` | `{ userName, token }` | See [api-responses.md](api-responses.md) |
-| Missing or empty `userName` / `password` | `400` | validation problem details | `[Required]` and `[MinLength(1)]` on `Credentials`; automatic `[ApiController]` validation |
+| Missing, empty, or whitespace-only `userName` / `password` | `400` | validation problem details | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `Credentials`; automatic `[ApiController]` validation |
 | Wrong username or password | `401` | empty | `AuthService.Login` returns `null`; controller responds with `Unauthorized()` |
 | Missing `Authorization` on a protected route | `401` | empty | JWT middleware rejects the request |
 | Expired or malformed JWT | `401` | empty | Re-login via `POST /auth/login` |
@@ -34,13 +34,13 @@ This sample API intentionally keeps validation and error handling minimal. The t
 |-----------|----------------|--------------|
 | `POST /users` with a duplicate `loginName` | `409` | `{ "message": "A user with this loginName already exists." }` |
 | `PUT /users/{id}` with a `loginName` already used by another user | `409` | Same message as duplicate `POST` |
-| `POST /users` with `loginName: null` or empty | `400` | `[Required]` and `[MinLength(1)]` on `UserResource`; no row is created |
+| `POST /users` with `loginName` / `displayName` null, empty, or whitespace-only | `400` | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource`; no row is created |
 
 The controller checks for an existing `loginName` before insert or update via `UsersService.LoginNameExists`.
 
 ## Malformed or incomplete JSON
 
-`UserResource` requires `loginName` and `displayName` on `POST /users` and `PUT /users/{id}`. When either is missing or empty, ASP.NET Core returns `400 Bad Request` with a validation problem details body (`[Required]` and `[MinLength(1)]`; automatic `[ApiController]` validation).
+`UserResource` requires `loginName` and `displayName` on `POST /users` and `PUT /users/{id}`. When either is missing, empty, or whitespace-only, ASP.NET Core returns `400 Bad Request` with a validation problem details body (`[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]`; automatic `[ApiController]` validation).
 
 Other fields still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). Additional validation (for example on nested `address` or numeric ranges) is not implemented yet — see [improvement-ideas.md](improvement-ideas.md).
 
@@ -55,10 +55,10 @@ In **non-Development** environments, unhandled exceptions return a generic `500`
 | Symptom | Likely cause | What to try |
 |---------|--------------|-------------|
 | `401` on every `/users` call | Missing, expired, or wrong JWT | `make token` or log in again |
-| `400 Bad Request` on login | Missing or empty `userName` / `password` | Send both fields in the JSON body |
+| `400 Bad Request` on login | Missing, empty, or whitespace-only `userName` / `password` | Send both fields with non-blank values in the JSON body |
 | `500` on `POST /users` | Unexpected server error (not a duplicate `loginName`) | Check API logs; duplicates now return `409` |
 | `409 Conflict` on `POST` or `PUT /users` | Duplicate `loginName` | Use a unique `loginName` or update the existing user |
-| `400 Bad Request` on `POST` or `PUT /users` | Missing or empty `loginName` / `displayName` | Include both fields in the JSON body |
+| `400 Bad Request` on `POST` or `PUT /users` | Missing, empty, or whitespace-only `loginName` / `displayName` | Include both fields with non-blank values in the JSON body |
 | `404 Not Found` for `GET /users/{id}` | ID does not exist | Confirm the ID with `GET /users` first |
 | `404 Not Found` for `DELETE /users/{id}` | ID does not exist | Confirm the ID with `GET /users` first |
 | `404 Not Found` for `PUT /users/{id}` | ID does not exist | Confirm the ID with `GET /users` first |

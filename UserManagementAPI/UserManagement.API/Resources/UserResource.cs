@@ -1,6 +1,7 @@
 using System;
 using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
+using UserManagementAPI.Helpers;
 
 namespace UserManagementAPI.Resources
 {
@@ -20,12 +21,14 @@ namespace UserManagementAPI.Resources
         [JsonProperty("loginName")]
         [Required]
         [MinLength(1)]
+        [NotWhiteSpace]
         public string LoginName { get; set; }
 
         /// <summary>Human-readable display name shown in the UI.</summary>
         [JsonProperty("displayName")]
         [Required]
         [MinLength(1)]
+        [NotWhiteSpace]
         public string DisplayName { get; set; }
 
         /// <summary>Date of birth in ISO 8601 format.</summary>

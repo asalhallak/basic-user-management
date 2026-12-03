@@ -92,6 +92,24 @@ Content-Type: application/json
   "password": "{{password}}"
 }
 
+### Login with whitespace-only userName (expect 400)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "userName": "   ",
+  "password": "{{password}}"
+}
+
+### Login with whitespace-only password (expect 400)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "userName": "{{userName}}",
+  "password": "   "
+}
+
 ### Create user with empty loginName (expect 400)
 POST {{baseUrl}}/users
 Authorization: Bearer {{token}}
@@ -118,6 +136,26 @@ Content-Type: application/json
 
 {
   "displayName": "Missing Login Name Example"
+}
+
+### Create user with whitespace-only loginName (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "   ",
+  "displayName": "Whitespace Login Name Example"
+}
+
+### Create user with whitespace-only displayName (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "whitespace-displayname-example",
+  "displayName": "\t"
 }
 
 ### Update user with empty loginName (expect 400; replace id with a real ID)
@@ -156,6 +194,26 @@ Content-Type: application/json
 
 {
   "displayName": "Missing Login Name On Update"
+}
+
+### Update user with whitespace-only loginName (expect 400; replace id with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": " ",
+  "displayName": "Whitespace Login Name On Update"
+}
+
+### Update user with whitespace-only displayName (expect 400; replace id with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "jdoe",
+  "displayName": "   "
 }
 
 ### Users endpoint without a token (expect 401)
