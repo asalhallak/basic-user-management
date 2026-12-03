@@ -61,6 +61,42 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task Login_EmptyUserName_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = "",
+                Password = "123456789"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_EmptyPassword_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = "admin",
+                Password = ""
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_MissingPasswordField_ReturnsBadRequest()
+        {
+            var content = new StringContent(
+                "{\"userName\":\"admin\"}",
+                Encoding.UTF8,
+                "application/json");
+            var response = await _client.PostAsync("/api/v1/auth/login", content);
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();
