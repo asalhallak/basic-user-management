@@ -58,6 +58,17 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized()
+        {
+            var forgedToken = CreateTokenWithSecret("admin", "wrong-secret-not-used-by-api-min-32-chars!!");
+            using var authedClient = CreateAuthedClient(forgedToken);
+
+            var response = await authedClient.GetAsync("/api/v1/users");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task Login_ValidCredentials_ReturnsToken()
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
@@ -448,21 +459,29 @@ namespace UserManagementAPI.Tests
         /// Builds a JWT that is already past its <c>exp</c> claim, signed with the same
         /// secret as <see cref="ApiWebApplicationFactory"/> so only expiry causes rejection.
         /// </summary>
-        private static string CreateExpiredToken(string userName)
+        private static string CreateExpiredToken(string userName) =>
+            CreateTokenWithSecret(
+                userName,
+                "integration-test-jwt-secret-key-min-32-chars",
+                notBefore: DateTime.UtcNow.AddDays(-2),
+                expires: DateTime.UtcNow.AddDays(-1));
+
+        private static string CreateTokenWithSecret(
+            string userName,
+            string secret,
+            DateTime? notBefore = null,
+            DateTime? expires = null)
         {
-            const string testJwtSecret = "integration-test-jwt-secret-key-min-32-chars";
-            var key = Encoding.ASCII.GetBytes(testJwtSecret);
+            var key = Encoding.ASCII.GetBytes(secret);
             var tokenHandler = new JwtSecurityTokenHandler();
-            var notBefore = DateTime.UtcNow.AddDays(-2);
-            var expires = DateTime.UtcNow.AddDays(-1);
             var tokenDescriptor = new SecurityTokenDescriptor
             {
                 Subject = new ClaimsIdentity(new[]
                 {
                     new Claim(ClaimTypes.Name, userName)
                 }),
-                NotBefore = notBefore,
-                Expires = expires,
+                NotBefore = notBefore ?? DateTime.UtcNow,
+                Expires = expires ?? DateTime.UtcNow.AddHours(1),
                 SigningCredentials = new SigningCredentials(
                     new SymmetricSecurityKey(key),
                     SecurityAlgorithms.HmacSha256Signature)

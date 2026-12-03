@@ -116,7 +116,7 @@ The middleware runs after routing (`UseAuthentication` → `UseAuthorization` in
 
 Protected routes do not return `403` in the current implementation—missing or invalid auth yields `401`.
 
-HTTP integration tests assert `401` for unauthenticated, malformed, and expired tokens on `GET /api/v1/users` (`GetUsers_WithoutToken_ReturnsUnauthorized`, `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized`, and `GetUsers_WithExpiredBearerToken_ReturnsUnauthorized` in `UserManagement.API.Tests/ApiIntegrationTests.cs`). Reproduce missing and invalid bearer cases manually with [api-examples.http](api-examples.http); expired tokens require a JWT with a past `exp` claim (see the `CreateExpiredToken` helper in the same test file).
+HTTP integration tests assert `401` for unauthenticated, malformed, expired, and wrong-signing-key tokens on `GET /api/v1/users` (`GetUsers_WithoutToken_ReturnsUnauthorized`, `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized`, `GetUsers_WithExpiredBearerToken_ReturnsUnauthorized`, and `GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized` in `UserManagement.API.Tests/ApiIntegrationTests.cs`). Reproduce missing and invalid bearer cases manually with [api-examples.http](api-examples.http); expired tokens require a JWT with a past `exp` claim (see the `CreateExpiredToken` helper in the same test file); wrong-key tokens are built with `CreateTokenWithSecret` using a different secret than `JwtSecret`.
 
 ## Configuration reference
 
