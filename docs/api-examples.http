@@ -228,6 +228,21 @@ Content-Type: application/json
 ### Users endpoint without a token (expect 401)
 GET {{baseUrl}}/users
 
+### Get user by ID without a token (expect 401)
+GET {{baseUrl}}/users/1
+
+### Create user without a token (expect 401)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "loginName": "no-auth",
+  "displayName": "No Auth"
+}
+
+### Delete user without a token (expect 401; replace id with a real ID when testing 404 vs 401)
+DELETE {{baseUrl}}/users/1
+
 ### Users endpoint with an invalid token (expect 401)
 GET {{baseUrl}}/users
 Authorization: Bearer invalid-token
