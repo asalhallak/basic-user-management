@@ -28,7 +28,7 @@ flowchart TD
 
 `AuthController` has no `[Authorize]` attribute, so `POST /api/v1/auth/login` is public. All `/api/v1/users` routes require a valid JWT.
 
-JWT settings live in `appsettings.json` (`JwtSecret`) and `Helpers/JwtHelper.cs` (7-day lifetime). See [README — Configuration reference](../README.md#configuration-reference).
+JWT settings live in `appsettings.json` (`JwtSecret`, `JwtExpirationDays`). See [README — Configuration reference](../README.md#configuration-reference).
 
 ## Authenticated user request
 

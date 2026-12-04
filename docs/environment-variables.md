@@ -56,10 +56,11 @@ Start/stop: `make db-up`, `make db-down`, `make db-reset`.
 |-----|---------|-------|
 | `ConnectionStrings:DefaultConnection` | SQL Server connection | Host `127.0.0.1,1434`; password must match `SA_PASSWORD` |
 | `JwtSecret` | Symmetric key for signing JWTs | Development-only; replace before any real deployment |
+| `JwtExpirationDays` | JWT lifetime in days | Default `7` in `appsettings.json`; invalid or missing values fall back to seven days in `JwtHelper` |
 | `Logging:LogLevel` | ASP.NET Core log verbosity | `Information` by default |
 | `AllowedHosts` | Host filtering | `*` for local development |
 
-JWT lifetime (7 days) is set in code: `UserManagementAPI/UserManagement.API/Helpers/JwtHelper.cs`. Issuer and audience validation are disabled for simplicity. See [api-jwt-authentication.md](api-jwt-authentication.md) for the full login and validation flow.
+Issuer and audience validation are disabled for simplicity. See [api-jwt-authentication.md](api-jwt-authentication.md) for the full login and validation flow.
 
 **Development overrides:** ASP.NET Core also reads `appsettings.Development.json` when `ASPNETCORE_ENVIRONMENT=Development` (the default for `dotnet run`). Use it for local-only overrides without editing the committed base file.
 

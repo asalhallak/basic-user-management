@@ -69,5 +69,47 @@ namespace UserManagementAPI.Tests
             var expectedExpiry = before.AddDays(7);
             Assert.InRange(jwt.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
         }
+
+        [Fact]
+        public void GenerateToken_RespectsConfiguredExpirationDays()
+        {
+            var config = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string>
+                {
+                    ["JwtSecret"] = TestSecret,
+                    ["JwtExpirationDays"] = "3"
+                })
+                .Build();
+            var jwtHelper = new JwtHelper(config);
+            var user = new Claims { UserName = AuthService.DevUserName };
+            var before = DateTime.UtcNow;
+
+            var token = jwtHelper.GenerateToken(user);
+            var handler = new JwtSecurityTokenHandler();
+            var jwt = handler.ReadJwtToken(token);
+            var expectedExpiry = before.AddDays(3);
+            Assert.InRange(jwt.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
+        }
+
+        [Fact]
+        public void GenerateToken_FallsBackToSevenDaysWhenExpirationIsInvalid()
+        {
+            var config = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string>
+                {
+                    ["JwtSecret"] = TestSecret,
+                    ["JwtExpirationDays"] = "0"
+                })
+                .Build();
+            var jwtHelper = new JwtHelper(config);
+            var user = new Claims { UserName = AuthService.DevUserName };
+            var before = DateTime.UtcNow;
+
+            var token = jwtHelper.GenerateToken(user);
+            var handler = new JwtSecurityTokenHandler();
+            var jwt = handler.ReadJwtToken(token);
+            var expectedExpiry = before.AddDays(7);
+            Assert.InRange(jwt.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
+        }
     }
 }

@@ -73,7 +73,7 @@ HTTP entry point and application services.
 | `Helpers/` | `JwtHelper` — token creation |
 | `MiddlewareConfiguration/` | CORS setup for local Angular dev — see [cors-configuration.md](cors-configuration.md) |
 | `Startup.cs` | DI registration, JWT middleware, EF `DbContext` (includes XML doc comments) |
-| `appsettings.json` | Connection string, `JwtSecret` |
+| `appsettings.json` | Connection string, `JwtSecret`, `JwtExpirationDays` |
 
 ### UserManagement.Domain
 
