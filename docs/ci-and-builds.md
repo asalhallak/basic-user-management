@@ -42,6 +42,7 @@ CI does **not**:
 - Start Docker or SQL Server
 - Apply EF Core migrations
 - Run `make verify` or other runtime smoke checks
+- Run `make lint-frontend` / TSLint (run locally when you change Angular TypeScript or templates)
 - Run integration tests against a live SQL Server database (in-memory HTTP integration tests run via `dotnet test`)
 
 A green CI badge means the solution builds; it does not prove the stack runs end-to-end.
@@ -57,6 +58,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) |
 | API unit tests | `make test-api` | xUnit run; same command as CI (run after `make build-api`) |
 | Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI |
+| Front-end lint | `make lint-frontend` | TSLint via `npm run lint`; not run in CI—use before PRs that touch `front-end/` |
 | Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` |
 | Full runtime smoke check | `make verify` | Requires Docker, running API, and Angular dev server |
 | API-only smoke check | `make verify-api` | Skips the front-end check (`SKIP_FRONTEND=1`) |

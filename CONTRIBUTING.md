@@ -56,7 +56,9 @@ make verify-api
 make build          # API + front end
 make build-api      # .NET solution only
 make build-frontend # Angular production build
-make ci             # Same steps as GitHub Actions (restore + npm ci + production build)
+make test           # All unit tests (API + front end; run after make build)
+make lint-frontend  # TSLint on the Angular app (not part of CI; run for TS/HTML changes)
+make ci             # Same steps as GitHub Actions (restore + npm ci + production build + tests)
 make clean          # Remove .NET bin/obj and front-end dist (before a fresh build)
 ```
 
@@ -73,7 +75,7 @@ CI runs `make ci` on every push and pull request to `main` (see [`.github/workfl
 ## Pull requests
 
 1. Branch from `main` with a descriptive name (for example `docs/add-troubleshooting-note`).
-2. Run `make ci` (or `make build` during iteration). When your change affects runtime behavior, also run `make verify` and follow the [manual testing checklist](docs/manual-testing.md).
+2. Run `make ci` (or `make build` during iteration). When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When your change affects runtime behavior, also run `make verify` and follow the [manual testing checklist](docs/manual-testing.md).
 3. Open a pull request against `main`. GitHub pre-fills [`.github/pull_request_template.md`](.github/pull_request_template.md) with a short checklist—fill in the summary and check applicable boxes.
 4. Link related issues when applicable.
 
