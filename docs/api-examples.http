@@ -227,6 +227,10 @@ Authorization: Bearer invalid-token
 GET {{baseUrl}}/users
 Authorization: Bearer
 
+### Users endpoint with a whitespace-only Bearer credential (expect 401)
+GET {{baseUrl}}/users
+Authorization: Bearer    
+
 ### Get a user ID that does not exist (expect 404)
 GET {{baseUrl}}/users/99999
 Authorization: Bearer {{token}}
