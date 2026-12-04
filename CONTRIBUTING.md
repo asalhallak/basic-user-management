@@ -56,7 +56,9 @@ make verify-api
 make build          # API + front end
 make build-api      # .NET solution only
 make build-frontend # Angular production build
-make ci             # Same steps as GitHub Actions (restore + npm ci + production build)
+make test           # All unit tests (API + front end; run after make build)
+make lint-frontend  # TSLint on the Angular app (not part of CI; run for TS/HTML changes)
+make ci             # Same steps as GitHub Actions (restore + npm ci + production build + tests)
 make clean          # Remove .NET bin/obj and front-end dist (before a fresh build)
 ```
 
