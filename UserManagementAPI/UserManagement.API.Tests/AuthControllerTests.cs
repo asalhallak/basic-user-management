@@ -27,13 +27,17 @@ namespace UserManagementAPI.Tests
         public void Login_ValidCredentials_ReturnsOkWithClaims()
         {
             var controller = CreateController();
-            var credentials = new Credentials { UserName = "admin", Password = "123456789" };
+            var credentials = new Credentials
+            {
+                UserName = AuthService.DevUserName,
+                Password = AuthService.DevPassword
+            };
 
             var result = controller.Login(credentials);
 
             var ok = Assert.IsType<OkObjectResult>(result);
             var claims = Assert.IsType<Claims>(ok.Value);
-            Assert.Equal("admin", claims.UserName);
+            Assert.Equal(AuthService.DevUserName, claims.UserName);
             Assert.False(string.IsNullOrWhiteSpace(claims.Token));
         }
 
@@ -41,7 +45,7 @@ namespace UserManagementAPI.Tests
         public void Login_InvalidPassword_ReturnsUnauthorized()
         {
             var controller = CreateController();
-            var credentials = new Credentials { UserName = "admin", Password = "wrong" };
+            var credentials = new Credentials { UserName = AuthService.DevUserName, Password = "wrong" };
 
             var result = controller.Login(credentials);
 
@@ -52,7 +56,7 @@ namespace UserManagementAPI.Tests
         public void Login_InvalidUsername_ReturnsUnauthorized()
         {
             var controller = CreateController();
-            var credentials = new Credentials { UserName = "notadmin", Password = "123456789" };
+            var credentials = new Credentials { UserName = "notadmin", Password = AuthService.DevPassword };
 
             var result = controller.Login(credentials);
 

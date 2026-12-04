@@ -24,12 +24,16 @@ namespace UserManagementAPI.Tests
         public void Login_ValidCredentials_ReturnsClaimsWithToken()
         {
             var auth = CreateAuthService();
-            var credentials = new Credentials { UserName = "admin", Password = "123456789" };
+            var credentials = new Credentials
+            {
+                UserName = AuthService.DevUserName,
+                Password = AuthService.DevPassword
+            };
 
             var result = auth.Login(credentials);
 
             Assert.NotNull(result);
-            Assert.Equal("admin", result.UserName);
+            Assert.Equal(AuthService.DevUserName, result.UserName);
             Assert.False(string.IsNullOrWhiteSpace(result.Token));
         }
 
@@ -37,7 +41,7 @@ namespace UserManagementAPI.Tests
         public void Login_InvalidPassword_ReturnsNull()
         {
             var auth = CreateAuthService();
-            var credentials = new Credentials { UserName = "admin", Password = "wrong" };
+            var credentials = new Credentials { UserName = AuthService.DevUserName, Password = "wrong" };
 
             Assert.Null(auth.Login(credentials));
         }
@@ -46,7 +50,7 @@ namespace UserManagementAPI.Tests
         public void Login_InvalidUsername_ReturnsNull()
         {
             var auth = CreateAuthService();
-            var credentials = new Credentials { UserName = "notadmin", Password = "123456789" };
+            var credentials = new Credentials { UserName = "notadmin", Password = AuthService.DevPassword };
 
             Assert.Null(auth.Login(credentials));
         }

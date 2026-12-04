@@ -6,6 +6,7 @@ using System.Security.Claims;
 using Microsoft.Extensions.Configuration;
 using UserManagementAPI.Helpers;
 using UserManagementAPI.Resources;
+using UserManagementAPI.Services;
 using Xunit;
 
 namespace UserManagementAPI.Tests
@@ -29,7 +30,7 @@ namespace UserManagementAPI.Tests
         public void GenerateToken_ReturnsNonEmptyJwt()
         {
             var jwtHelper = CreateJwtHelper();
-            var user = new Claims { UserName = "admin" };
+            var user = new Claims { UserName = AuthService.DevUserName };
 
             var token = jwtHelper.GenerateToken(user);
 
@@ -40,7 +41,7 @@ namespace UserManagementAPI.Tests
         public void GenerateToken_IncludesUserNameClaim()
         {
             var jwtHelper = CreateJwtHelper();
-            var user = new Claims { UserName = "admin" };
+            var user = new Claims { UserName = AuthService.DevUserName };
 
             var token = jwtHelper.GenerateToken(user);
             var handler = new JwtSecurityTokenHandler();
@@ -52,14 +53,14 @@ namespace UserManagementAPI.Tests
                 c.Type == "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name");
 
             Assert.NotNull(nameClaim);
-            Assert.Equal("admin", nameClaim.Value);
+            Assert.Equal(AuthService.DevUserName, nameClaim.Value);
         }
 
         [Fact]
         public void GenerateToken_ExpiresInSevenDays()
         {
             var jwtHelper = CreateJwtHelper();
-            var user = new Claims { UserName = "admin" };
+            var user = new Claims { UserName = AuthService.DevUserName };
             var before = DateTime.UtcNow;
 
             var token = jwtHelper.GenerateToken(user);
