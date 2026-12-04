@@ -222,6 +222,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make run-frontend` | Run the Angular dev server with `npm start` (listens on `http://localhost:4200`) |
 | `make build-api` | Build the .NET solution |
 | `make build-frontend` | Production build of the Angular app |
+| `make lint-frontend` | Run TSLint on the Angular app (`npm run lint`) |
 | `make test-api` | Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline) |
 | `make test-frontend` | Run Angular unit tests once (ChromeHeadless; matches CI) |
 | `make test` | Run all unit tests (`test-api` then `test-frontend`; run after `make build`) |

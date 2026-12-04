@@ -10,6 +10,7 @@ A short pre-pull-request checklist for verifying changes locally. CI builds the 
 | All unit tests | `make test` | .NET SDK, Node.js 16 (run after `make build`) |
 | API unit tests | `make test-api` | .NET SDK (run after `make build-api`) |
 | Front-end unit tests | `make test-frontend` | Node.js 16 (or `NODE_OPTIONS=--openssl-legacy-provider` on Node 17+) |
+| Front-end lint | `make lint-frontend` | Node.js 16 (`npm install` in `front-end/`) |
 | See what is running | `make status` | Docker (for DB row) |
 | Full stack smoke test | `make verify` | Docker, running API, Angular dev server |
 | API-only smoke test | `make verify-api` | Docker, running API |
