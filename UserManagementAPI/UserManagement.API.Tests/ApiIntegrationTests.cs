@@ -10,6 +10,7 @@ using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Newtonsoft.Json;
 using UserManagementAPI.Resources;
+using UserManagementAPI.Services;
 using Xunit;
 
 namespace UserManagementAPI.Tests
@@ -59,7 +60,7 @@ namespace UserManagementAPI.Tests
         [Fact]
         public async Task GetUsers_WithExpiredBearerToken_ReturnsUnauthorized()
         {
-            var expiredToken = CreateExpiredToken("admin");
+            var expiredToken = CreateExpiredToken(AuthService.DevUserName);
             using var authedClient = CreateAuthedClient(expiredToken);
 
             var response = await authedClient.GetAsync("/api/v1/users");
@@ -70,7 +71,9 @@ namespace UserManagementAPI.Tests
         [Fact]
         public async Task GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized()
         {
-            var forgedToken = CreateTokenWithSecret("admin", "wrong-secret-not-used-by-api-min-32-chars!!");
+            var forgedToken = CreateTokenWithSecret(
+                AuthService.DevUserName,
+                "wrong-secret-not-used-by-api-min-32-chars!!");
             using var authedClient = CreateAuthedClient(forgedToken);
 
             var response = await authedClient.GetAsync("/api/v1/users");
@@ -83,14 +86,14 @@ namespace UserManagementAPI.Tests
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
-                UserName = "admin",
-                Password = "123456789"
+                UserName = AuthService.DevUserName,
+                Password = AuthService.DevPassword
             });
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
 
             var claims = await ReadJsonAsync<Claims>(response);
-            Assert.Equal("admin", claims.UserName);
+            Assert.Equal(AuthService.DevUserName, claims.UserName);
             Assert.False(string.IsNullOrWhiteSpace(claims.Token));
         }
 
@@ -99,7 +102,7 @@ namespace UserManagementAPI.Tests
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
-                UserName = "admin",
+                UserName = AuthService.DevUserName,
                 Password = "wrong"
             });
 
@@ -112,7 +115,7 @@ namespace UserManagementAPI.Tests
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
                 UserName = "",
-                Password = "123456789"
+                Password = AuthService.DevPassword
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -123,7 +126,7 @@ namespace UserManagementAPI.Tests
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
-                UserName = "admin",
+                UserName = AuthService.DevUserName,
                 Password = ""
             });
 
@@ -136,7 +139,7 @@ namespace UserManagementAPI.Tests
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
                 UserName = "   ",
-                Password = "123456789"
+                Password = AuthService.DevPassword
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
@@ -147,7 +150,7 @@ namespace UserManagementAPI.Tests
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
-                UserName = "admin",
+                UserName = AuthService.DevUserName,
                 Password = "   "
             });
 
@@ -158,7 +161,7 @@ namespace UserManagementAPI.Tests
         public async Task Login_MissingPasswordField_ReturnsBadRequest()
         {
             var content = new StringContent(
-                "{\"userName\":\"admin\"}",
+                $"{{\"userName\":\"{AuthService.DevUserName}\"}}",
                 Encoding.UTF8,
                 "application/json");
             var response = await _client.PostAsync("/api/v1/auth/login", content);
@@ -170,7 +173,7 @@ namespace UserManagementAPI.Tests
         public async Task Login_MissingUserNameField_ReturnsBadRequest()
         {
             var content = new StringContent(
-                "{\"password\":\"123456789\"}",
+                $"{{\"password\":\"{AuthService.DevPassword}\"}}",
                 Encoding.UTF8,
                 "application/json");
             var response = await _client.PostAsync("/api/v1/auth/login", content);
@@ -447,8 +450,8 @@ namespace UserManagementAPI.Tests
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
             {
-                UserName = "admin",
-                Password = "123456789"
+                UserName = AuthService.DevUserName,
+                Password = AuthService.DevPassword
             });
             response.EnsureSuccessStatusCode();
             var claims = await ReadJsonAsync<Claims>(response);
