@@ -1,4 +1,4 @@
-.PHONY: help check-deps install install-ef setup db-up db-down db-logs db-reset migrate run-api run-frontend build-api build-frontend test-api test-frontend test build ci clean status verify verify-api token
+.PHONY: help check-deps install install-ef setup db-up db-down db-logs db-reset migrate run-api run-frontend build-api build-frontend lint-frontend test-api test-frontend test build ci clean status verify verify-api token
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -57,6 +57,9 @@ build-api: ## Build the .NET solution
 
 build-frontend: ## Production build of the Angular app
 	cd front-end && npm run build
+
+lint-frontend: ## Run TSLint on the Angular project (ng lint)
+	cd front-end && npm run lint
 
 test-api: ## Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline)
 	cd UserManagementAPI && dotnet test --verbosity normal

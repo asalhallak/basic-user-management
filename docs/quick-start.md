@@ -56,6 +56,7 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 | `make status` | Show whether database, API, and front end are running |
 | `make token` | Print a JWT for curl or REST Client |
 | `make build` | Build API and front end |
+| `make lint-frontend` | Run TSLint on the Angular app |
 | `make ci` | Same build steps as GitHub Actions |
 | `make db-down` | Stop the SQL Server container |
 | `make db-logs` | Follow SQL Server container logs |

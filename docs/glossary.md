@@ -65,6 +65,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 |------|-------------------------|
 | **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
+| **`make lint-frontend`** | Run TSLint via `npm run lint` in `front-end/` (not part of CI). |
 | **`make verify`** | Runtime smoke test: database up, JWT guard, login, authenticated users, and front end. |
 | **`make status`** | Informational report of what appears to be running. Never fails. |
 | **`make token`** | Fetches a JWT from the running API via `scripts/get-token.sh`. |
