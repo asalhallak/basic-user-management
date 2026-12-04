@@ -92,6 +92,22 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized()
+        {
+            var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+                "Basic",
+                Convert.ToBase64String(Encoding.UTF8.GetBytes("admin:123456789")));
+
+            var response = await client.GetAsync("/api/v1/users");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task Login_ValidCredentials_ReturnsToken()
         {
             var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
@@ -114,6 +130,18 @@ namespace UserManagementAPI.Tests
             {
                 UserName = AuthService.DevUserName,
                 Password = "wrong"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_InvalidUserName_ReturnsUnauthorized()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = "not-admin",
+                Password = AuthService.DevPassword
             });
 
             Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);

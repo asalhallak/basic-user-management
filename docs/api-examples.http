@@ -76,6 +76,15 @@ Content-Type: application/json
   "password": "wrong-password"
 }
 
+### Invalid login with wrong userName (expect 401)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "userName": "not-admin",
+  "password": "{{password}}"
+}
+
 ### Login with missing fields (expect 400)
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
@@ -230,6 +239,10 @@ Authorization: Bearer
 ### Users endpoint with a whitespace-only Bearer credential (expect 401)
 GET {{baseUrl}}/users
 Authorization: Bearer    
+
+### Users endpoint with Basic auth instead of Bearer JWT (expect 401)
+GET {{baseUrl}}/users
+Authorization: Basic YWRtaW46MTIzNDU2Nzg5
 
 ### Get a user ID that does not exist (expect 404)
 GET {{baseUrl}}/users/99999

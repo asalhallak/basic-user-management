@@ -111,12 +111,13 @@ The middleware runs after routing (`UseAuthentication` → `UseAuthorization` in
 | Situation | Typical response |
 |-----------|------------------|
 | No `Authorization` header | `401 Unauthorized` |
+| `Authorization: Basic …` (not Bearer JWT) | `401 Unauthorized` |
 | Malformed or expired token | `401 Unauthorized` |
 | Token signed with wrong key | `401 Unauthorized` |
 
 Protected routes do not return `403` in the current implementation—missing or invalid auth yields `401`.
 
-HTTP integration tests assert `401` for unauthenticated, malformed, empty, whitespace-only, expired, and wrong-signing-key tokens on `GET /api/v1/users` (`GetUsers_WithoutToken_ReturnsUnauthorized`, `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized`, `GetUsers_WithEmptyBearerToken_ReturnsUnauthorized`, `GetUsers_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized`, `GetUsers_WithExpiredBearerToken_ReturnsUnauthorized`, and `GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized` in `UserManagement.API.Tests/ApiIntegrationTests.cs`). Reproduce missing, invalid, empty, and whitespace-only bearer cases manually with [api-examples.http](api-examples.http); expired tokens require a JWT with a past `exp` claim (see the `CreateExpiredToken` helper in the same test file); wrong-key tokens are built with `CreateTokenWithSecret` using a different secret than `JwtSecret`.
+HTTP integration tests assert `401` for unauthenticated, non-Bearer (`Basic`), malformed, empty, whitespace-only, expired, and wrong-signing-key credentials on `GET /api/v1/users` (`GetUsers_WithoutToken_ReturnsUnauthorized`, `GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized`, `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized`, `GetUsers_WithEmptyBearerToken_ReturnsUnauthorized`, `GetUsers_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized`, `GetUsers_WithExpiredBearerToken_ReturnsUnauthorized`, and `GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized` in `UserManagement.API.Tests/ApiIntegrationTests.cs`). Login integration tests assert `401` for wrong password (`Login_InvalidCredentials_ReturnsUnauthorized`) and wrong `userName` (`Login_InvalidUserName_ReturnsUnauthorized`). Reproduce missing, invalid, empty, whitespace-only, and Basic-auth cases manually with [api-examples.http](api-examples.http); expired tokens require a JWT with a past `exp` claim (see the `CreateExpiredToken` helper in the same test file); wrong-key tokens are built with `CreateTokenWithSecret` using a different secret than `JwtSecret`.
 
 ## Configuration reference
 
