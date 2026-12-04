@@ -107,7 +107,7 @@ These values must stay aligned across Docker, the API, and the front end when ru
 | SA password | `docker-compose.yml` → `SA_PASSWORD` | See compose file | Must match the API connection string password |
 | Connection string | `UserManagementAPI/UserManagement.API/appsettings.json` | `Server=127.0.0.1,1434;Database=UserManagement;...` | Update host port and password together with Docker |
 | JWT signing secret | `appsettings.json` → `JwtSecret` | Development-only value | Replace before any real deployment |
-| JWT lifetime | `UserManagementAPI/UserManagement.API/Helpers/JwtHelper.cs` | 7 days | Tokens expire; log in again when requests return `401` |
+| JWT lifetime | `appsettings.json` → `JwtExpirationDays` | `7` (days) | Fallback is seven days when unset or invalid; log in again when requests return `401` |
 | API base URL | `front-end/src/environments/environment.ts` | `http://localhost:5000` | Production URL is in `environment.prod.ts` |
 
 ### Ports at a glance

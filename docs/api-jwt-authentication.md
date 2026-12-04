@@ -70,12 +70,12 @@ The Angular app sends `{ userName, password }` from `AccountService.login()`, ma
 |---------|-------|--------|
 | Signing algorithm | HMAC-SHA256 | `SecurityAlgorithms.HmacSha256Signature` |
 | Signing key | `JwtSecret` from configuration | `appsettings.json` → `Encoding.ASCII.GetBytes` |
-| Lifetime | 7 days | `DateTime.UtcNow.AddDays(7)` in `JwtHelper.cs` |
+| Lifetime | `JwtExpirationDays` from configuration (default 7 days) | `JwtHelper.GetExpirationDays()` |
 | Claims | `ClaimTypes.Name` = login `userName` | Single name claim in the token payload |
 
 Issuer and audience claims are **not** set. The API does not validate issuer or audience on incoming tokens (see validation below).
 
-To change token lifetime or add roles/claims, edit `JwtHelper.GenerateToken`. To rotate the signing key, update `JwtSecret` in `appsettings.json` (or user secrets / environment variables) and restart the API—existing tokens become invalid.
+To change token lifetime, set `JwtExpirationDays` in `appsettings.json` (or user secrets / environment variables) and restart the API. To add roles or custom claims, edit `JwtHelper.GenerateToken`. To rotate the signing key, update `JwtSecret` and restart—the existing tokens become invalid.
 
 ## Token validation (incoming requests)
 
@@ -123,7 +123,7 @@ HTTP integration tests assert `401` for unauthenticated, malformed, empty, expir
 | Setting | Location | Notes |
 |---------|----------|-------|
 | `JwtSecret` | `appsettings.json` | Symmetric signing key; development-only value |
-| JWT lifetime | `Helpers/JwtHelper.cs` | Hardcoded 7 days |
+| `JwtExpirationDays` | `appsettings.json` | Token lifetime in days (default 7) |
 | Bearer scheme | `Startup.cs` | `JwtBearerDefaults.AuthenticationScheme` |
 
 For environment overrides and deployment guidance, see [environment-variables.md](environment-variables.md) and [SECURITY.md](../SECURITY.md).

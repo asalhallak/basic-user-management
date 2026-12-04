@@ -10,10 +10,12 @@ namespace UserManagementAPI.Helpers
 {
     /// <summary>
     /// Signs JWT bearer tokens using the <c>JwtSecret</c> value from configuration.
-    /// Tokens expire after seven days (see README configuration reference).
+    /// Lifetime defaults to seven days and can be overridden with <c>JwtExpirationDays</c>.
     /// </summary>
     public class JwtHelper
     {
+        private const int DefaultExpirationDays = 7;
+
         private readonly IConfiguration _configuration;
 
         public JwtHelper(IConfiguration configuration)
@@ -28,23 +30,32 @@ namespace UserManagementAPI.Helpers
         /// <returns>Compact JWT string suitable for <c>Authorization: Bearer</c> headers.</returns>
         public string GenerateToken(Claims user)
         {
-            
             var tokenHandler = new JwtSecurityTokenHandler();
-            
             var key = Encoding.ASCII.GetBytes(_configuration["JwtSecret"]);
             var tokenDescriptor = new SecurityTokenDescriptor
             {
-              
                 Subject = new ClaimsIdentity(new Claim[]
                 {
-                    new Claim(ClaimTypes.Name, user.UserName )
+                    new Claim(ClaimTypes.Name, user.UserName)
                 }),
-                Expires = DateTime.UtcNow.AddDays(7),
-                SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), 
+                Expires = DateTime.UtcNow.AddDays(GetExpirationDays()),
+                SigningCredentials = new SigningCredentials(
+                    new SymmetricSecurityKey(key),
                     SecurityAlgorithms.HmacSha256Signature)
             };
             var token = tokenHandler.CreateToken(tokenDescriptor);
-            return  tokenHandler.WriteToken(token);
+            return tokenHandler.WriteToken(token);
+        }
+
+        private int GetExpirationDays()
+        {
+            var configured = _configuration["JwtExpirationDays"];
+            if (int.TryParse(configured, out var days) && days > 0)
+            {
+                return days;
+            }
+
+            return DefaultExpirationDays;
         }
     }
 }
