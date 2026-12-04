@@ -9,6 +9,12 @@ namespace UserManagementAPI.Services
     /// </summary>
     public class AuthService
     {
+        /// <summary>Development-only login name accepted by <see cref="Login"/>.</summary>
+        public const string DevUserName = "admin";
+
+        /// <summary>Development-only password accepted by <see cref="Login"/>.</summary>
+        public const string DevPassword = "123456789";
+
         private readonly JwtHelper _jwt;
 
         public AuthService(JwtHelper jwt)
@@ -18,15 +24,13 @@ namespace UserManagementAPI.Services
 
         /// <summary>
         /// Validates credentials and returns a signed JWT on success.
-        /// Only <c>admin</c> / <c>123456789</c> are accepted in this sample.
+        /// Only <see cref="DevUserName"/> / <see cref="DevPassword"/> are accepted in this sample.
         /// </summary>
         /// <param name="user">Login payload from POST /api/v1/auth/login.</param>
         /// <returns><see cref="Claims"/> with a token when credentials match; otherwise <see langword="null"/>.</returns>
         public Claims Login(Credentials user)
         {
-            // Assume this will call auth servers
-            // This Fake Auth
-            if (user?.UserName == "admin" && user?.Password == "123456789")
+            if (user?.UserName == DevUserName && user?.Password == DevPassword)
             {
                 var claims = new Claims {UserName = user.UserName};
                 claims.Token = _jwt.GenerateToken(claims);
