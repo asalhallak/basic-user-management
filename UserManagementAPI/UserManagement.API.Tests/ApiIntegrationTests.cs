@@ -38,6 +38,34 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUserById_WithoutToken_ReturnsUnauthorized()
+        {
+            var response = await _client.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WithoutToken_ReturnsUnauthorized()
+        {
+            var response = await PostJsonAsync("/api/v1/users", new UserResource
+            {
+                LoginName = "no-auth",
+                DisplayName = "No Auth"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithoutToken_ReturnsUnauthorized()
+        {
+            var response = await _client.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithInvalidBearerToken_ReturnsUnauthorized()
         {
             using var authedClient = CreateAuthedClient("invalid-token");
