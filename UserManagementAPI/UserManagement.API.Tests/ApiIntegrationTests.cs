@@ -58,6 +58,16 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUsers_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("   ");
+
+            var response = await authedClient.GetAsync("/api/v1/users");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithExpiredBearerToken_ReturnsUnauthorized()
         {
             var expiredToken = CreateExpiredToken(AuthService.DevUserName);
