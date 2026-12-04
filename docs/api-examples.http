@@ -223,6 +223,10 @@ GET {{baseUrl}}/users
 GET {{baseUrl}}/users
 Authorization: Bearer invalid-token
 
+### Users endpoint with an empty Bearer credential (expect 401)
+GET {{baseUrl}}/users
+Authorization: Bearer
+
 ### Get a user ID that does not exist (expect 404)
 GET {{baseUrl}}/users/99999
 Authorization: Bearer {{token}}
