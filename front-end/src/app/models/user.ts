@@ -1,9 +1,22 @@
+/** Nested address on `UserResource` (user editor and CRUD JSON). */
+export interface Address {
+    /** Assigned by the database on create; optional in POST bodies. */
+    id?: string;
+    city?: string;
+    country?: string;
+    postalCode?: string;
+    state?: string;
+    streetName?: string;
+    streetNumber?: string;
+}
+
 /**
- * Legacy tutorial user shape used for session storage and loosely typed HTTP responses.
+ * Session storage and loosely typed HTTP responses for users and auth.
  *
  * The API returns `{ userName, token }` on login and `UserResource` fields on CRUD.
- * This class mixes tutorial names (`username`, `firstName`) with API names (`loginName`,
- * `userName`). Prefer explicit payload objects in components when posting to the API.
+ * This class mixes legacy tutorial names (`username`, `firstName`) with API names
+ * (`loginName`, `userName`, nested `address`). Add/edit and list responses populate the
+ * API-aligned fields; register still maps legacy form fields on submit.
  *
  * @see docs/front-end-models.md
  */
@@ -30,4 +43,12 @@ export class User {
     lastName: string;
     /** JWT bearer token returned by `POST /api/v1/auth/login`. */
     token: string;
+    /** Active flag (`UserResource.isActive`); set on register submit and user editor. */
+    isActive?: boolean;
+    /** Numeric salary (`UserResource.salary`); user editor only. */
+    salary?: number;
+    /** Optional avatar URL (`UserResource.profilePictureUrl`). */
+    profilePictureUrl?: string;
+    /** Nested mailing address (`UserResource.address`); user editor only. */
+    address?: Address;
 }

@@ -52,19 +52,19 @@ Stored session in `localStorage` uses the API response shape: `{ userName, token
 | `displayName` | ✓ form control | `firstName` + `lastName` → mapped in `onSubmit()` | `firstName` / `lastName` |
 | `dateOfBirth` | ✓ form control (`type="date"`) | — | ✓ |
 | `country` | ✓ form control | — | ✓ |
-| `isActive` | ✓ form control | — | — |
-| `salary` | ✓ form control | — | — |
-| `profilePictureUrl` | ✓ form control (optional) | — | — |
-| `address` | ✓ nested form group | — | — |
+| `isActive` | ✓ form control | — | ✓ optional |
+| `salary` | ✓ form control | — | ✓ optional |
+| `profilePictureUrl` | ✓ form control (optional) | — | ✓ optional |
+| `address` | ✓ nested form group | — | ✓ optional (`Address`) |
 | `password` | not sent | ✓ (ignored by API) | ✓ |
 
-The **user list and editor** post the correct JSON shape directly. The **register page** keeps legacy form labels but maps them to `loginName` and `displayName` in `onSubmit()` before calling the API. The **`User` TypeScript class** still reflects the original tutorial shape and is not used for register payloads.
+The **user list and editor** post the correct JSON shape directly. The **register page** keeps legacy form labels but maps them to `loginName` and `displayName` in `onSubmit()` before calling the API. The **`User` TypeScript class** documents both legacy and API-aligned fields; optional properties match `UserResource` when typing list or editor HTTP responses. Register still builds its payload inline in `onSubmit()`.
 
 ## Source file map
 
 | Concern | File |
 |---------|------|
-| Legacy TypeScript model (JSDoc on class and fields) | `front-end/src/app/models/user.ts` |
+| TypeScript `User` + `Address` (JSDoc; API fields optional on class) | `front-end/src/app/models/user.ts` |
 | Alert toast model (JSDoc on class, fields, and `AlertType`) | `front-end/src/app/models/alert.ts` |
 | HTTP client (login, CRUD) | `front-end/src/app/services/account.service.ts` |
 | Login form | `front-end/src/app/auth/login/login.component.ts` |
