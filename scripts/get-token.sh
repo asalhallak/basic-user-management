@@ -24,9 +24,10 @@ if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   exit 0
 fi
 
-API_URL="${API_URL:-http://localhost:5000}"
-AUTH_USER="${AUTH_USER:-admin}"
-AUTH_PASSWORD="${AUTH_PASSWORD:-123456789}"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# shellcheck source=defaults.sh
+source "${SCRIPT_DIR}/defaults.sh"
+
 LOGIN_ENDPOINT="${API_URL}/api/v1/auth/login"
 
 login_body="$(printf '{"userName":"%s","password":"%s"}' "${AUTH_USER}" "${AUTH_PASSWORD}")"

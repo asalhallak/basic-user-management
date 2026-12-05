@@ -2,6 +2,8 @@
 
 Helper scripts under `scripts/` wrap common local development tasks. Each script supports `--help` (or `-h`). Most have a matching Makefile target — run `make help` for the full list.
 
+Smoke scripts that log in (`get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). Those values mirror the development credentials in `AuthService` so shell helpers and the API stay aligned.
+
 ## At a glance
 
 | Script | Makefile target | Purpose | Exit code |

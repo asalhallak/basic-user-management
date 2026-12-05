@@ -22,8 +22,8 @@ Scripts under `scripts/` and Makefile smoke targets accept the same overrides. R
 | Variable | Default | Used by | Purpose |
 |----------|---------|---------|---------|
 | `API_URL` | `http://localhost:5000` | `get-token.sh`, `status.sh`, `verify-stack.sh` | Base URL for `/api/v1` endpoints |
-| `AUTH_USER` | `admin` | `get-token.sh`, `verify-stack.sh` | Login username for smoke checks |
-| `AUTH_PASSWORD` | `123456789` | `get-token.sh`, `verify-stack.sh` | Login password for smoke checks |
+| `AUTH_USER` | `admin` | `get-token.sh`, `verify-stack.sh` | Login username for smoke checks; default matches `AuthService.DevUserName` (see `scripts/defaults.sh`) |
+| `AUTH_PASSWORD` | `123456789` | `get-token.sh`, `verify-stack.sh` | Login password for smoke checks; default matches `AuthService.DevPassword` |
 | `FRONTEND_URL` | `http://localhost:4200` | `status.sh`, `verify-stack.sh` | Angular dev server to probe |
 | `SKIP_FRONTEND` | `0` | `verify-stack.sh` | Set to `1` for API-only checks (`make verify-api`) |
 
