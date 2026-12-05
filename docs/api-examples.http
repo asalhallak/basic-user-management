@@ -278,6 +278,10 @@ DELETE {{baseUrl}}/users/1
 GET {{baseUrl}}/users
 Authorization: Bearer invalid-token
 
+### Get user by ID with an invalid token (expect 401)
+GET {{baseUrl}}/users/1
+Authorization: Bearer invalid-token
+
 ### Users endpoint with an empty Bearer credential (expect 401)
 GET {{baseUrl}}/users
 Authorization: Bearer
