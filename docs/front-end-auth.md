@@ -2,6 +2,8 @@
 
 How the Angular app signs in, stores the JWT, and attaches it to API requests. For login credentials and API endpoints, see the [README](../README.md#default-login) and [API reference](../README.md#api-reference).
 
+> **Security note:** `AuthGuard`, interceptors, and `localStorage` control navigation and UX in the browser only. Protected API routes still require a valid JWT on every request — clients can bypass Angular entirely. See [client-server-auth.md](client-server-auth.md) for how the client and server layers fit together.
+
 ## Overview
 
 ```mermaid
