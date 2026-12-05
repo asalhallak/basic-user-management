@@ -14,7 +14,7 @@ For security limitations before any deployment, see [SECURITY.md](../SECURITY.md
 | User `DELETE` | ~~`500` when ID is missing~~ | Fixed — `UsersController.Delete` returns `404 NotFound()` when the user does not exist |
 | User `PUT` | ~~`200` or `500` when ID is missing~~ | Fixed — `UsersController.Update` returns `404 NotFound()` when the user does not exist |
 | Duplicate `loginName` | ~~`500` from database constraint~~ | Fixed — `UsersController` returns `409 Conflict` via `UsersService.LoginNameExists` |
-| Validation | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `loginName`, `displayName`, and login `Credentials`; other fields still optional | Extend with FluentValidation or more data annotations on nested `address` and numeric fields |
+| Validation | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `loginName`, `displayName`, and login `Credentials`; `[Range(0, double.MaxValue)]` on `salary` | Extend with FluentValidation or more data annotations on nested `address` and other numeric fields |
 | POST `/users` response | ~~Returns domain `User` entity instead of mapped `UserResource`~~ | Fixed — `UsersController.Add` maps the created entity to `UserResource` before returning |
 | Fake backend | ~~Still registered in `app.module.ts`~~ | Fixed — `fakeBackendProvider` removed; the app uses the real API exclusively. Legacy interceptor code remains in `helpers/fake-backend.ts` for reference — see [fake-backend.md](fake-backend.md) |
 | Register form | ~~Field names don't match API (`username` vs `loginName`)~~ | Fixed — `RegisterComponent.onSubmit()` maps legacy form fields to `loginName` and `displayName` before calling `POST /api/v1/users`; see [front-end-login-register.md](front-end-login-register.md) |
@@ -31,7 +31,7 @@ Documented mismatches between intended REST behavior and the current implementat
 
 1. ~~**Not-found handling** — `UsersService.Get` uses `FirstOrDefault()`; the controller always returns `Ok(...)`. Add an explicit check and `NotFound()` when the entity is missing.~~ Fixed for `GET /users/{id}` in `UsersController.Get(int id)`, `DELETE /users/{id}` in `UsersController.Delete(int id)`, and `PUT /users/{id}` in `UsersController.Update(int id, ...)`. See [code-map](code-map.md), [api-services.md](api-services.md), [api-controllers.md](api-controllers.md), and [api-users-crud.md](api-users-crud.md).
 2. ~~**Conflict responses** — Duplicate `loginName` values surface as `500`. Catch `DbUpdateException` (or check before insert) and return `409` with a clear message.~~ Fixed — `UsersController.Add` and `Update` call `UsersService.LoginNameExists` and return `409 Conflict`.
-3. ~~**Input validation** — Partial JSON bodies can persist unexpected defaults. Add validation on `UserResource` and return `400 Bad Request` with problem details.~~ Partially fixed — `loginName` and `displayName` are `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource`; `[ApiController]` returns `400` when they are missing, empty, or whitespace-only. Extend validation for nested `address` and numeric fields.
+3. ~~**Input validation** — Partial JSON bodies can persist unexpected defaults. Add validation on `UserResource` and return `400 Bad Request` with problem details.~~ Partially fixed — `loginName` and `displayName` are `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource`; `salary` must be non-negative when sent (`[Range]`); `[ApiController]` returns `400` for validation failures. Extend validation for nested `address` fields.
 
 ## Front-end integration
 
