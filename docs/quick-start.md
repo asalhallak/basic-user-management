@@ -56,8 +56,9 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 | `make status` | Show whether database, API, and front end are running |
 | `make token` | Print a JWT for curl or REST Client |
 | `make build` | Build API and front end |
+| `make test` | Run API and front-end unit tests (after `make build`) |
 | `make lint-frontend` | Run TSLint on the Angular app |
-| `make ci` | Same build steps as GitHub Actions |
+| `make ci` | Same build steps as GitHub Actions (build + test; no database) |
 | `make db-down` | Stop the SQL Server container |
 | `make db-logs` | Follow SQL Server container logs |
 | `make db-reset` | Wipe data and re-apply migrations |
@@ -89,6 +90,8 @@ sequenceDiagram
 ```
 
 Login uses hardcoded development credentials. User CRUD records live in SQL Server and are separate from login accounts. See [Authentication vs user data](../README.md#authentication-vs-user-data) in the README.
+
+Angular route guards and JWT interceptors improve UX; the API enforces every request independently. See [client-server-auth.md](client-server-auth.md) for how those layers differ and why curl can bypass the SPA.
 
 ## When something fails
 
