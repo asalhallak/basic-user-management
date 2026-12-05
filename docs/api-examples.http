@@ -294,6 +294,20 @@ Authorization: Basic YWRtaW46MTIzNDU2Nzg5
 GET {{baseUrl}}/users/99999
 Authorization: Bearer {{token}}
 
+### Update a user ID that does not exist (expect 404)
+PUT {{baseUrl}}/users/99999
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "missing-user-update",
+  "displayName": "Missing User Update"
+}
+
+### Delete a user ID that does not exist (expect 404)
+DELETE {{baseUrl}}/users/99999
+Authorization: Bearer {{token}}
+
 ### Create a user with a duplicate loginName (expect 409 Conflict)
 POST {{baseUrl}}/users
 Authorization: Bearer {{token}}
