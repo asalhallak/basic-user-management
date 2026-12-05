@@ -321,3 +321,14 @@ Content-Type: application/json
   "isActive": true,
   "salary": 1
 }
+
+### Update a user to a loginName already taken (expect 409 Conflict)
+# Create a second user first (for example loginName "asmith"), then PUT that user's id with loginName "jdoe".
+PUT {{baseUrl}}/users/2
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "jdoe",
+  "displayName": "Tries To Steal jdoe"
+}

@@ -529,6 +529,36 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task UpdateUser_DuplicateLoginName_ReturnsConflict()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var firstResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "dup-update-first",
+                DisplayName = "Duplicate Update First"
+            });
+            Assert.Equal(HttpStatusCode.OK, firstResponse.StatusCode);
+
+            var secondResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "dup-update-second",
+                DisplayName = "Duplicate Update Second"
+            });
+            Assert.Equal(HttpStatusCode.OK, secondResponse.StatusCode);
+            var second = await ReadJsonAsync<UserResource>(secondResponse);
+
+            var conflictResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{second.Id}", new UserResource
+            {
+                LoginName = "dup-update-first",
+                DisplayName = "Tries To Steal Login Name"
+            });
+
+            Assert.Equal(HttpStatusCode.Conflict, conflictResponse.StatusCode);
+        }
+
+        [Fact]
         public async Task UpdateUser_NotFound_ReturnsNotFound()
         {
             var token = await LoginAndGetTokenAsync();
