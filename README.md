@@ -636,6 +636,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   ├── api-controllers.md        # AuthController, UsersController, routing, and add-endpoint checklist
 │   ├── api-services.md           # AuthService, UsersService, DI registration, and add-service checklist
 │   ├── api-jwt-authentication.md # API JWT login, signing, validation, and protected routes
+│   ├── client-server-auth.md     # Client vs server auth: AuthGuard vs JWT middleware
 │   ├── cors-configuration.md     # CORS policy for local Angular dev and production tightening
 │   ├── front-end-auth.md       # Angular JWT flow (interceptors, guards, localStorage)
 │   ├── front-end-interceptors.md # HTTP interceptor chain (JWT attach, error handling)
