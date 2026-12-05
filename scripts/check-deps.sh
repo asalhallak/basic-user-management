@@ -6,7 +6,7 @@ usage() {
   cat <<'EOF'
 Usage: check-deps.sh [--help]
 
-Verify that Docker, .NET SDK, Node.js, npm, and curl are available on PATH.
+Verify that Docker (with the Compose V2 plugin), .NET SDK, Node.js, npm, and curl are available.
 Warns when Node.js is not major version 16 (see .nvmrc and CI).
 Also reports whether the optional dotnet-ef global tool is installed.
 
@@ -42,6 +42,17 @@ require() {
 
 echo "==> Required tools"
 require "Docker" docker "docker --version"
+if command -v docker >/dev/null 2>&1; then
+  if docker compose version >/dev/null 2>&1; then
+    compose_version="$(docker compose version 2>/dev/null | head -n1)"
+    echo "OK: Docker Compose (${compose_version})"
+  else
+    echo "FAIL: 'docker compose' not available (Makefile and scripts require the Compose V2 plugin)"
+    echo "      Install Docker Desktop or the docker-compose-plugin package."
+    echo "      The standalone 'docker-compose' binary is not used in this repository."
+    fail=1
+  fi
+fi
 require ".NET SDK" dotnet "dotnet --version"
 require "Node.js" node "node --version"
 require "npm" npm "npm --version"

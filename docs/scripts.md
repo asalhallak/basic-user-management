@@ -46,7 +46,7 @@ Verifies prerequisites listed in the [README](../README.md#prerequisites). Warns
 make check-deps   # equivalent
 ```
 
-**Required tools:** Docker, .NET SDK, Node.js, npm, curl.
+**Required tools:** Docker with the **Compose V2** plugin (`docker compose`; the standalone `docker-compose` binary is not enough), .NET SDK, Node.js, npm, curl.
 
 **Node.js version:** The script prints a warning (not a failure) when the active Node major version is not `16`. Use `nvm use` or install Node 16 before running `npm run build` locally.
 
