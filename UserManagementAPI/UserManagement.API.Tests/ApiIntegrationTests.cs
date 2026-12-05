@@ -132,6 +132,27 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUserById_WithInvalidBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await authedClient.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetUserById_WithExpiredBearerToken_ReturnsUnauthorized()
+        {
+            var expiredToken = CreateExpiredToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(expiredToken);
+
+            var response = await authedClient.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized()
         {
             var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
