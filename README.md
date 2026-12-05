@@ -87,7 +87,7 @@ The solution follows a classic layered layout:
 
 - [.NET SDK 3.1+](https://dotnet.microsoft.com/download)
 - [Node.js 16](https://nodejs.org/) and npm (see `.nvmrc`; Node 17+ may require `NODE_OPTIONS=--openssl-legacy-provider` — see [Troubleshooting](#troubleshooting))
-- [Docker](https://www.docker.com/) (for the database)
+- [Docker](https://www.docker.com/) with the Compose V2 plugin (`docker compose`; used by `make db-up` and the smoke scripts)
 - [curl](https://curl.se/) (for smoke checks and API examples)
 - [dotnet-ef](https://learn.microsoft.com/en-us/ef/core/cli/dotnet) global tool (for migrations)
 
