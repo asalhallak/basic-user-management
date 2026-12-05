@@ -308,6 +308,22 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_NegativeSalary_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "negative-salary",
+                DisplayName = "Negative Salary",
+                Salary = -1
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_MissingDisplayNameField_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();

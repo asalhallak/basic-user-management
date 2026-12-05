@@ -47,8 +47,9 @@ namespace UserManagementAPI.Resources
         [JsonProperty("isActive")]
         public bool IsActive { get; set; }
 
-        /// <summary>Salary amount stored as a float.</summary>
+        /// <summary>Salary amount stored as a float; must be zero or greater when sent.</summary>
         [JsonProperty("salary")]
+        [Range(0, double.MaxValue)]
         public float Salary { get; set; }
 
         /// <summary>Optional profile picture URL; may be null or omitted.</summary>

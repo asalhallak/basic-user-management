@@ -78,7 +78,7 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | `salary` | `Salary` | float | Send explicitly | Send fields to update | Present |
 | `profilePictureUrl` | `ProfilePictureUrl` | string | Optional | Optional | Present (may be null) |
 
-`loginName` and `displayName` are marked `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource` (same pattern as `Credentials`). Missing, empty, or whitespace-only values on `POST` or `PUT` return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
+`loginName` and `displayName` are marked `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource` (same pattern as `Credentials`). Missing, empty, or whitespace-only values on `POST` or `PUT` return `400 Bad Request`. `salary` must be zero or greater when included in the body (`[Range(0, double.MaxValue)]`); negative values return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
 
 **Example create body:**
 
