@@ -167,6 +167,17 @@ Content-Type: application/json
   "displayName": "\t"
 }
 
+### Create user with negative salary (expect 400)
+POST {{baseUrl}}/users
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "negative-salary-example",
+  "displayName": "Negative Salary Example",
+  "salary": -1
+}
+
 ### Update user with empty loginName (expect 400; replace id with a real ID)
 PUT {{baseUrl}}/users/1
 Authorization: Bearer {{token}}
@@ -223,6 +234,17 @@ Content-Type: application/json
 {
   "loginName": "jdoe",
   "displayName": "   "
+}
+
+### Update user with negative salary (expect 400; replace id with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "loginName": "jdoe",
+  "displayName": "Jane Doe",
+  "salary": -1
 }
 
 ### Users endpoint without a token (expect 401)

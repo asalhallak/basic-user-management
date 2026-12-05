@@ -504,6 +504,31 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task UpdateUser_NegativeSalary_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-negative-salary",
+                DisplayName = "Update Negative Salary",
+                Salary = 100
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-negative-salary",
+                DisplayName = "Update Negative Salary",
+                Salary = -1
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();
