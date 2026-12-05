@@ -240,6 +240,15 @@ Content-Type: application/json
   "displayName": "No Auth"
 }
 
+### Update user without a token (expect 401; replace 1 with a real ID when testing 404 vs 401)
+PUT {{baseUrl}}/users/1
+Content-Type: application/json
+
+{
+  "loginName": "no-auth",
+  "displayName": "No Auth Update"
+}
+
 ### Delete user without a token (expect 401; replace id with a real ID when testing 404 vs 401)
 DELETE {{baseUrl}}/users/1
 

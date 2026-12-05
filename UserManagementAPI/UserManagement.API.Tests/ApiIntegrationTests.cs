@@ -66,6 +66,18 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task UpdateUser_WithoutToken_ReturnsUnauthorized()
+        {
+            var response = await PutJsonAsync(_client, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "no-auth",
+                DisplayName = "No Auth Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithInvalidBearerToken_ReturnsUnauthorized()
         {
             using var authedClient = CreateAuthedClient("invalid-token");
