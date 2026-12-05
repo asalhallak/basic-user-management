@@ -529,6 +529,32 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task UpdateUser_NotFound_ReturnsNotFound()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/99999", new UserResource
+            {
+                LoginName = "missing-user-update",
+                DisplayName = "Missing User Update"
+            });
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_NotFound_ReturnsNotFound()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/99999");
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Fact]
         public async Task UsersCrud_EndToEnd_ReturnsExpectedStatusCodes()
         {
             var token = await LoginAndGetTokenAsync();
