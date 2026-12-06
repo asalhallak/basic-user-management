@@ -217,7 +217,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make db-down` | Stop the SQL Server container |
 | `make db-logs` | Follow SQL Server container logs (helpful when migrations fail) |
 | `make db-reset` | Wipe the database volume and re-apply migrations |
-| `make migrate` | Apply EF Core migrations (retries until SQL Server is ready) |
+| `make migrate` | Wait for SQL Server container health, then apply EF Core migrations (short retry on connection blips) |
 | `make run-api` | Run the API with `dotnet run` (listens on `http://localhost:5000`) |
 | `make run-frontend` | Run the Angular dev server with `npm start` (listens on `http://localhost:4200`) |
 | `make build-api` | Build the .NET solution |
@@ -670,7 +670,8 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   ├── defaults.sh             # Shared API_URL, AUTH_*, and FRONTEND_URL defaults for smoke scripts
 │   ├── get-token.sh            # Fetch a JWT from the local API
 │   ├── status.sh               # Show whether database, API, and front end are up
-│   └── verify-stack.sh         # Smoke-check database + API locally
+│   ├── verify-stack.sh         # Smoke-check database + API locally
+│   └── wait-for-db.sh          # Poll until SQL Server container is healthy (used by make migrate)
 ├── front-end/                  # Angular SPA
 │   └── src/app/
 │       ├── auth/               # Login & register

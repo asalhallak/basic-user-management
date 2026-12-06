@@ -12,6 +12,7 @@ Smoke and status scripts (`status.sh`, `get-token.sh`, `verify-stack.sh`) load s
 | [`status.sh`](../scripts/status.sh) | `make status` | Report whether the database container, API, and front end appear to be running | Always `0` (informational) |
 | [`get-token.sh`](../scripts/get-token.sh) | `make token` | Print a JWT from `POST /api/v1/auth/login` | `0` with token on stdout; `1` if the API is unreachable or login fails |
 | [`verify-stack.sh`](../scripts/verify-stack.sh) | `make verify`, `make verify-api` | Smoke-check database, JWT protection, login, authenticated users, and optionally the front end | `0` when all checks pass; `1` on the first failure |
+| [`wait-for-db.sh`](../scripts/wait-for-db.sh) | `make migrate` (first step) | Poll until the SQL Server container is healthy and ready for connections | `0` when ready; `1` if stopped, unhealthy, or timed out |
 
 Environment variable overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`, `FRONTEND_URL`, `SKIP_FRONTEND`) are documented in [environment-variables.md](environment-variables.md).
 
@@ -81,6 +82,18 @@ TOKEN=$(make token)
 ```
 
 Default credentials match the [default login](../README.md#default-login): `admin` / `123456789`. Override with `AUTH_USER` and `AUTH_PASSWORD` when testing different accounts.
+
+## wait-for-db.sh
+
+Polls `docker compose` until the `db` service reports **healthy** (see `docker-compose.yml` health check) or **running** when no health check is defined. Used by `make migrate` before `dotnet ef database update` so migrations do not fail repeatedly while SQL Server is still starting.
+
+```bash
+make db-up
+./scripts/wait-for-db.sh
+make migrate   # runs wait-for-db.sh, then applies migrations
+```
+
+Override polling with `WAIT_FOR_DB_ATTEMPTS` (default `24`) and `WAIT_FOR_DB_INTERVAL` (default `5` seconds).
 
 ## verify-stack.sh
 
