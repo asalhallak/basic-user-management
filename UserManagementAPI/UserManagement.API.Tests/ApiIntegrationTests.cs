@@ -121,9 +121,7 @@ namespace UserManagementAPI.Tests
         [Fact]
         public async Task GetUsers_WithWrongSecretBearerToken_ReturnsUnauthorized()
         {
-            var forgedToken = CreateTokenWithSecret(
-                AuthService.DevUserName,
-                "wrong-secret-not-used-by-api-min-32-chars!!");
+            var forgedToken = CreateWrongSecretToken(AuthService.DevUserName);
             using var authedClient = CreateAuthedClient(forgedToken);
 
             var response = await authedClient.GetAsync("/api/v1/users");
@@ -225,6 +223,58 @@ namespace UserManagementAPI.Tests
         {
             var expiredToken = CreateExpiredToken(AuthService.DevUserName);
             using var authedClient = CreateAuthedClient(expiredToken);
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetUserById_WithWrongSecretBearerToken_ReturnsUnauthorized()
+        {
+            var forgedToken = CreateWrongSecretToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(forgedToken);
+
+            var response = await authedClient.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WithWrongSecretBearerToken_ReturnsUnauthorized()
+        {
+            var forgedToken = CreateWrongSecretToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(forgedToken);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "wrong-secret-jwt-create",
+                DisplayName = "Wrong Secret JWT Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithWrongSecretBearerToken_ReturnsUnauthorized()
+        {
+            var forgedToken = CreateWrongSecretToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(forgedToken);
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "wrong-secret-jwt-update",
+                DisplayName = "Wrong Secret JWT Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithWrongSecretBearerToken_ReturnsUnauthorized()
+        {
+            var forgedToken = CreateWrongSecretToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(forgedToken);
 
             var response = await authedClient.DeleteAsync("/api/v1/users/1");
 
@@ -753,6 +803,11 @@ namespace UserManagementAPI.Tests
                 "integration-test-jwt-secret-key-min-32-chars",
                 notBefore: DateTime.UtcNow.AddDays(-2),
                 expires: DateTime.UtcNow.AddDays(-1));
+
+        private static string CreateWrongSecretToken(string userName) =>
+            CreateTokenWithSecret(
+                userName,
+                "wrong-secret-not-used-by-api-min-32-chars!!");
 
         private static string CreateTokenWithSecret(
             string userName,

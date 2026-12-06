@@ -10,6 +10,8 @@
 @password = 123456789
 # Expired JWT signed with the development JwtSecret in appsettings.json (nbf/exp in the past).
 @expiredDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTc5NjQzNjMxMn0.lR_c-8mLIHxr9101s0hnJMQmNVVyRJmirxko3dS2mUw
+# Well-formed JWT signed with a different secret than appsettings JwtSecret (wrong signing key).
+@wrongSecretDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTg5NjQzNjMxMn0.WgTdQjGtnDPtnYBtRmw8f7A6u_kC2r3QWMNBpVvCL5U
 
 ### Log in (no auth required)
 # @name login
@@ -339,6 +341,38 @@ Content-Type: application/json
 ### Delete user with an expired dev JWT (expect 401; replace id with a real ID)
 DELETE {{baseUrl}}/users/1
 Authorization: Bearer {{expiredDevToken}}
+
+### Users endpoint with a wrong-signing-key dev JWT (expect 401)
+GET {{baseUrl}}/users
+Authorization: Bearer {{wrongSecretDevToken}}
+
+### Get user by ID with a wrong-signing-key dev JWT (expect 401)
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{wrongSecretDevToken}}
+
+### Create user with a wrong-signing-key dev JWT (expect 401)
+POST {{baseUrl}}/users
+Authorization: Bearer {{wrongSecretDevToken}}
+Content-Type: application/json
+
+{
+  "loginName": "wrong-secret-jwt-create",
+  "displayName": "Wrong Secret JWT Create"
+}
+
+### Update user with a wrong-signing-key dev JWT (expect 401; replace 1 with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{wrongSecretDevToken}}
+Content-Type: application/json
+
+{
+  "loginName": "wrong-secret-jwt-update",
+  "displayName": "Wrong Secret JWT Update"
+}
+
+### Delete user with a wrong-signing-key dev JWT (expect 401; replace id with a real ID)
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer {{wrongSecretDevToken}}
 
 ### Users endpoint with an empty Bearer credential (expect 401)
 GET {{baseUrl}}/users
