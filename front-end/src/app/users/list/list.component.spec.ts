@@ -229,6 +229,32 @@ describe('ListComponent', () => {
         deleteSubject.complete();
     });
 
+    it('sets aria-busy on the delete button while delete is in flight', () => {
+        const deleteSubject = new Subject<void>();
+        accountServiceSpy.getAll.and.returnValue(of(sampleUsers.map(user => ({ ...user }))));
+        accountServiceSpy.delete.and.returnValue(deleteSubject.asObservable());
+
+        fixture.detectChanges();
+        component.deleteUser('1');
+        fixture.detectChanges();
+
+        const buttons = (fixture.nativeElement as HTMLElement).querySelectorAll('.btn-delete-user');
+        expect(buttons[0].getAttribute('aria-busy')).toBe('true');
+        expect(buttons[1].hasAttribute('aria-busy')).toBe(false);
+    });
+
+    it('clears aria-busy on the delete button when delete fails', () => {
+        accountServiceSpy.getAll.and.returnValue(of(sampleUsers.map(user => ({ ...user }))));
+        accountServiceSpy.delete.and.returnValue(throwError(() => new Error('Server error')));
+
+        fixture.detectChanges();
+        component.deleteUser('1');
+        fixture.detectChanges();
+
+        const button = (fixture.nativeElement as HTMLElement).querySelector('.btn-delete-user');
+        expect(button?.hasAttribute('aria-busy')).toBe(false);
+    });
+
     it('does nothing when delete is called before users load', () => {
         accountServiceSpy.getAll.and.returnValue(of(sampleUsers));
 
