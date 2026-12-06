@@ -282,6 +282,30 @@ Authorization: Bearer invalid-token
 GET {{baseUrl}}/users/1
 Authorization: Bearer invalid-token
 
+### Create user with an invalid token (expect 401)
+POST {{baseUrl}}/users
+Authorization: Bearer invalid-token
+Content-Type: application/json
+
+{
+  "loginName": "invalid-jwt-create",
+  "displayName": "Invalid JWT Create"
+}
+
+### Update user with an invalid token (expect 401; replace 1 with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer invalid-token
+Content-Type: application/json
+
+{
+  "loginName": "invalid-jwt-update",
+  "displayName": "Invalid JWT Update"
+}
+
+### Delete user with an invalid token (expect 401; replace id with a real ID)
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer invalid-token
+
 ### Users endpoint with an empty Bearer credential (expect 401)
 GET {{baseUrl}}/users
 Authorization: Bearer

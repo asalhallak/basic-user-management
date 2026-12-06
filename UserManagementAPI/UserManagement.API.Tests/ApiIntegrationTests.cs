@@ -153,6 +153,85 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_WithInvalidBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "invalid-jwt-create",
+                DisplayName = "Invalid JWT Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithInvalidBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "invalid-jwt-update",
+                DisplayName = "Invalid JWT Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithInvalidBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("invalid-token");
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WithExpiredBearerToken_ReturnsUnauthorized()
+        {
+            var expiredToken = CreateExpiredToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(expiredToken);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "expired-jwt-create",
+                DisplayName = "Expired JWT Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithExpiredBearerToken_ReturnsUnauthorized()
+        {
+            var expiredToken = CreateExpiredToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(expiredToken);
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "expired-jwt-update",
+                DisplayName = "Expired JWT Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithExpiredBearerToken_ReturnsUnauthorized()
+        {
+            var expiredToken = CreateExpiredToken(AuthService.DevUserName);
+            using var authedClient = CreateAuthedClient(expiredToken);
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized()
         {
             var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
