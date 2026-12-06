@@ -47,11 +47,27 @@ http_code() {
 echo "==> Local stack status"
 echo ""
 
-if docker compose ps --status running 2>/dev/null | grep -q 'db'; then
-  echo "  Database (docker)   running"
-else
-  echo "  Database (docker)   stopped  (start: make db-up)"
-fi
+db_health="$(db_container_health || true)"
+case "${db_health}" in
+  healthy)
+    echo "  Database (docker)   running (healthy)"
+    ;;
+  starting)
+    echo "  Database (docker)   running (health: starting)  (wait, then: make migrate)"
+    ;;
+  unhealthy)
+    echo "  Database (docker)   running (health: unhealthy)  (see: make db-logs)"
+    ;;
+  running)
+    echo "  Database (docker)   running"
+    ;;
+  stopped)
+    echo "  Database (docker)   stopped  (start: make db-up)"
+    ;;
+  *)
+    echo "  Database (docker)   running (health: ${db_health})"
+    ;;
+esac
 
 api_code="$(http_code "${USERS_ENDPOINT}")"
 if [[ "${api_code}" == "401" ]]; then
