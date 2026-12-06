@@ -8,6 +8,8 @@
 @baseUrl = http://localhost:5000/api/v1
 @userName = admin
 @password = 123456789
+# Expired JWT signed with the development JwtSecret in appsettings.json (nbf/exp in the past).
+@expiredDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTc5NjQzNjMxMn0.lR_c-8mLIHxr9101s0hnJMQmNVVyRJmirxko3dS2mUw
 
 ### Log in (no auth required)
 # @name login
@@ -305,6 +307,38 @@ Content-Type: application/json
 ### Delete user with an invalid token (expect 401; replace id with a real ID)
 DELETE {{baseUrl}}/users/1
 Authorization: Bearer invalid-token
+
+### Users endpoint with an expired dev JWT (expect 401)
+GET {{baseUrl}}/users
+Authorization: Bearer {{expiredDevToken}}
+
+### Get user by ID with an expired dev JWT (expect 401)
+GET {{baseUrl}}/users/1
+Authorization: Bearer {{expiredDevToken}}
+
+### Create user with an expired dev JWT (expect 401)
+POST {{baseUrl}}/users
+Authorization: Bearer {{expiredDevToken}}
+Content-Type: application/json
+
+{
+  "loginName": "expired-jwt-create",
+  "displayName": "Expired JWT Create"
+}
+
+### Update user with an expired dev JWT (expect 401; replace 1 with a real ID)
+PUT {{baseUrl}}/users/1
+Authorization: Bearer {{expiredDevToken}}
+Content-Type: application/json
+
+{
+  "loginName": "expired-jwt-update",
+  "displayName": "Expired JWT Update"
+}
+
+### Delete user with an expired dev JWT (expect 401; replace id with a real ID)
+DELETE {{baseUrl}}/users/1
+Authorization: Bearer {{expiredDevToken}}
 
 ### Users endpoint with an empty Bearer credential (expect 401)
 GET {{baseUrl}}/users

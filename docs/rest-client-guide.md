@@ -68,7 +68,8 @@ The file also includes negative tests at the bottom:
 |---------|-----------------|------------------|
 | Invalid login | `401` | Wrong password is rejected |
 | Users without token | `401` | JWT protection is active |
-| Users with invalid token | `401` | Forged or expired tokens are rejected |
+| Users with invalid token | `401` | Malformed or wrong-signing-key bearer values are rejected |
+| Users with expired dev JWT | `401` | Past `exp` (uses `@expiredDevToken` signed with the sample `JwtSecret`) |
 
 ## Tips
 
