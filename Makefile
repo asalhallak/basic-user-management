@@ -40,16 +40,16 @@ run-frontend: ## Run the Angular dev server (blocks; http://localhost:4200)
 	cd front-end && npm start
 
 migrate: ## Apply EF Core migrations to the local database
-	@echo "Waiting for SQL Server to accept connections..."
-	@for i in 1 2 3 4 5 6 7 8 9 10 11 12; do \
+	./scripts/wait-for-db.sh
+	@for i in 1 2 3; do \
 		if cd UserManagementAPI/UserManagement.DataAccess.EFCore && \
 		   dotnet ef database update --startup-project ../UserManagement.API; then \
 			exit 0; \
 		fi; \
-		echo "  attempt $$i failed; retrying in 5s..."; \
+		echo "  migration attempt $$i failed; retrying in 5s..."; \
 		sleep 5; \
 	done; \
-	echo "FAIL: migrations did not succeed after 12 attempts"; \
+	echo "FAIL: migrations did not succeed after 3 attempts"; \
 	exit 1
 
 build-api: ## Build the .NET solution

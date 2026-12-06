@@ -25,7 +25,7 @@ make db-logs    # follow container logs when migrations fail
 make status     # confirm the db container is running
 ```
 
-`docker-compose.yml` defines a **health check** that runs `sqlcmd` inside the container (same tooling as [Inspect data with sqlcmd](#inspect-data-with-sqlcmd)). After `make db-up`, run `docker compose ps` and wait until the `db` service shows **healthy** before `make migrate` if migrations fail on the first attempt. `make migrate` still retries automatically when SQL Server is slow to start.
+`docker-compose.yml` defines a **health check** that runs `sqlcmd` inside the container (same tooling as [Inspect data with sqlcmd](#inspect-data-with-sqlcmd)). `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core applies migrations only after the container is **healthy** (or running without a health check). It still retries the `dotnet ef database update` step a few times if the connection fails briefly after the health check passes.
 
 First-time setup applies migrations automatically:
 
