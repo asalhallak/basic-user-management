@@ -667,6 +667,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   └── api-examples.http       # REST Client requests for local API testing
 ├── scripts/
 │   ├── check-deps.sh           # Verify local prerequisites
+│   ├── defaults.sh             # Shared API_URL, AUTH_*, and FRONTEND_URL defaults for smoke scripts
 │   ├── get-token.sh            # Fetch a JWT from the local API
 │   ├── status.sh               # Show whether database, API, and front end are up
 │   └── verify-stack.sh         # Smoke-check database + API locally
