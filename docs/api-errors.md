@@ -17,7 +17,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 
 ## Users — documented vs actual behavior
 
-`GET /users/{id}` and `DELETE /users/{id}` return `404 Not Found` when the ID does not exist. `PUT /users/{id}` follows the same pattern: the service checks for the user before updating.
+`GET /users/{id}`, `PUT /users/{id}`, and `DELETE /users/{id}` return `404 Not Found` when the ID does not exist. Dedicated integration tests cover each verb: `GetUserById_NotFound_ReturnsNotFound`, `UpdateUser_NotFound_ReturnsNotFound`, and `DeleteUser_NotFound_ReturnsNotFound` in `ApiIntegrationTests.cs` (the end-to-end CRUD test also asserts get-by-id `404` after delete).
 
 | Situation | Documented | Actual today | Body |
 |-----------|------------|--------------|------|

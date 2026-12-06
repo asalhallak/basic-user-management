@@ -709,6 +709,17 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUserById_NotFound_ReturnsNotFound()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await authedClient.GetAsync("/api/v1/users/99999");
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Fact]
         public async Task UpdateUser_NotFound_ReturnsNotFound()
         {
             var token = await LoginAndGetTokenAsync();
