@@ -38,12 +38,34 @@ USERS_ENDPOINT="${API_URL}/api/v1/users"
 LOGIN_ENDPOINT="${API_URL}/api/v1/auth/login"
 
 echo "==> Database (docker compose)"
-if ! docker compose ps --status running 2>/dev/null | grep -q 'db'; then
-  echo "FAIL: SQL Server container 'db' is not running."
-  echo "Start it with: docker compose up -d"
-  exit 1
-fi
-echo "OK: db container is running"
+db_health="$(db_container_health || true)"
+case "${db_health}" in
+  healthy)
+    echo "OK: db container is running (healthy)"
+    ;;
+  starting)
+    echo "FAIL: db container is running but health check is still starting."
+    echo "Wait until 'docker compose ps' shows healthy, then retry. See: make db-logs"
+    exit 1
+    ;;
+  unhealthy)
+    echo "FAIL: db container is unhealthy."
+    echo "Inspect logs with: make db-logs"
+    exit 1
+    ;;
+  running)
+    echo "OK: db container is running"
+    ;;
+  stopped)
+    echo "FAIL: SQL Server container 'db' is not running."
+    echo "Start it with: docker compose up -d"
+    exit 1
+    ;;
+  *)
+    echo "FAIL: db container health is '${db_health}' (expected healthy)."
+    exit 1
+    ;;
+esac
 
 echo ""
 echo "==> API (${USERS_ENDPOINT})"

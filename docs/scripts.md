@@ -54,7 +54,7 @@ make check-deps   # equivalent
 
 ## status.sh
 
-Prints whether the SQL Server container, API, and Angular dev server respond. Does not log in or validate JWT behavior.
+Prints whether the SQL Server container, API, and Angular dev server respond. When `docker-compose.yml` defines a health check, the database line includes **healthy**, **starting**, or **unhealthy** from `docker compose ps`. Does not log in or validate JWT behavior.
 
 ```bash
 ./scripts/status.sh
@@ -86,7 +86,7 @@ Default credentials match the [default login](../README.md#default-login): `admi
 
 Runs an ordered smoke test:
 
-1. SQL Server container is running (`docker compose`)
+1. SQL Server container is running and **healthy** when a compose health check is defined (`docker compose`; fails while status is **starting** or **unhealthy**)
 2. `GET /api/v1/users` returns `401` without a token
 3. Login returns `200` with a JWT
 4. `GET /api/v1/users` returns `200` with the JWT
