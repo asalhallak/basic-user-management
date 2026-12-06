@@ -25,6 +25,8 @@ make db-logs    # follow container logs when migrations fail
 make status     # confirm the db container is running
 ```
 
+`docker-compose.yml` defines a **health check** that runs `sqlcmd` inside the container (same tooling as [Inspect data with sqlcmd](#inspect-data-with-sqlcmd)). After `make db-up`, run `docker compose ps` and wait until the `db` service shows **healthy** before `make migrate` if migrations fail on the first attempt. `make migrate` still retries automatically when SQL Server is slow to start.
+
 First-time setup applies migrations automatically:
 
 ```bash

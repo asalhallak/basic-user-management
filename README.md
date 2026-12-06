@@ -755,7 +755,7 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Migration fails with a connection error | SQL Server container is still starting | Wait 15–30 seconds after `docker compose up -d`, then retry `dotnet ef database update`. Use `make db-logs` to watch startup progress |
+| Migration fails with a connection error | SQL Server container is still starting | Wait until `docker compose ps` shows the `db` service as **healthy** (or 15–30 seconds after `docker compose up -d`), then retry `dotnet ef database update`. Use `make db-logs` to watch startup progress |
 | `Cannot open database "UserManagement"` | Migrations not applied | Run the migration step from [Getting started](#getting-started) |
 | Port `1434` already in use | Another SQL Server instance on the host | Stop the conflicting service or change the host port in `docker-compose.yml` and update `appsettings.json` to match |
 | API returns `401` on all user endpoints | Missing or expired JWT | Log in again via `/api/v1/auth/login` and include `Authorization: Bearer <token>` |
