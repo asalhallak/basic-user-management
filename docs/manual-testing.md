@@ -56,7 +56,7 @@ make status
 make verify       # or: make verify-api
 ```
 
-`make verify` confirms the database container is up, the API returns `401` without a token, login succeeds, authenticated `GET /users` works, and the Angular dev server responds on port `4200`. See [README — Verify the stack](../README.md#verify-the-stack) for environment variable overrides.
+`make verify` confirms the database container is up, the API returns `401` without a token, login with a wrong password returns `401`, login with dev credentials succeeds, authenticated `GET /users` works, and the Angular dev server responds on port `4200`. See [README — Verify the stack](../README.md#verify-the-stack) for environment variable overrides.
 
 ## 3. Manual UI walkthrough
 
