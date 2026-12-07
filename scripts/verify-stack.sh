@@ -14,12 +14,13 @@ Smoke-check the local stack:
   4. POST /users returns 401 without a JWT
   5. PUT /users/{id} returns 401 without a JWT
   6. DELETE /users/{id} returns 401 without a JWT
-  7. Login with a wrong password returns 401
-  8. Login with a wrong userName returns 401
-  9. Login with valid credentials returns a JWT
-  10. GET /users succeeds with the JWT
-  11. GET /users/{id} returns 404 for a missing id with a valid JWT
-  12. Angular dev server responds (unless skipped)
+  7. GET /users/{id} returns 401 without a JWT
+  8. Login with a wrong password returns 401
+  9. Login with a wrong userName returns 401
+  10. Login with valid credentials returns a JWT
+  11. GET /users succeeds with the JWT
+  12. GET /users/{id} returns 404 for a missing id with a valid JWT
+  13. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -147,6 +148,20 @@ elif [[ "${delete_no_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for DELETE /users/1 without a JWT, got HTTP ${delete_no_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API get user by id without JWT (${USERS_ENDPOINT}/1)"
+get_by_id_no_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/1" || true)"
+
+if [[ "${get_by_id_no_token_code}" == "401" ]]; then
+  echo "OK: GET /users/1 returned 401 without a JWT"
+elif [[ "${get_by_id_no_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for GET /users/1 without a JWT, got HTTP ${get_by_id_no_token_code}"
   exit 1
 fi
 
