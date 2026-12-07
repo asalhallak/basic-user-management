@@ -269,7 +269,7 @@ Or run the helper script from the repository root (requires Docker, a running AP
 ./scripts/verify-stack.sh
 ```
 
-The script checks the database container, confirms the API returns `401` without a token on `GET /api/v1/users` and `GET /api/v1/users/{id}`, with an invalid Bearer token on `GET /api/v1/users`, and on `POST`, `PUT`, and `DELETE` on `/api/v1/users` without a JWT, confirms login with a wrong password or wrong `userName` returns `401`, logs in with the [default credentials](#default-login), verifies `GET /api/v1/users` succeeds with the returned JWT and `GET /api/v1/users/99999` returns `404` for a missing id, and confirms the front end responds on port `4200`.
+The script checks the database container, confirms the API returns `401` without a token on `GET /api/v1/users` and `GET /api/v1/users/{id}`, with an invalid or empty Bearer credential on `GET /api/v1/users`, and on `POST`, `PUT`, and `DELETE` on `/api/v1/users` without a JWT, confirms login with a wrong password or wrong `userName` returns `401`, logs in with the [default credentials](#default-login), verifies `GET /api/v1/users` succeeds with the returned JWT and `GET /api/v1/users/99999` returns `404` for a missing id, and confirms the front end responds on port `4200`.
 
 | Variable | Default | Purpose |
 |----------|---------|---------|

@@ -103,15 +103,16 @@ Runs an ordered smoke test:
 2. `GET /api/v1/users` returns `401` without a token
 3. `GET /api/v1/users/1` returns `401` without a JWT (matches `GetUserById_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
 4. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-5. `POST /api/v1/users` returns `401` without a JWT (matches `CreateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-6. `PUT /api/v1/users/1` returns `401` without a JWT (matches `UpdateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-7. `DELETE /api/v1/users/1` returns `401` without a JWT (matches `DeleteUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-8. `POST /api/v1/auth/login` with a wrong password returns `401`
-9. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
-10. Login with default dev credentials returns `200` with a JWT
-11. `GET /api/v1/users` returns `200` with the JWT
-12. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
-13. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
+5. `GET /api/v1/users` returns `401` with an empty `Authorization: Bearer` credential (matches `GetUsers_WithEmptyBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+6. `POST /api/v1/users` returns `401` without a JWT (matches `CreateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+7. `PUT /api/v1/users/1` returns `401` without a JWT (matches `UpdateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+8. `DELETE /api/v1/users/1` returns `401` without a JWT (matches `DeleteUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+9. `POST /api/v1/auth/login` with a wrong password returns `401`
+10. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
+11. Login with default dev credentials returns `200` with a JWT
+12. `GET /api/v1/users` returns `200` with the JWT
+13. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
+14. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
 ```bash
 ./scripts/verify-stack.sh
