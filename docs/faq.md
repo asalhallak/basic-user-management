@@ -26,7 +26,7 @@ See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 | Command | Fails on error? | What it checks |
 |---------|-----------------|----------------|
 | `make status` | No (informational) | Whether the database container, API, and front end appear reachable |
-| `make verify` | Yes | Full smoke test: DB up, `401` without JWT, login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
+| `make verify` | Yes | Full smoke test: DB up, `GET /health`, `401` without JWT (including non-Bearer schemes), login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
 
 Use `status` for a quick snapshot; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
 
