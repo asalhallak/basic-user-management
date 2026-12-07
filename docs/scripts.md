@@ -101,11 +101,13 @@ Runs an ordered smoke test:
 
 1. SQL Server container is running and **healthy** when a compose health check is defined (`docker compose`; fails while status is **starting** or **unhealthy**)
 2. `GET /api/v1/users` returns `401` without a token
-3. `POST /api/v1/auth/login` with a wrong password returns `401`
-4. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
-5. Login with default dev credentials returns `200` with a JWT
-6. `GET /api/v1/users` returns `200` with the JWT
-7. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
+3. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+4. `POST /api/v1/auth/login` with a wrong password returns `401`
+5. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
+6. Login with default dev credentials returns `200` with a JWT
+7. `GET /api/v1/users` returns `200` with the JWT
+8. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
+9. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
 ```bash
 ./scripts/verify-stack.sh
