@@ -68,6 +68,17 @@ The register form creates a user record while you are already logged in. On succ
 
 `POST /api/v1/users` requires a JWT. The register form is **not** public sign-up — log in with the [default credentials](../README.md#default-login) (`admin` / `123456789`) first. See [Authentication vs user data](../README.md#authentication-vs-user-data).
 
+### Where are the default login credentials defined?
+
+The development login pair is centralized in code and mirrored in scripts:
+
+| Location | What to change |
+|----------|----------------|
+| `UserManagementAPI/UserManagement.API/Services/AuthService.cs` | `AuthService.DevUserName` and `AuthService.DevPassword` — the values `Login()` compares against |
+| `scripts/defaults.sh` | `AUTH_USER` and `AUTH_PASSWORD` defaults used by `get-token.sh`, `verify-stack.sh`, and `make token` |
+
+API unit and integration tests reference `AuthService` constants so credential changes stay in one place. After editing `defaults.sh`, no rebuild is required; after editing `AuthService`, restart the API. The README [default login](../README.md#default-login) table and [environment-variables.md](environment-variables.md) describe the same defaults for documentation only.
+
 ### I created a user — why can't I log in with that account?
 
 Login and user records are separate in this sample:
