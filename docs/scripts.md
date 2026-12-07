@@ -103,12 +103,14 @@ Runs an ordered smoke test:
 2. `GET /api/v1/users` returns `401` without a token
 3. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
 4. `POST /api/v1/users` returns `401` without a JWT (matches `CreateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-5. `POST /api/v1/auth/login` with a wrong password returns `401`
-6. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
-7. Login with default dev credentials returns `200` with a JWT
-8. `GET /api/v1/users` returns `200` with the JWT
-9. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
-10. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
+5. `PUT /api/v1/users/1` returns `401` without a JWT (matches `UpdateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+6. `DELETE /api/v1/users/1` returns `401` without a JWT (matches `DeleteUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+7. `POST /api/v1/auth/login` with a wrong password returns `401`
+8. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
+9. Login with default dev credentials returns `200` with a JWT
+10. `GET /api/v1/users` returns `200` with the JWT
+11. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
+12. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
 ```bash
 ./scripts/verify-stack.sh

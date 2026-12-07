@@ -12,12 +12,14 @@ Smoke-check the local stack:
   2. API returns 401 without a JWT
   3. GET /users returns 401 with an invalid Bearer token
   4. POST /users returns 401 without a JWT
-  5. Login with a wrong password returns 401
-  6. Login with a wrong userName returns 401
-  7. Login with valid credentials returns a JWT
-  8. GET /users succeeds with the JWT
-  9. GET /users/{id} returns 404 for a missing id with a valid JWT
-  10. Angular dev server responds (unless skipped)
+  5. PUT /users/{id} returns 401 without a JWT
+  6. DELETE /users/{id} returns 401 without a JWT
+  7. Login with a wrong password returns 401
+  8. Login with a wrong userName returns 401
+  9. Login with valid credentials returns a JWT
+  10. GET /users succeeds with the JWT
+  11. GET /users/{id} returns 404 for a missing id with a valid JWT
+  12. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -115,6 +117,36 @@ elif [[ "${create_no_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for POST /users without a JWT, got HTTP ${create_no_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API update user without JWT (${USERS_ENDPOINT}/1)"
+update_no_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X PUT "${USERS_ENDPOINT}/1" \
+  -H "Content-Type: application/json" \
+  -d '{"loginName":"__smoke-no-auth-update__","displayName":"Smoke No Auth Update"}' || true)"
+
+if [[ "${update_no_token_code}" == "401" ]]; then
+  echo "OK: PUT /users/1 returned 401 without a JWT"
+elif [[ "${update_no_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for PUT /users/1 without a JWT, got HTTP ${update_no_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API delete user without JWT (${USERS_ENDPOINT}/1)"
+delete_no_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X DELETE "${USERS_ENDPOINT}/1" || true)"
+
+if [[ "${delete_no_token_code}" == "401" ]]; then
+  echo "OK: DELETE /users/1 returned 401 without a JWT"
+elif [[ "${delete_no_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for DELETE /users/1 without a JWT, got HTTP ${delete_no_token_code}"
   exit 1
 fi
 
