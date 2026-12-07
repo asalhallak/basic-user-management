@@ -30,6 +30,18 @@ See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 
 Use `status` for a quick snapshot; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
 
+### Why does `make migrate` fail with a connection error right after `docker compose up`?
+
+SQL Server inside the `db` container needs time to accept TCP connections. `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core does not run until Docker reports the service as **healthy** (or **running** when no health check is defined). It then retries `dotnet ef database update` up to three times if the connection fails briefly.
+
+If migration still fails:
+
+1. Confirm the container is up: `docker compose ps` or `make status` (starting **health** means keep waiting).
+2. Follow logs: `make db-logs`.
+3. Retry from the repository root: `make migrate`.
+
+For manual `dotnet ef database update`, wait until the container is healthy — see [database.md](database.md) and [README — Troubleshooting](../README.md#troubleshooting).
+
 ## Authentication and users
 
 ### What is the difference between `userName`, `loginName`, and `username`?

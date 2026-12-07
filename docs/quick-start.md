@@ -97,7 +97,7 @@ Angular route guards and JWT interceptors improve UX; the API enforces every req
 
 | Symptom | Quick fix |
 |---------|-----------|
-| Migration connection error | Wait 15–30s after `make setup`, then `make migrate` |
+| Migration connection error | Run `make migrate` from the repo root (waits for SQL Server **healthy** via `scripts/wait-for-db.sh`). If it still fails, `make db-logs`, wait, and retry `make migrate` |
 | API unreachable | Confirm `make run-api` is running on port 5000 |
 | Front end cannot reach API | Check `front-end/src/environments/environment.ts` → `apiUrl` |
 | `401` on user endpoints | Log in again; JWT may have expired |
