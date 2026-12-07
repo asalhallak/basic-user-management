@@ -32,6 +32,7 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 # shellcheck source=defaults.sh
 source "${SCRIPT_DIR}/defaults.sh"
+HEALTH_ENDPOINT="${API_URL}/health"
 USERS_ENDPOINT="${API_URL}/api/v1/users"
 
 http_code() {
@@ -69,13 +70,18 @@ case "${db_health}" in
     ;;
 esac
 
-api_code="$(http_code "${USERS_ENDPOINT}")"
-if [[ "${api_code}" == "401" ]]; then
-  echo "  API (${API_URL})  up (401 without token)"
-elif [[ "${api_code}" == "000" ]]; then
-  echo "  API (${API_URL})  not reachable  (start: make run-api)"
+health_code="$(http_code "${HEALTH_ENDPOINT}")"
+if [[ "${health_code}" == "200" ]]; then
+  echo "  API (${API_URL})  up (GET /health)"
 else
-  echo "  API (${API_URL})  HTTP ${api_code}"
+  api_code="$(http_code "${USERS_ENDPOINT}")"
+  if [[ "${api_code}" == "401" ]]; then
+    echo "  API (${API_URL})  up (401 without token; GET /health returned ${health_code})"
+  elif [[ "${api_code}" == "000" ]]; then
+    echo "  API (${API_URL})  not reachable  (start: make run-api)"
+  else
+    echo "  API (${API_URL})  HTTP ${api_code}"
+  fi
 fi
 
 frontend_code="$(http_code "${FRONTEND_URL}")"

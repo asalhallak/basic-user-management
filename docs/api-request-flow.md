@@ -26,7 +26,7 @@ flowchart TD
 | `UseAuthentication` | Validates the `Authorization: Bearer` JWT on protected routes |
 | `UseAuthorization` | Enforces `[Authorize]` on `UsersController` |
 
-`AuthController` has no `[Authorize]` attribute, so `POST /api/v1/auth/login` is public. All `/api/v1/users` routes require a valid JWT.
+`AuthController` has no `[Authorize]` attribute, so `POST /api/v1/auth/login` is public. `GET /health` is mapped via `MapHealthChecks` and is also anonymous — use it for liveness checks (`make status` and the README verify table). All `/api/v1/users` routes require a valid JWT.
 
 JWT settings live in `appsettings.json` (`JwtSecret`, `JwtExpirationDays`). See [README — Configuration reference](../README.md#configuration-reference).
 
