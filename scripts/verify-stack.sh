@@ -13,15 +13,16 @@ Smoke-check the local stack:
   3. GET /users/{id} returns 401 without a JWT
   4. GET /users returns 401 with an invalid Bearer token
   5. GET /users returns 401 with an empty Bearer credential
-  6. POST /users returns 401 without a JWT
-  7. PUT /users/{id} returns 401 without a JWT
-  8. DELETE /users/{id} returns 401 without a JWT
-  9. Login with a wrong password returns 401
-  10. Login with a wrong userName returns 401
-  11. Login with valid credentials returns a JWT
-  12. GET /users succeeds with the JWT
-  13. GET /users/{id} returns 404 for a missing id with a valid JWT
-  14. Angular dev server responds (unless skipped)
+  6. GET /users returns 401 with a whitespace-only Bearer credential
+  7. POST /users returns 401 without a JWT
+  8. PUT /users/{id} returns 401 without a JWT
+  9. DELETE /users/{id} returns 401 without a JWT
+  10. Login with a wrong password returns 401
+  11. Login with a wrong userName returns 401
+  12. Login with valid credentials returns a JWT
+  13. GET /users succeeds with the JWT
+  14. GET /users/{id} returns 404 for a missing id with a valid JWT
+  15. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -133,6 +134,21 @@ elif [[ "${empty_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for empty Bearer credential, got HTTP ${empty_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API whitespace-only Bearer token (${USERS_ENDPOINT})"
+whitespace_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}" \
+  -H "Authorization: Bearer    " || true)"
+
+if [[ "${whitespace_token_code}" == "401" ]]; then
+  echo "OK: API returned 401 for a whitespace-only Bearer credential"
+elif [[ "${whitespace_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for whitespace-only Bearer credential, got HTTP ${whitespace_token_code}"
   exit 1
 fi
 
