@@ -10,11 +10,13 @@ Usage: verify-stack.sh [--help]
 Smoke-check the local stack:
   1. SQL Server container (docker compose)
   2. API returns 401 without a JWT
-  3. Login with a wrong password returns 401
-  4. Login with a wrong userName returns 401
-  5. Login with valid credentials returns a JWT
-  6. GET /users succeeds with the JWT
-  7. Angular dev server responds (unless skipped)
+  3. GET /users returns 401 with an invalid Bearer token
+  4. Login with a wrong password returns 401
+  5. Login with a wrong userName returns 401
+  6. Login with valid credentials returns a JWT
+  7. GET /users succeeds with the JWT
+  8. GET /users/{id} returns 404 for a missing id with a valid JWT
+  9. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -81,6 +83,21 @@ elif [[ "${http_code}" == "000" ]]; then
   exit 1
 else
   echo "WARN: Expected 401, got ${http_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API invalid Bearer token (${USERS_ENDPOINT})"
+invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}" \
+  -H "Authorization: Bearer not-a-valid-jwt" || true)"
+
+if [[ "${invalid_token_code}" == "401" ]]; then
+  echo "OK: API returned 401 for an invalid Bearer token"
+elif [[ "${invalid_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for invalid Bearer token, got HTTP ${invalid_token_code}"
   exit 1
 fi
 
@@ -153,6 +170,21 @@ elif [[ "${auth_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 200 with a valid token, got HTTP ${auth_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> Missing user by id (${USERS_ENDPOINT}/99999)"
+missing_id_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/99999" \
+  -H "Authorization: Bearer ${token}" || true)"
+
+if [[ "${missing_id_code}" == "404" ]]; then
+  echo "OK: GET /users/99999 returned 404 with a valid JWT"
+elif [[ "${missing_id_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the users endpoint at ${USERS_ENDPOINT}"
+  exit 1
+else
+  echo "FAIL: Expected 404 for missing user id, got HTTP ${missing_id_code}"
   exit 1
 fi
 
