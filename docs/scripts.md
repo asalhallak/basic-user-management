@@ -102,9 +102,10 @@ Runs an ordered smoke test:
 1. SQL Server container is running and **healthy** when a compose health check is defined (`docker compose`; fails while status is **starting** or **unhealthy**)
 2. `GET /api/v1/users` returns `401` without a token
 3. `POST /api/v1/auth/login` with a wrong password returns `401`
-4. Login with default dev credentials returns `200` with a JWT
-5. `GET /api/v1/users` returns `200` with the JWT
-6. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
+4. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
+5. Login with default dev credentials returns `200` with a JWT
+6. `GET /api/v1/users` returns `200` with the JWT
+7. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
 ```bash
 ./scripts/verify-stack.sh
