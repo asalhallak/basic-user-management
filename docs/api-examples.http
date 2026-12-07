@@ -13,6 +13,9 @@
 # Well-formed JWT signed with a different secret than appsettings JwtSecret (wrong signing key).
 @wrongSecretDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTg5NjQzNjMxMn0.WgTdQjGtnDPtnYBtRmw8f7A6u_kC2r3QWMNBpVvCL5U
 
+### Health check (no auth; outside /api/v1)
+GET http://localhost:5000/health
+
 ### Log in (no auth required)
 # @name login
 POST {{baseUrl}}/auth/login

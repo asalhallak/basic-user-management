@@ -48,6 +48,14 @@ make verify          # full stack (database + API + front end)
 make verify-api      # API only (SKIP_FRONTEND=1)
 ```
 
+Quick API liveness (no JWT; expects HTTP `200` and body `Healthy`):
+
+```bash
+curl -s http://localhost:5000/health
+```
+
+Response shape: [api-responses.md — Health](api-responses.md#health-liveness).
+
 ## Everyday commands
 
 | Command | Purpose |

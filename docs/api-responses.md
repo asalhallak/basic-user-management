@@ -1,8 +1,20 @@
 # API response reference
 
-Example JSON bodies returned by `/api/v1` endpoints. For request shapes and curl examples, see the [README API reference](../README.md#api-reference) and [`api-examples.http`](api-examples.http).
+Example response bodies for the public **health** endpoint and `/api/v1` routes. For request shapes and curl examples, see the [README API reference](../README.md#api-reference) and [`api-examples.http`](api-examples.http).
 
 All successful user payloads use **camelCase** property names (for example `loginName`, `displayName`).
+
+## Health (liveness)
+
+`GET /health` is mapped outside the versioned API prefix. It does not require authentication and does not touch the database — use it to confirm the ASP.NET Core host is listening (`make status`, README verify table).
+
+### `GET /health` — success (`200`)
+
+Plain-text body (default ASP.NET Core health-check writer):
+
+```
+Healthy
+```
 
 ## Authentication
 
