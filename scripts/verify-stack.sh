@@ -9,20 +9,22 @@ Usage: verify-stack.sh [--help]
 
 Smoke-check the local stack:
   1. SQL Server container (docker compose)
-  2. API returns 401 without a JWT (GET /users)
-  3. GET /users/{id} returns 401 without a JWT
-  4. GET /users returns 401 with an invalid Bearer token
-  5. GET /users returns 401 with an empty Bearer credential
-  6. GET /users returns 401 with a whitespace-only Bearer credential
-  7. POST /users returns 401 without a JWT
-  8. PUT /users/{id} returns 401 without a JWT
-  9. DELETE /users/{id} returns 401 without a JWT
-  10. Login with a wrong password returns 401
-  11. Login with a wrong userName returns 401
-  12. Login with valid credentials returns a JWT
-  13. GET /users succeeds with the JWT
-  14. GET /users/{id} returns 404 for a missing id with a valid JWT
-  15. Angular dev server responds (unless skipped)
+  2. API liveness endpoint returns 200 (GET /health)
+  3. API returns 401 without a JWT (GET /users)
+  4. GET /users/{id} returns 401 without a JWT
+  5. GET /users returns 401 with an invalid Bearer token
+  6. GET /users returns 401 with an empty Bearer credential
+  7. GET /users returns 401 with a whitespace-only Bearer credential
+  8. GET /users returns 401 with a Basic Authorization scheme
+  9. POST /users returns 401 without a JWT
+  10. PUT /users/{id} returns 401 without a JWT
+  11. DELETE /users/{id} returns 401 without a JWT
+  12. Login with a wrong password returns 401
+  13. Login with a wrong userName returns 401
+  14. Login with valid credentials returns a JWT
+  15. GET /users succeeds with the JWT
+  16. GET /users/{id} returns 404 for a missing id with a valid JWT
+  17. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -46,6 +48,7 @@ source "${SCRIPT_DIR}/defaults.sh"
 
 USERS_ENDPOINT="${API_URL}/api/v1/users"
 LOGIN_ENDPOINT="${API_URL}/api/v1/auth/login"
+HEALTH_ENDPOINT="${API_URL}/health"
 
 echo "==> Database (docker compose)"
 db_health="$(db_container_health || true)"
@@ -76,6 +79,21 @@ case "${db_health}" in
     exit 1
     ;;
 esac
+
+echo ""
+echo "==> API liveness (${HEALTH_ENDPOINT})"
+health_code="$(curl -s -o /dev/null -w "%{http_code}" "${HEALTH_ENDPOINT}" || true)"
+
+if [[ "${health_code}" == "200" ]]; then
+  echo "OK: GET /health returned 200 (API process is listening)"
+elif [[ "${health_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  echo "Start it with: cd UserManagementAPI/UserManagement.API && dotnet run"
+  exit 1
+else
+  echo "FAIL: Expected 200 from GET /health, got HTTP ${health_code}"
+  exit 1
+fi
 
 echo ""
 echo "==> API (${USERS_ENDPOINT})"
@@ -149,6 +167,22 @@ elif [[ "${whitespace_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for whitespace-only Bearer credential, got HTTP ${whitespace_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API Basic Authorization scheme (${USERS_ENDPOINT})"
+basic_auth_credential="$(printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64 -w 0 2>/dev/null || printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64)"
+basic_auth_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}" \
+  -H "Authorization: Basic ${basic_auth_credential}" || true)"
+
+if [[ "${basic_auth_code}" == "401" ]]; then
+  echo "OK: API returned 401 for a Basic Authorization scheme (JWT Bearer required)"
+elif [[ "${basic_auth_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for Basic Authorization scheme, got HTTP ${basic_auth_code}"
   exit 1
 fi
 
