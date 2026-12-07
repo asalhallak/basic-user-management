@@ -10,9 +10,10 @@ Usage: verify-stack.sh [--help]
 Smoke-check the local stack:
   1. SQL Server container (docker compose)
   2. API returns 401 without a JWT
-  3. Login returns a JWT
-  4. GET /users succeeds with the JWT
-  5. Angular dev server responds (unless skipped)
+  3. Login with bad credentials returns 401
+  4. Login with valid credentials returns a JWT
+  5. GET /users succeeds with the JWT
+  6. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -79,6 +80,24 @@ elif [[ "${http_code}" == "000" ]]; then
   exit 1
 else
   echo "WARN: Expected 401, got ${http_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> Auth login invalid credentials (${LOGIN_ENDPOINT})"
+invalid_login_body="$(printf '{"userName":"%s","password":"wrong-password"}' "${AUTH_USER}")"
+invalid_login_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -d "${invalid_login_body}" || true)"
+invalid_login_http_code="${invalid_login_response##*$'\n'}"
+
+if [[ "${invalid_login_http_code}" == "401" ]]; then
+  echo "OK: Login returned 401 for invalid credentials"
+elif [[ "${invalid_login_http_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the login endpoint at ${LOGIN_ENDPOINT}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for invalid credentials, got HTTP ${invalid_login_http_code}"
   exit 1
 fi
 
