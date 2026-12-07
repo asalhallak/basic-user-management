@@ -65,7 +65,7 @@ make status
 API_URL=http://localhost:5050 FRONTEND_URL=http://localhost:4300 ./scripts/status.sh
 ```
 
-**API interpretation:** HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
+**API interpretation:** When available, HTTP `200` on `GET /health` means the API process is listening. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
 
 When something is stopped or unreachable, start the relevant services (`make db-up`, `make run-api`, `make run-frontend`), then run `make verify` for a full stack check or `make verify-api` when you are not running the Angular dev server.
 

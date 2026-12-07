@@ -53,6 +53,7 @@ namespace UserManagementAPI
         public void ConfigureServices(IServiceCollection services)
         {
             services.AddCorsOrigin();
+            services.AddHealthChecks();
             services.AddControllers();
             services.AddDbContext<ApplicationContext>(options =>
                 options.UseSqlServer(
@@ -107,7 +108,11 @@ namespace UserManagementAPI
             app.UseAuthorization();
             
 
-            app.UseEndpoints(endpoints => { endpoints.MapControllers(); });
+            app.UseEndpoints(endpoints =>
+            {
+                endpoints.MapHealthChecks("/health");
+                endpoints.MapControllers();
+            });
         }
     }
 }

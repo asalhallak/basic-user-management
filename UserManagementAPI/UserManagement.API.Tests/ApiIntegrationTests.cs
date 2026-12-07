@@ -30,6 +30,14 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task Health_ReturnsOkWithoutAuthentication()
+        {
+            var response = await _client.GetAsync("/health");
+
+            Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUsers_WithoutToken_ReturnsUnauthorized()
         {
             var response = await _client.GetAsync("/api/v1/users");
