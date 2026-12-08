@@ -35,6 +35,8 @@ namespace UserManagementAPI.Tests
             var response = await _client.GetAsync("/health");
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            var body = await response.Content.ReadAsStringAsync();
+            Assert.Equal("Healthy", body);
         }
 
         [Fact]

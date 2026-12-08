@@ -100,7 +100,7 @@ Override polling with `WAIT_FOR_DB_ATTEMPTS` (default `24`) and `WAIT_FOR_DB_INT
 Runs an ordered smoke test:
 
 1. SQL Server container is running and **healthy** when a compose health check is defined (`docker compose`; fails while status is **starting** or **unhealthy**)
-2. `GET /health` returns `200` (anonymous liveness; matches `Health_ReturnsOk` in `ApiIntegrationTests`)
+2. `GET /health` returns `200` with plain-text body `Healthy` (anonymous liveness; matches `Health_ReturnsOkWithoutAuthentication` in `ApiIntegrationTests`)
 3. `GET /api/v1/users` returns `401` without a token
 4. `GET /api/v1/users/1` returns `401` without a JWT (matches `GetUserById_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
 5. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
