@@ -5,13 +5,18 @@
 # Example response bodies: docs/api-responses.md
 # Error and edge cases: docs/api-errors.md
 
-@baseUrl = http://localhost:5000/api/v1
+@apiOrigin = http://localhost:5000
+@baseUrl = {{apiOrigin}}/api/v1
 @userName = admin
 @password = 123456789
 # Expired JWT signed with the development JwtSecret in appsettings.json (nbf/exp in the past).
 @expiredDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTc5NjQzNjMxMn0.lR_c-8mLIHxr9101s0hnJMQmNVVyRJmirxko3dS2mUw
 # Well-formed JWT signed with a different secret than appsettings JwtSecret (wrong signing key).
 @wrongSecretDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTg5NjQzNjMxMn0.WgTdQjGtnDPtnYBtRmw8f7A6u_kC2r3QWMNBpVvCL5U
+
+### Health (liveness, no auth; outside /api/v1)
+# Confirms the API process is listening. Same check as make verify and GET /health in ApiIntegrationTests.
+GET {{apiOrigin}}/health
 
 ### Log in (no auth required)
 # @name login

@@ -340,6 +340,14 @@ The Angular app was adapted from a tutorial that used a local fake backend. When
 
 Base path: `/api/v1`
 
+### Health
+
+| Method | Endpoint | Auth | Description |
+|--------|----------|------|-------------|
+| `GET` | `/health` | No | Liveness check (ASP.NET Core health checks; anonymous) |
+
+Returns `200 OK` when the API process is accepting HTTP requests. Use this before JWT-protected routes: a `401` on `/api/v1/users` without a token means JWT middleware is active, but `GET /health` confirms the host is up. See [`api-examples.http`](docs/api-examples.http) and [docs/api-responses.md](docs/api-responses.md).
+
 ### Authentication
 
 | Method | Endpoint | Auth | Description |
