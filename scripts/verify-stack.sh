@@ -13,23 +13,26 @@ Smoke-check the local stack:
   3. API returns 401 without a JWT (GET /users)
   4. GET /users/{id} returns 401 without a JWT
   5. GET /users/{id} returns 401 with an invalid Bearer token
-  6. GET /users returns 401 with an invalid Bearer token
-  7. GET /users returns 401 with an empty Bearer credential
-  8. GET /users returns 401 with a whitespace-only Bearer credential
-  9. GET /users returns 401 with a Basic Authorization scheme
-  10. POST /users returns 401 without a JWT
-  11. PUT /users/{id} returns 401 without a JWT
-  12. DELETE /users/{id} returns 401 without a JWT
-  13. Login with an empty userName returns 400
-  14. Login with an empty password returns 400
-  15. Login with a whitespace-only userName returns 400
-  16. Login with a whitespace-only password returns 400
-  17. Login with a wrong password returns 401
-  18. Login with a wrong userName returns 401
-  19. Login with valid credentials returns a JWT
-  20. GET /users succeeds with the JWT
-  21. GET /users/{id} returns 404 for a missing id with a valid JWT
-  22. Angular dev server responds (unless skipped)
+  6. GET /users/{id} returns 401 with an empty Bearer credential
+  7. GET /users/{id} returns 401 with a whitespace-only Bearer credential
+  8. GET /users/{id} returns 401 with a Basic Authorization scheme
+  9. GET /users returns 401 with an invalid Bearer token
+  10. GET /users returns 401 with an empty Bearer credential
+  11. GET /users returns 401 with a whitespace-only Bearer credential
+  12. GET /users returns 401 with a Basic Authorization scheme
+  13. POST /users returns 401 without a JWT
+  14. PUT /users/{id} returns 401 without a JWT
+  15. DELETE /users/{id} returns 401 without a JWT
+  16. Login with an empty userName returns 400
+  17. Login with an empty password returns 400
+  18. Login with a whitespace-only userName returns 400
+  19. Login with a whitespace-only password returns 400
+  20. Login with a wrong password returns 401
+  21. Login with a wrong userName returns 401
+  22. Login with valid credentials returns a JWT
+  23. GET /users succeeds with the JWT
+  24. GET /users/{id} returns 404 for a missing id with a valid JWT
+  25. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -54,6 +57,7 @@ source "${SCRIPT_DIR}/defaults.sh"
 USERS_ENDPOINT="${API_URL}/api/v1/users"
 LOGIN_ENDPOINT="${API_URL}/api/v1/auth/login"
 HEALTH_ENDPOINT="${API_URL}/health"
+basic_auth_credential="$(printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64 -w 0 2>/dev/null || printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64)"
 
 echo "==> Database (docker compose)"
 db_health="$(db_container_health || true)"
@@ -152,6 +156,51 @@ else
 fi
 
 echo ""
+echo "==> API empty Bearer token on get user by id (${USERS_ENDPOINT}/1)"
+get_by_id_empty_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer " || true)"
+
+if [[ "${get_by_id_empty_token_code}" == "401" ]]; then
+  echo "OK: GET /users/1 returned 401 for an empty Bearer credential"
+elif [[ "${get_by_id_empty_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for GET /users/1 with empty Bearer credential, got HTTP ${get_by_id_empty_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API whitespace-only Bearer token on get user by id (${USERS_ENDPOINT}/1)"
+get_by_id_whitespace_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer    " || true)"
+
+if [[ "${get_by_id_whitespace_token_code}" == "401" ]]; then
+  echo "OK: GET /users/1 returned 401 for a whitespace-only Bearer credential"
+elif [[ "${get_by_id_whitespace_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for GET /users/1 with whitespace-only Bearer credential, got HTTP ${get_by_id_whitespace_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API Basic Authorization scheme on get user by id (${USERS_ENDPOINT}/1)"
+get_by_id_basic_auth_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Basic ${basic_auth_credential}" || true)"
+
+if [[ "${get_by_id_basic_auth_code}" == "401" ]]; then
+  echo "OK: GET /users/1 returned 401 for a Basic Authorization scheme (JWT Bearer required)"
+elif [[ "${get_by_id_basic_auth_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for GET /users/1 with Basic Authorization scheme, got HTTP ${get_by_id_basic_auth_code}"
+  exit 1
+fi
+
+echo ""
 echo "==> API invalid Bearer token (${USERS_ENDPOINT})"
 invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}" \
   -H "Authorization: Bearer not-a-valid-jwt" || true)"
@@ -198,7 +247,6 @@ fi
 
 echo ""
 echo "==> API Basic Authorization scheme (${USERS_ENDPOINT})"
-basic_auth_credential="$(printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64 -w 0 2>/dev/null || printf '%s:%s' "${AUTH_USER}" "${AUTH_PASSWORD}" | base64)"
 basic_auth_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}" \
   -H "Authorization: Basic ${basic_auth_credential}" || true)"
 
