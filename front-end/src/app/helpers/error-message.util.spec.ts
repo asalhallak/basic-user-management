@@ -8,6 +8,11 @@ describe('extractHttpErrorMessage', () => {
         expect(extractHttpErrorMessage(err)).toBe('Unauthorized');
     });
 
+    it('returns statusText when the error body is an empty string', () => {
+        const err = new HttpErrorResponse({ error: '', status: 500, statusText: 'Internal Server Error' });
+        expect(extractHttpErrorMessage(err)).toBe('Internal Server Error');
+    });
+
     it('returns a plain-text body when the API responds with a string', () => {
         const err = new HttpErrorResponse({ error: 'Invalid credentials', status: 401 });
         expect(extractHttpErrorMessage(err)).toBe('Invalid credentials');
