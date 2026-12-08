@@ -10,7 +10,7 @@ Smoke and status scripts (`status.sh`, `get-token.sh`, `verify-stack.sh`) load s
 |--------|-----------------|---------|-----------|
 | [`check-deps.sh`](../scripts/check-deps.sh) | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl are on PATH | `0` when all required tools are present; `1` if any are missing |
 | [`status.sh`](../scripts/status.sh) | `make status` | Report whether the database container, API, and front end appear to be running | Always `0` (informational) |
-| [`get-token.sh`](../scripts/get-token.sh) | `make token` | Print a JWT from `POST /api/v1/auth/login` | `0` with token on stdout; `1` if the API is unreachable or login fails |
+| [`get-token.sh`](../scripts/get-token.sh) | `make token` | `GET /health`, then print a JWT from `POST /api/v1/auth/login` | `0` with token on stdout; `1` if liveness fails, the API is unreachable, or login fails |
 | [`verify-stack.sh`](../scripts/verify-stack.sh) | `make verify`, `make verify-api` | Smoke-check database, JWT protection, login, authenticated users, and optionally the front end | `0` when all checks pass; `1` on the first failure |
 | [`wait-for-db.sh`](../scripts/wait-for-db.sh) | `make migrate` (first step) | Poll until the SQL Server container is healthy and ready for connections | `0` when ready; `1` if stopped, unhealthy, or timed out |
 
@@ -71,7 +71,7 @@ When something is stopped or unreachable, start the relevant services (`make db-
 
 ## get-token.sh
 
-Calls `POST /api/v1/auth/login` and prints the JWT to stdout (suitable for shell capture). Requires the API to be running.
+Calls `GET /health` (expects `200`) before `POST /api/v1/auth/login`, then prints the JWT to stdout (suitable for shell capture). The liveness preflight matches step 2 of `verify-stack.sh` so a stopped API fails fast with a clear message instead of a generic login error. Requires the API to be running.
 
 ```bash
 TOKEN=$(./scripts/get-token.sh)

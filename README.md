@@ -240,7 +240,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make status` | Show whether the database, API, and front end are running |
 | `make verify` | Run `./scripts/verify-stack.sh` (full stack) |
 | `make verify-api` | Run verify-stack with `SKIP_FRONTEND=1` (API only) |
-| `make token` | Print a JWT from the running API (for curl or manual testing) |
+| `make token` | `GET /health`, then print a JWT from the running API (for curl or manual testing) |
 
 Example local workflow:
 
