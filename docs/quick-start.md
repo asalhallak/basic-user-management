@@ -51,6 +51,8 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 Quick API liveness (no JWT; expects HTTP `200` and body `Healthy`):
 
 ```bash
+make health          # fails with a clear message if the API is down or unhealthy
+# or:
 curl -s http://localhost:5000/health
 ```
 
@@ -62,6 +64,7 @@ Response shape: [api-responses.md — Health](api-responses.md#health-liveness).
 |---------|---------|
 | `make help` | List all Makefile targets |
 | `make status` | Show whether database, API, and front end are running |
+| `make health` | Confirm `GET /health` returns `200` and body `Healthy` (API must be running) |
 | `make token` | Print a JWT for curl or REST Client |
 | `make build` | Build API and front end |
 | `make test` | Run API and front-end unit tests (after `make build`) |
@@ -106,7 +109,7 @@ Angular route guards and JWT interceptors improve UX; the API enforces every req
 | Symptom | Quick fix |
 |---------|-----------|
 | Migration connection error | Run `make migrate` from the repo root (waits for SQL Server **healthy** via `scripts/wait-for-db.sh`). If it still fails, `make db-logs`, wait, and retry `make migrate` |
-| API unreachable | Confirm `make run-api` is running on port 5000 |
+| API unreachable | Run `make health` for a quick check, then confirm `make run-api` is running on port 5000 |
 | Front end cannot reach API | Check `front-end/src/environments/environment.ts` → `apiUrl` |
 | `401` on user endpoints | Log in again; JWT may have expired |
 
