@@ -9,7 +9,7 @@ Usage: verify-stack.sh [--help]
 
 Smoke-check the local stack:
   1. SQL Server container (docker compose)
-  2. API liveness endpoint returns 200 (GET /health)
+  2. API liveness endpoint returns 200 with body Healthy (GET /health)
   3. API returns 401 without a JWT (GET /users)
   4. GET /users/{id} returns 401 without a JWT
   5. GET /users returns 401 with an invalid Bearer token
@@ -83,10 +83,16 @@ esac
 
 echo ""
 echo "==> API liveness (${HEALTH_ENDPOINT})"
-health_code="$(curl -s -o /dev/null -w "%{http_code}" "${HEALTH_ENDPOINT}" || true)"
+health_response="$(curl -s -w $'\n%{http_code}' "${HEALTH_ENDPOINT}" || true)"
+health_code="${health_response##*$'\n'}"
+health_body="${health_response%$'\n'*}"
 
 if [[ "${health_code}" == "200" ]]; then
-  echo "OK: GET /health returned 200 (API process is listening)"
+  if [[ "${health_body}" != "Healthy" ]]; then
+    echo "FAIL: GET /health returned 200 but body was '${health_body}' (expected 'Healthy')"
+    exit 1
+  fi
+  echo "OK: GET /health returned 200 with body 'Healthy' (API process is listening)"
 elif [[ "${health_code}" == "000" ]]; then
   echo "FAIL: Could not reach the API at ${API_URL}"
   echo "Start it with: cd UserManagementAPI/UserManagement.API && dotnet run"
