@@ -21,7 +21,7 @@ Scripts under `scripts/` and Makefile smoke targets accept the same overrides. R
 
 | Variable | Default | Used by | Purpose |
 |----------|---------|---------|---------|
-| `API_URL` | `http://localhost:5000` | `get-token.sh`, `status.sh`, `verify-stack.sh` | Base URL for `/api/v1` endpoints |
+| `API_URL` | `http://localhost:5000` | `health.sh`, `get-token.sh`, `status.sh`, `verify-stack.sh` | API base URL (used for `GET /health` and `/api/v1` routes) |
 | `AUTH_USER` | `admin` | `get-token.sh`, `verify-stack.sh` | Login username for smoke checks; default matches `AuthService.DevUserName` (see `scripts/defaults.sh`) |
 | `AUTH_PASSWORD` | `123456789` | `get-token.sh`, `verify-stack.sh` | Login password for smoke checks; default matches `AuthService.DevPassword` |
 | `FRONTEND_URL` | `http://localhost:4200` | `status.sh`, `verify-stack.sh` | Angular dev server to probe |
@@ -38,7 +38,7 @@ SKIP_FRONTEND=1 ./scripts/verify-stack.sh
 # or: make verify-api
 ```
 
-Makefile equivalents: `make status`, `make verify`, `make verify-api`, `make token`.
+Makefile equivalents: `make health`, `make status`, `make verify`, `make verify-api`, `make token`.
 
 ## Docker Compose
 
