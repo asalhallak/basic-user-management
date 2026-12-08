@@ -23,16 +23,19 @@ Smoke-check the local stack:
   13. POST /users returns 401 without a JWT
   14. PUT /users/{id} returns 401 without a JWT
   15. DELETE /users/{id} returns 401 without a JWT
-  16. Login with an empty userName returns 400
-  17. Login with an empty password returns 400
-  18. Login with a whitespace-only userName returns 400
-  19. Login with a whitespace-only password returns 400
-  20. Login with a wrong password returns 401
-  21. Login with a wrong userName returns 401
-  22. Login with valid credentials returns a JWT
-  23. GET /users succeeds with the JWT
-  24. GET /users/{id} returns 404 for a missing id with a valid JWT
-  25. Angular dev server responds (unless skipped)
+  16. POST /users returns 401 with an invalid Bearer token
+  17. PUT /users/{id} returns 401 with an invalid Bearer token
+  18. DELETE /users/{id} returns 401 with an invalid Bearer token
+  19. Login with an empty userName returns 400
+  20. Login with an empty password returns 400
+  21. Login with a whitespace-only userName returns 400
+  22. Login with a whitespace-only password returns 400
+  23. Login with a wrong password returns 401
+  24. Login with a wrong userName returns 401
+  25. Login with valid credentials returns a JWT
+  26. GET /users succeeds with the JWT
+  27. GET /users/{id} returns 404 for a missing id with a valid JWT
+  28. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -303,6 +306,55 @@ elif [[ "${delete_no_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for DELETE /users/1 without a JWT, got HTTP ${delete_no_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API create user with invalid Bearer token (${USERS_ENDPOINT})"
+create_invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X POST "${USERS_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer not-a-valid-jwt" \
+  -d '{"loginName":"__smoke-invalid-jwt__","displayName":"Smoke Invalid JWT"}' || true)"
+
+if [[ "${create_invalid_token_code}" == "401" ]]; then
+  echo "OK: POST /users returned 401 for an invalid Bearer token"
+elif [[ "${create_invalid_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for POST /users with invalid Bearer token, got HTTP ${create_invalid_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API update user with invalid Bearer token (${USERS_ENDPOINT}/1)"
+update_invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X PUT "${USERS_ENDPOINT}/1" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer not-a-valid-jwt" \
+  -d '{"loginName":"__smoke-invalid-jwt-update__","displayName":"Smoke Invalid JWT Update"}' || true)"
+
+if [[ "${update_invalid_token_code}" == "401" ]]; then
+  echo "OK: PUT /users/1 returned 401 for an invalid Bearer token"
+elif [[ "${update_invalid_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for PUT /users/1 with invalid Bearer token, got HTTP ${update_invalid_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API delete user with invalid Bearer token (${USERS_ENDPOINT}/1)"
+delete_invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X DELETE "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer not-a-valid-jwt" || true)"
+
+if [[ "${delete_invalid_token_code}" == "401" ]]; then
+  echo "OK: DELETE /users/1 returned 401 for an invalid Bearer token"
+elif [[ "${delete_invalid_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for DELETE /users/1 with invalid Bearer token, got HTTP ${delete_invalid_token_code}"
   exit 1
 fi
 
