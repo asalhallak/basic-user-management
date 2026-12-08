@@ -12,7 +12,7 @@ Useful for a quick liveness check before longer smoke tests.
 Environment variables:
   API_URL   Base API URL (default: http://localhost:5000)
 
-Exit code 0 when HTTP 200 and body is non-empty; 1 otherwise.
+Exit code 0 when HTTP 200 and body is exactly Healthy; 1 otherwise.
 
 Also available as: make health
 EOF
@@ -44,8 +44,12 @@ if [[ "${http_code}" != "200" ]]; then
   exit 1
 fi
 
-if [[ -z "${body}" ]]; then
-  echo "FAIL: GET /health returned an empty body" >&2
+if [[ "${body}" != "Healthy" ]]; then
+  if [[ -z "${body}" ]]; then
+    echo "FAIL: GET /health returned an empty body (expected 'Healthy')" >&2
+  else
+    echo "FAIL: GET /health returned body '${body}' (expected 'Healthy')" >&2
+  fi
   exit 1
 fi
 
