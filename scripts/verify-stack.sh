@@ -12,23 +12,24 @@ Smoke-check the local stack:
   2. API liveness endpoint returns 200 with body Healthy (GET /health)
   3. API returns 401 without a JWT (GET /users)
   4. GET /users/{id} returns 401 without a JWT
-  5. GET /users returns 401 with an invalid Bearer token
-  6. GET /users returns 401 with an empty Bearer credential
-  7. GET /users returns 401 with a whitespace-only Bearer credential
-  8. GET /users returns 401 with a Basic Authorization scheme
-  9. POST /users returns 401 without a JWT
-  10. PUT /users/{id} returns 401 without a JWT
-  11. DELETE /users/{id} returns 401 without a JWT
-  12. Login with an empty userName returns 400
-  13. Login with an empty password returns 400
-  14. Login with a whitespace-only userName returns 400
-  15. Login with a whitespace-only password returns 400
-  16. Login with a wrong password returns 401
-  17. Login with a wrong userName returns 401
-  18. Login with valid credentials returns a JWT
-  19. GET /users succeeds with the JWT
-  20. GET /users/{id} returns 404 for a missing id with a valid JWT
-  21. Angular dev server responds (unless skipped)
+  5. GET /users/{id} returns 401 with an invalid Bearer token
+  6. GET /users returns 401 with an invalid Bearer token
+  7. GET /users returns 401 with an empty Bearer credential
+  8. GET /users returns 401 with a whitespace-only Bearer credential
+  9. GET /users returns 401 with a Basic Authorization scheme
+  10. POST /users returns 401 without a JWT
+  11. PUT /users/{id} returns 401 without a JWT
+  12. DELETE /users/{id} returns 401 without a JWT
+  13. Login with an empty userName returns 400
+  14. Login with an empty password returns 400
+  15. Login with a whitespace-only userName returns 400
+  16. Login with a whitespace-only password returns 400
+  17. Login with a wrong password returns 401
+  18. Login with a wrong userName returns 401
+  19. Login with valid credentials returns a JWT
+  20. GET /users succeeds with the JWT
+  21. GET /users/{id} returns 404 for a missing id with a valid JWT
+  22. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -132,6 +133,21 @@ elif [[ "${get_by_id_no_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for GET /users/1 without a JWT, got HTTP ${get_by_id_no_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API invalid Bearer token on get user by id (${USERS_ENDPOINT}/1)"
+get_by_id_invalid_token_code="$(curl -s -o /dev/null -w "%{http_code}" "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer not-a-valid-jwt" || true)"
+
+if [[ "${get_by_id_invalid_token_code}" == "401" ]]; then
+  echo "OK: GET /users/1 returned 401 for an invalid Bearer token"
+elif [[ "${get_by_id_invalid_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for GET /users/1 with invalid Bearer token, got HTTP ${get_by_id_invalid_token_code}"
   exit 1
 fi
 

@@ -57,7 +57,7 @@ make status
 make verify       # or: make verify-api
 ```
 
-`make verify` confirms the database container is up, `GET /health` returns `200`, the API returns `401` without a token on `GET /users` and `GET /users/{id}`, with an invalid, empty, or whitespace-only Bearer credential or a `Basic` authorization scheme on `GET /users`, and on `POST` / `PUT` / `DELETE` on `/users` without a JWT, login with an empty or whitespace-only `userName` or `password` returns `400` and login with a wrong password or wrong `userName` returns `401`, login with dev credentials succeeds, authenticated `GET /users` works, `GET /users/99999` returns `404` for a missing id, and the Angular dev server responds on port `4200`. See [README — Verify the stack](../README.md#verify-the-stack) for environment variable overrides.
+`make verify` confirms the database container is up, `GET /health` returns `200`, the API returns `401` without a token on `GET /users` and `GET /users/{id}`, with an invalid Bearer credential on `GET /users/{id}` and on `GET /users`, with an empty or whitespace-only Bearer credential or a `Basic` authorization scheme on `GET /users`, and on `POST` / `PUT` / `DELETE` on `/users` without a JWT, login with an empty or whitespace-only `userName` or `password` returns `400` and login with a wrong password or wrong `userName` returns `401`, login with dev credentials succeeds, authenticated `GET /users` works, `GET /users/99999` returns `404` for a missing id, and the Angular dev server responds on port `4200`. See [README — Verify the stack](../README.md#verify-the-stack) for environment variable overrides.
 
 ## 3. Manual UI walkthrough
 
