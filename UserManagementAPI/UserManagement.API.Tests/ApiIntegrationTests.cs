@@ -150,6 +150,42 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task GetUserById_WithEmptyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("");
+
+            var response = await authedClient.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetUserById_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("   ");
+
+            var response = await authedClient.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task GetUserById_WithBasicAuthorizationScheme_ReturnsUnauthorized()
+        {
+            var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
+                "Basic",
+                Convert.ToBase64String(Encoding.UTF8.GetBytes("admin:123456789")));
+
+            var response = await client.GetAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task GetUserById_WithExpiredBearerToken_ReturnsUnauthorized()
         {
             var expiredToken = CreateExpiredToken(AuthService.DevUserName);
