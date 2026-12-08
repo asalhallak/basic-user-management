@@ -12,8 +12,9 @@ Step-by-step instructions for exercising the API with [`api-examples.http`](api-
 ## Send your first request
 
 1. Open [`api-examples.http`](api-examples.http) in the editor.
-2. Click **Send Request** above the `### Log in` block (or use the shortcut shown in the editor gutter).
-3. Confirm the response is `HTTP/1.1 200` with a JSON body containing `userName` and `token`.
+2. (Optional) Send **Health** above the login block — expect `200` with a `Healthy` body when `make run-api` is active.
+3. Click **Send Request** above the `### Log in` block (or use the shortcut shown in the editor gutter).
+4. Confirm the response is `HTTP/1.1 200` with a JSON body containing `userName` and `token`.
 
 The file uses REST Client variables so later requests can reuse the JWT automatically.
 
@@ -21,7 +22,8 @@ The file uses REST Client variables so later requests can reuse the JWT automati
 
 | Variable | Set in file | Purpose |
 |----------|-------------|---------|
-| `@baseUrl` | Top of `api-examples.http` | API root (`http://localhost:5000/api/v1`) |
+| `@apiOrigin` | Top of `api-examples.http` | API host (`http://localhost:5000`; used for `GET /health`) |
+| `@baseUrl` | Top of `api-examples.http` | Versioned API root (`{{apiOrigin}}/api/v1`) |
 | `@userName`, `@password` | Top of file | Default login credentials |
 | `@token` | After login block | Captured from the login response |
 
