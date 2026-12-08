@@ -21,12 +21,14 @@ Smoke-check the local stack:
   11. DELETE /users/{id} returns 401 without a JWT
   12. Login with an empty userName returns 400
   13. Login with an empty password returns 400
-  14. Login with a wrong password returns 401
-  15. Login with a wrong userName returns 401
-  16. Login with valid credentials returns a JWT
-  17. GET /users succeeds with the JWT
-  18. GET /users/{id} returns 404 for a missing id with a valid JWT
-  19. Angular dev server responds (unless skipped)
+  14. Login with a whitespace-only userName returns 400
+  15. Login with a whitespace-only password returns 400
+  16. Login with a wrong password returns 401
+  17. Login with a wrong userName returns 401
+  18. Login with valid credentials returns a JWT
+  19. GET /users succeeds with the JWT
+  20. GET /users/{id} returns 404 for a missing id with a valid JWT
+  21. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -273,6 +275,42 @@ elif [[ "${empty_password_http_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 400 for empty password, got HTTP ${empty_password_http_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> Auth login whitespace-only userName (${LOGIN_ENDPOINT})"
+whitespace_username_body="$(printf '{"userName":"   ","password":"%s"}' "${AUTH_PASSWORD}")"
+whitespace_username_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -d "${whitespace_username_body}" || true)"
+whitespace_username_http_code="${whitespace_username_response##*$'\n'}"
+
+if [[ "${whitespace_username_http_code}" == "400" ]]; then
+  echo "OK: Login returned 400 for whitespace-only userName"
+elif [[ "${whitespace_username_http_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the login endpoint at ${LOGIN_ENDPOINT}"
+  exit 1
+else
+  echo "FAIL: Expected 400 for whitespace-only userName, got HTTP ${whitespace_username_http_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> Auth login whitespace-only password (${LOGIN_ENDPOINT})"
+whitespace_password_body="$(printf '{"userName":"%s","password":"   "}' "${AUTH_USER}")"
+whitespace_password_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -d "${whitespace_password_body}" || true)"
+whitespace_password_http_code="${whitespace_password_response##*$'\n'}"
+
+if [[ "${whitespace_password_http_code}" == "400" ]]; then
+  echo "OK: Login returned 400 for whitespace-only password"
+elif [[ "${whitespace_password_http_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the login endpoint at ${LOGIN_ENDPOINT}"
+  exit 1
+else
+  echo "FAIL: Expected 400 for whitespace-only password, got HTTP ${whitespace_password_http_code}"
   exit 1
 fi
 
