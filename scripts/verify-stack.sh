@@ -20,12 +20,13 @@ Smoke-check the local stack:
   10. PUT /users/{id} returns 401 without a JWT
   11. DELETE /users/{id} returns 401 without a JWT
   12. Login with an empty userName returns 400
-  13. Login with a wrong password returns 401
-  14. Login with a wrong userName returns 401
-  15. Login with valid credentials returns a JWT
-  16. GET /users succeeds with the JWT
-  17. GET /users/{id} returns 404 for a missing id with a valid JWT
-  18. Angular dev server responds (unless skipped)
+  13. Login with an empty password returns 400
+  14. Login with a wrong password returns 401
+  15. Login with a wrong userName returns 401
+  16. Login with valid credentials returns a JWT
+  17. GET /users succeeds with the JWT
+  18. GET /users/{id} returns 404 for a missing id with a valid JWT
+  19. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -254,6 +255,24 @@ elif [[ "${empty_username_http_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 400 for empty userName, got HTTP ${empty_username_http_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> Auth login empty password (${LOGIN_ENDPOINT})"
+empty_password_body="$(printf '{"userName":"%s","password":""}' "${AUTH_USER}")"
+empty_password_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -d "${empty_password_body}" || true)"
+empty_password_http_code="${empty_password_response##*$'\n'}"
+
+if [[ "${empty_password_http_code}" == "400" ]]; then
+  echo "OK: Login returned 400 for empty password"
+elif [[ "${empty_password_http_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the login endpoint at ${LOGIN_ENDPOINT}"
+  exit 1
+else
+  echo "FAIL: Expected 400 for empty password, got HTTP ${empty_password_http_code}"
   exit 1
 fi
 
