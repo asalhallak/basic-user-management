@@ -118,23 +118,24 @@ Runs an ordered smoke test:
 2. `GET /health` returns `200` with plain-text body `Healthy` (anonymous liveness; matches `Health_ReturnsOkWithoutAuthentication` in `ApiIntegrationTests`)
 3. `GET /api/v1/users` returns `401` without a token
 4. `GET /api/v1/users/1` returns `401` without a JWT (matches `GetUserById_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-5. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-6. `GET /api/v1/users` returns `401` with an empty `Authorization: Bearer` credential (matches `GetUsers_WithEmptyBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-7. `GET /api/v1/users` returns `401` with a whitespace-only `Authorization: Bearer` credential (matches `GetUsers_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-8. `GET /api/v1/users` returns `401` with a `Basic` authorization scheme (matches `GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized` in `ApiIntegrationTests`)
-9. `POST /api/v1/users` returns `401` without a JWT (matches `CreateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-10. `PUT /api/v1/users/1` returns `401` without a JWT (matches `UpdateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-11. `DELETE /api/v1/users/1` returns `401` without a JWT (matches `DeleteUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
-12. `POST /api/v1/auth/login` with an empty `userName` returns `400` (matches `Login_EmptyUserName_ReturnsBadRequest` in `ApiIntegrationTests`)
-13. `POST /api/v1/auth/login` with an empty `password` returns `400` (matches `Login_EmptyPassword_ReturnsBadRequest` in `ApiIntegrationTests`)
-14. `POST /api/v1/auth/login` with a whitespace-only `userName` returns `400` (matches `Login_WhitespaceOnlyUserName_ReturnsBadRequest` in `ApiIntegrationTests`)
-15. `POST /api/v1/auth/login` with a whitespace-only `password` returns `400` (matches `Login_WhitespaceOnlyPassword_ReturnsBadRequest` in `ApiIntegrationTests`)
-16. `POST /api/v1/auth/login` with a wrong password returns `401`
-17. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
-18. Login with default dev credentials returns `200` with a JWT
-19. `GET /api/v1/users` returns `200` with the JWT
-20. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
-21. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
+5. `GET /api/v1/users/1` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUserById_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+6. `GET /api/v1/users` returns `401` with an invalid `Authorization: Bearer` value (matches `GetUsers_WithInvalidBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+7. `GET /api/v1/users` returns `401` with an empty `Authorization: Bearer` credential (matches `GetUsers_WithEmptyBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+8. `GET /api/v1/users` returns `401` with a whitespace-only `Authorization: Bearer` credential (matches `GetUsers_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+9. `GET /api/v1/users` returns `401` with a `Basic` authorization scheme (matches `GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized` in `ApiIntegrationTests`)
+10. `POST /api/v1/users` returns `401` without a JWT (matches `CreateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+11. `PUT /api/v1/users/1` returns `401` without a JWT (matches `UpdateUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+12. `DELETE /api/v1/users/1` returns `401` without a JWT (matches `DeleteUser_WithoutToken_ReturnsUnauthorized` in `ApiIntegrationTests`)
+13. `POST /api/v1/auth/login` with an empty `userName` returns `400` (matches `Login_EmptyUserName_ReturnsBadRequest` in `ApiIntegrationTests`)
+14. `POST /api/v1/auth/login` with an empty `password` returns `400` (matches `Login_EmptyPassword_ReturnsBadRequest` in `ApiIntegrationTests`)
+15. `POST /api/v1/auth/login` with a whitespace-only `userName` returns `400` (matches `Login_WhitespaceOnlyUserName_ReturnsBadRequest` in `ApiIntegrationTests`)
+16. `POST /api/v1/auth/login` with a whitespace-only `password` returns `400` (matches `Login_WhitespaceOnlyPassword_ReturnsBadRequest` in `ApiIntegrationTests`)
+17. `POST /api/v1/auth/login` with a wrong password returns `401`
+18. `POST /api/v1/auth/login` with a wrong `userName` and valid dev password returns `401` (matches `Login_InvalidUserName_ReturnsUnauthorized` in `ApiIntegrationTests`)
+19. Login with default dev credentials returns `200` with a JWT
+20. `GET /api/v1/users` returns `200` with the JWT
+21. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
+22. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
 ```bash
 ./scripts/verify-stack.sh
