@@ -21,14 +21,17 @@ make verify
 
 See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 
-### What is the difference between `make status` and `make verify`?
+### What is the difference between `make health`, `make status`, and `make verify`?
 
 | Command | Fails on error? | What it checks |
 |---------|-----------------|----------------|
-| `make status` | No (informational) | Whether the database container, API, and front end appear reachable |
+| `make health` | Yes | API liveness only: `GET /health` returns HTTP `200` with body exactly `Healthy` (no JWT, database, or front end) |
+| `make status` | No (informational) | Whether the database container, API, and front end appear reachable (API row uses `GET /health` when possible, otherwise infers reachability from `401` on `GET /users`) |
 | `make verify` | Yes | Full smoke test: DB up, `GET /health`, `401` without JWT (including non-Bearer schemes), login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
 
-Use `status` for a quick snapshot; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
+Use `make health` when you only need to confirm the API process is listening (for example before `make token`). Use `status` for a quick snapshot of all three layers; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
+
+`make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
 ### Why does `make migrate` fail with a connection error right after `docker compose up`?
 
