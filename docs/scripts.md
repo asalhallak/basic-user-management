@@ -10,6 +10,7 @@ Smoke and status scripts (`status.sh`, `get-token.sh`, `verify-stack.sh`) load s
 |--------|-----------------|---------|-----------|
 | [`check-deps.sh`](../scripts/check-deps.sh) | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl are on PATH | `0` when all required tools are present; `1` if any are missing |
 | [`status.sh`](../scripts/status.sh) | `make status` | Report whether the database container, API, and front end appear to be running | Always `0` (informational) |
+| [`health.sh`](../scripts/health.sh) | `make health` | Call `GET /health` and print the liveness response body | `0` with body on stdout; `1` if the API is unreachable or status is not `200` |
 | [`get-token.sh`](../scripts/get-token.sh) | `make token` | `GET /health`, then print a JWT from `POST /api/v1/auth/login` | `0` with token on stdout; `1` if liveness fails, the API is unreachable, or login fails |
 | [`verify-stack.sh`](../scripts/verify-stack.sh) | `make verify`, `make verify-api` | Smoke-check database, JWT protection, login, authenticated users, and optionally the front end | `0` when all checks pass; `1` on the first failure |
 | [`wait-for-db.sh`](../scripts/wait-for-db.sh) | `make migrate` (first step) | Poll until the SQL Server container is healthy and ready for connections | `0` when ready; `1` if stopped, unhealthy, or timed out |
@@ -25,6 +26,7 @@ flowchart TD
     setup --> status{Need a quick status?}
     status -->|yes| statusScript[status.sh]
     status -->|no| goal{What do you need?}
+    goal -->|Liveness only| healthScript[health.sh]
     goal -->|JWT for curl or REST Client| token[get-token.sh]
     goal -->|Confirm stack before a PR| verify[verify-stack.sh]
     statusScript --> goal
@@ -34,6 +36,7 @@ flowchart TD
 |-----------|-----|
 | First clone or new machine | `./scripts/check-deps.sh` then `make install` |
 | Wondering if services are up | `./scripts/status.sh` — never fails; use before starting long smoke checks |
+| Quick API liveness (no login) | `./scripts/health.sh` or `make health` |
 | Need a JWT for manual API calls | `./scripts/get-token.sh` or `TOKEN=$(make token)` |
 | Pre-PR or after auth/API changes | `./scripts/verify-stack.sh` — fails fast when something is wrong |
 | API-only work (no Angular dev server) | `SKIP_FRONTEND=1 ./scripts/verify-stack.sh` or `make verify-api` |
@@ -68,6 +71,18 @@ API_URL=http://localhost:5050 FRONTEND_URL=http://localhost:4300 ./scripts/statu
 **API interpretation:** When available, HTTP `200` on `GET /health` means the API process is listening. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
 
 When something is stopped or unreachable, start the relevant services (`make db-up`, `make run-api`, `make run-frontend`), then run `make verify` for a full stack check or `make verify-api` when you are not running the Angular dev server.
+
+## health.sh
+
+Calls `GET /health` on the running API and prints the plain-text liveness body (`Healthy` with the default ASP.NET Core health-check writer). Exits non-zero when the host is unreachable or the status is not `200`. Use this for a minimal API probe before `make token` or `make verify`.
+
+```bash
+./scripts/health.sh
+make health
+
+# Custom API base URL
+API_URL=http://localhost:5050 ./scripts/health.sh
+```
 
 ## get-token.sh
 

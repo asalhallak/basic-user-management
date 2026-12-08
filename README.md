@@ -238,6 +238,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make ci` | Run CI-equivalent build and test steps (`dotnet restore/build/test` + `npm ci` + `npm run build` + headless `npm test`; no database required) |
 | `make clean` | Remove .NET `bin`/`obj` folders and the Angular `dist` output |
 | `make status` | Show whether the database, API, and front end are running |
+| `make health` | Call `GET /health` on the running API and print the liveness body (`Healthy`) |
 | `make verify` | Run `./scripts/verify-stack.sh` (full stack) |
 | `make verify-api` | Run verify-stack with `SKIP_FRONTEND=1` (API only) |
 | `make token` | `GET /health`, then print a JWT from the running API (for curl or manual testing) |
@@ -688,6 +689,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   ├── check-deps.sh           # Verify local prerequisites
 │   ├── defaults.sh             # Shared API_URL, AUTH_*, and FRONTEND_URL defaults for smoke scripts
 │   ├── get-token.sh            # Fetch a JWT from the local API
+│   ├── health.sh               # Ping GET /health on the local API
 │   ├── status.sh               # Show whether database, API, and front end are up
 │   ├── verify-stack.sh         # Smoke-check database + API locally
 │   └── wait-for-db.sh          # Poll until SQL Server container is healthy (used by make migrate)

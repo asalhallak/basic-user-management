@@ -68,6 +68,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`make lint-frontend`** | Run TSLint via `npm run lint` in `front-end/` (not part of CI). |
 | **`make verify`** | Runtime smoke test: database up, JWT guard, login, authenticated users, and front end. |
 | **`make status`** | Informational report of what appears to be running. Never fails. |
+| **`make health`** | Calls `GET /health` on the running API via `scripts/health.sh` and prints the liveness body. |
 | **`make token`** | Fetches a JWT from the running API via `scripts/get-token.sh`. |
 | **SA password** | SQL Server system administrator password in `docker-compose.yml`. Must match the API connection string. |
 | **Host port 1434** | SQL Server port on your machine (mapped from container port 1433). |

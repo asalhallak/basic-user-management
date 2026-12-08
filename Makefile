@@ -1,4 +1,4 @@
-.PHONY: help check-deps install install-ef setup db-up db-down db-logs db-reset migrate run-api run-frontend build-api build-frontend lint-frontend test-api test-frontend test build ci clean status verify verify-api token
+.PHONY: help check-deps install install-ef setup db-up db-down db-logs db-reset migrate run-api run-frontend build-api build-frontend lint-frontend test-api test-frontend test build ci clean status verify verify-api health token
 
 help: ## Show available targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-16s %s\n", $$1, $$2}'
@@ -87,6 +87,9 @@ verify: ## Run full stack smoke checks (database, API, front end)
 
 verify-api: ## Run API-only smoke checks (set SKIP_FRONTEND=1)
 	SKIP_FRONTEND=1 ./scripts/verify-stack.sh
+
+health: ## Ping GET /health on the local API (expects plain-text Healthy)
+	./scripts/health.sh
 
 token: ## Print a JWT from the local API (for curl or manual testing)
 	./scripts/get-token.sh
