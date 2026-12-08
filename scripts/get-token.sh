@@ -15,7 +15,9 @@ Environment variables:
   AUTH_USER      Login username (default: admin)
   AUTH_PASSWORD  Login password (default: 123456789)
 
-Requires the API to be running (make run-api).
+Requires the API to be running (make run-api). Calls GET /health first so
+unreachable hosts fail before POST /api/v1/auth/login (same liveness check as
+verify-stack.sh).
 EOF
 }
 
@@ -29,6 +31,18 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/defaults.sh"
 
 LOGIN_ENDPOINT="${API_URL}/api/v1/auth/login"
+HEALTH_ENDPOINT="${API_URL}/health"
+
+health_code="$(curl -s -o /dev/null -w "%{http_code}" "${HEALTH_ENDPOINT}" || true)"
+if [[ "${health_code}" != "200" ]]; then
+  if [[ "${health_code}" == "000" ]]; then
+    echo "FAIL: Could not reach the API at ${API_URL}" >&2
+  else
+    echo "FAIL: GET /health returned HTTP ${health_code} (expected 200 before login)" >&2
+  fi
+  echo "Start it with: make run-api" >&2
+  exit 1
+fi
 
 login_body="$(printf '{"userName":"%s","password":"%s"}' "${AUTH_USER}" "${AUTH_PASSWORD}")"
 login_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
@@ -38,8 +52,7 @@ login_http_code="${login_response##*$'\n'}"
 login_payload="${login_response%$'\n'*}"
 
 if [[ "${login_http_code}" == "000" ]]; then
-  echo "FAIL: Could not reach the API at ${API_URL}" >&2
-  echo "Start it with: make run-api" >&2
+  echo "FAIL: Could not reach ${LOGIN_ENDPOINT} after GET /health succeeded" >&2
   exit 1
 fi
 
