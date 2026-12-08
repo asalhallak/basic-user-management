@@ -1,4 +1,5 @@
-# Shared defaults for scripts/ smoke helpers and `make token`.
+# Shared defaults for scripts/ smoke helpers (`health.sh`, `get-token.sh`, `status.sh`,
+# `verify-stack.sh`) and Makefile targets (`make health`, `make token`, `make status`, `make verify`).
 # Override any value via the environment before invoking a script.
 #
 # Keep AUTH_USER and AUTH_PASSWORD aligned with AuthService.DevUserName and
