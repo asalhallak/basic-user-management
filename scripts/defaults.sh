@@ -49,3 +49,46 @@ db_container_health() {
       ;;
   esac
 }
+
+# Assert GET /health returns HTTP 200, Content-Type text/plain, and body exactly "Healthy".
+# Uses API_URL. Prints failure details to stderr; prints nothing on success.
+check_api_liveness() {
+  local endpoint="${API_URL}/health"
+  local header_file
+  header_file="$(mktemp)"
+  # shellcheck disable=SC2064
+  trap "rm -f '${header_file}'" RETURN
+
+  local response http_code body content_type
+  response="$(curl -s -D "${header_file}" -w $'\n%{http_code}' "${endpoint}" || true)"
+  http_code="$(echo "${response}" | tail -n1)"
+  body="$(echo "${response}" | sed '$d')"
+  content_type="$(awk 'BEGIN{IGNORECASE=1} /^Content-Type:/ {sub(/\r$/,"",$0); sub(/^Content-Type:[[:space:]]*/,"",$0); print $0; exit}' "${header_file}" 2>/dev/null || true)"
+
+  if [[ "${http_code}" == "000" || -z "${http_code}" ]]; then
+    echo "FAIL: Could not reach the API at ${API_URL}" >&2
+    echo "Start it with: make run-api" >&2
+    return 1
+  fi
+
+  if [[ "${http_code}" != "200" ]]; then
+    echo "FAIL: GET /health returned HTTP ${http_code} (expected 200)" >&2
+    return 1
+  fi
+
+  if [[ "${content_type}" != text/plain* ]]; then
+    echo "FAIL: GET /health returned Content-Type '${content_type}' (expected text/plain)" >&2
+    return 1
+  fi
+
+  if [[ "${body}" != "Healthy" ]]; then
+    if [[ -z "${body}" ]]; then
+      echo "FAIL: GET /health returned an empty body (expected 'Healthy')" >&2
+    else
+      echo "FAIL: GET /health returned body '${body}' (expected 'Healthy')" >&2
+    fi
+    return 1
+  fi
+
+  return 0
+}
