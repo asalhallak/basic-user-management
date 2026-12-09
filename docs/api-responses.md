@@ -10,7 +10,7 @@ All successful user payloads use **camelCase** property names (for example `logi
 
 ### `GET /health` — success (`200`)
 
-Plain-text body (default ASP.NET Core health-check writer):
+Plain-text body (`Startup` maps `/health` with an explicit `text/plain` writer; see `WritePlainTextHealthResponse`):
 
 ```
 Healthy
