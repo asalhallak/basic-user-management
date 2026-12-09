@@ -33,6 +33,19 @@ Use `make health` when you only need to confirm the API process is listening (fo
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
+### Why does `make db-up` fail with `docker compose` not found?
+
+This repository requires **Docker Compose V2** (`docker compose` as a Docker CLI plugin). The legacy standalone `docker-compose` binary is not used by the Makefile or scripts under `scripts/`.
+
+Install Docker Desktop (includes the plugin) or the `docker-compose-plugin` package on Linux. Verify with:
+
+```bash
+docker compose version
+make check-deps
+```
+
+See [scripts.md — check-deps.sh](scripts.md#check-deps) and [README — Prerequisites](../README.md#prerequisites).
+
 ### Why does `make migrate` fail with a connection error right after `docker compose up`?
 
 SQL Server inside the `db` container needs time to accept TCP connections. `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core does not run until Docker reports the service as **healthy** (or **running** when no health check is defined). It then retries `dotnet ef database update` up to three times if the connection fails briefly.
