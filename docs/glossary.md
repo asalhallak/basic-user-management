@@ -19,6 +19,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 
 | Term | Meaning in this project |
 |------|-------------------------|
+| **`GET /health`** | Anonymous liveness probe at the API root (not under `/api/v1`). Returns plain-text `Healthy` with `Content-Type: text/plain` when the host is up. Used by `health.sh`, `verify-stack.sh`, and `make health`. See [api-responses.md](api-responses.md#health-liveness). |
 | **`/api/v1`** | Base path for all REST endpoints (version 1). |
 | **`userName`** | JSON field on the login request body (`Credentials.cs`). ASP.NET Core binding is case-insensitive, so `username` from the Angular app also works. |
 | **`loginName`** | Unique identifier for a user **record** in the database and API (`UserResource`). Not the same as the hardcoded login username. |
