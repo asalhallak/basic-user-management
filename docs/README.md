@@ -53,6 +53,8 @@ Supplementary guides and assets for local development. The main setup guide live
 | [../scripts/get-token.sh](../scripts/get-token.sh) | `GET /health`, then fetch a JWT from the running API (`make token`) |
 | [../scripts/status.sh](../scripts/status.sh) | Show whether database, API, and front end are running (`make status`) |
 | [../scripts/verify-stack.sh](../scripts/verify-stack.sh) | Smoke-check database, API auth, and front end (`make verify`) |
+| [../scripts/wait-for-db.sh](../scripts/wait-for-db.sh) | Poll until the SQL Server container is ready (`make migrate` runs this first) |
+| [../scripts/defaults.sh](../scripts/defaults.sh) | Shared `API_URL`, auth, and front-end URL defaults sourced by smoke scripts (not run directly) |
 
 ## Quick start
 
@@ -66,7 +68,7 @@ For the full guide, follow [Getting started](../README.md#getting-started) in th
 
 ## Environment variables
 
-Script overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`, `FRONTEND_URL`, `SKIP_FRONTEND`) and application settings (connection strings, JWT secret, Angular `apiUrl`) are documented in **[environment-variables.md](environment-variables.md)**.
+Script overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`, `FRONTEND_URL`, `SKIP_FRONTEND`) and application settings (connection strings, JWT secret, Angular `apiUrl`) are documented in **[environment-variables.md](environment-variables.md)**. Default script values are defined in **[../scripts/defaults.sh](../scripts/defaults.sh)** (aligned with `AuthService` dev credentials).
 
 For per-script behavior, Makefile equivalents, and when to use `status` vs `verify`, see **[scripts.md](scripts.md)**. Run `./scripts/<name>.sh --help` for inline usage.
 
