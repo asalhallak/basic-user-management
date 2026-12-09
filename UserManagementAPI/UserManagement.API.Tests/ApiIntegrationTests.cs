@@ -35,6 +35,7 @@ namespace UserManagementAPI.Tests
             var response = await _client.GetAsync("/health");
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+            Assert.Equal("text/plain", response.Content.Headers.ContentType?.MediaType);
             var body = await response.Content.ReadAsStringAsync();
             Assert.Equal("Healthy", body);
         }
