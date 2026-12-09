@@ -26,16 +26,22 @@ Smoke-check the local stack:
   16. POST /users returns 401 with an invalid Bearer token
   17. PUT /users/{id} returns 401 with an invalid Bearer token
   18. DELETE /users/{id} returns 401 with an invalid Bearer token
-  19. Login with an empty userName returns 400
-  20. Login with an empty password returns 400
-  21. Login with a whitespace-only userName returns 400
-  22. Login with a whitespace-only password returns 400
-  23. Login with a wrong password returns 401
-  24. Login with a wrong userName returns 401
-  25. Login with valid credentials returns a JWT
-  26. GET /users succeeds with the JWT
-  27. GET /users/{id} returns 404 for a missing id with a valid JWT
-  28. Angular dev server responds (unless skipped)
+  19. POST /users returns 401 with an empty Bearer credential
+  20. PUT /users/{id} returns 401 with an empty Bearer credential
+  21. DELETE /users/{id} returns 401 with an empty Bearer credential
+  22. POST /users returns 401 with a whitespace-only Bearer credential
+  23. PUT /users/{id} returns 401 with a whitespace-only Bearer credential
+  24. DELETE /users/{id} returns 401 with a whitespace-only Bearer credential
+  25. Login with an empty userName returns 400
+  26. Login with an empty password returns 400
+  27. Login with a whitespace-only userName returns 400
+  28. Login with a whitespace-only password returns 400
+  29. Login with a wrong password returns 401
+  30. Login with a wrong userName returns 401
+  31. Login with valid credentials returns a JWT
+  32. GET /users succeeds with the JWT
+  33. GET /users/{id} returns 404 for a missing id with a valid JWT
+  34. Angular dev server responds (unless skipped)
 
 Environment variables:
   API_URL         Base API URL (default: http://localhost:5000)
@@ -355,6 +361,104 @@ elif [[ "${delete_invalid_token_code}" == "000" ]]; then
   exit 1
 else
   echo "FAIL: Expected 401 for DELETE /users/1 with invalid Bearer token, got HTTP ${delete_invalid_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API create user with empty Bearer credential (${USERS_ENDPOINT})"
+create_empty_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X POST "${USERS_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer " \
+  -d '{"loginName":"__smoke-empty-jwt__","displayName":"Smoke Empty JWT"}' || true)"
+
+if [[ "${create_empty_token_code}" == "401" ]]; then
+  echo "OK: POST /users returned 401 for an empty Bearer credential"
+elif [[ "${create_empty_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for POST /users with empty Bearer credential, got HTTP ${create_empty_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API update user with empty Bearer credential (${USERS_ENDPOINT}/1)"
+update_empty_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X PUT "${USERS_ENDPOINT}/1" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer " \
+  -d '{"loginName":"__smoke-empty-jwt-update__","displayName":"Smoke Empty JWT Update"}' || true)"
+
+if [[ "${update_empty_token_code}" == "401" ]]; then
+  echo "OK: PUT /users/1 returned 401 for an empty Bearer credential"
+elif [[ "${update_empty_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for PUT /users/1 with empty Bearer credential, got HTTP ${update_empty_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API delete user with empty Bearer credential (${USERS_ENDPOINT}/1)"
+delete_empty_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X DELETE "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer " || true)"
+
+if [[ "${delete_empty_token_code}" == "401" ]]; then
+  echo "OK: DELETE /users/1 returned 401 for an empty Bearer credential"
+elif [[ "${delete_empty_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for DELETE /users/1 with empty Bearer credential, got HTTP ${delete_empty_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API create user with whitespace-only Bearer credential (${USERS_ENDPOINT})"
+create_whitespace_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X POST "${USERS_ENDPOINT}" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer    " \
+  -d '{"loginName":"__smoke-whitespace-jwt__","displayName":"Smoke Whitespace JWT"}' || true)"
+
+if [[ "${create_whitespace_token_code}" == "401" ]]; then
+  echo "OK: POST /users returned 401 for a whitespace-only Bearer credential"
+elif [[ "${create_whitespace_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for POST /users with whitespace-only Bearer credential, got HTTP ${create_whitespace_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API update user with whitespace-only Bearer credential (${USERS_ENDPOINT}/1)"
+update_whitespace_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X PUT "${USERS_ENDPOINT}/1" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer    " \
+  -d '{"loginName":"__smoke-whitespace-jwt-update__","displayName":"Smoke Whitespace JWT Update"}' || true)"
+
+if [[ "${update_whitespace_token_code}" == "401" ]]; then
+  echo "OK: PUT /users/1 returned 401 for a whitespace-only Bearer credential"
+elif [[ "${update_whitespace_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for PUT /users/1 with whitespace-only Bearer credential, got HTTP ${update_whitespace_token_code}"
+  exit 1
+fi
+
+echo ""
+echo "==> API delete user with whitespace-only Bearer credential (${USERS_ENDPOINT}/1)"
+delete_whitespace_token_code="$(curl -s -o /dev/null -w "%{http_code}" -X DELETE "${USERS_ENDPOINT}/1" \
+  -H "Authorization: Bearer    " || true)"
+
+if [[ "${delete_whitespace_token_code}" == "401" ]]; then
+  echo "OK: DELETE /users/1 returned 401 for a whitespace-only Bearer credential"
+elif [[ "${delete_whitespace_token_code}" == "000" ]]; then
+  echo "FAIL: Could not reach the API at ${API_URL}"
+  exit 1
+else
+  echo "FAIL: Expected 401 for DELETE /users/1 with whitespace-only Bearer credential, got HTTP ${delete_whitespace_token_code}"
   exit 1
 fi
 
