@@ -33,6 +33,42 @@ The `token` value is a JWT. Send it on protected routes as `Authorization: Beare
 
 Empty body. The API returns `401 Unauthorized` when the username or password does not match the hardcoded development credentials.
 
+### `POST /auth/login` — validation failure (`400`)
+
+When `userName` or `password` is missing, empty, or whitespace-only, `[ApiController]` model validation runs before `AuthService.Login`. The response is `400 Bad Request` with ASP.NET Core **validation problem details** JSON (`application/problem+json`).
+
+Example (empty `userName` after binding):
+
+```json
+{
+  "errors": {
+    "UserName": [
+      "The UserName field is required."
+    ]
+  },
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "traceId": "00-..."
+}
+```
+
+Whitespace-only values use the custom `[NotWhiteSpace]` message instead:
+
+```json
+{
+  "errors": {
+    "Password": [
+      "The Password field cannot be empty or whitespace."
+    ]
+  },
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "traceId": "00-..."
+}
+```
+
+Property names in `errors` are **PascalCase** (`UserName`, `Password`) because they follow C# model property names, even though the JSON request uses camelCase (`userName`, `password`). Reproduce cases in [`api-examples.http`](api-examples.http). See [api-errors.md](api-errors.md#authentication) and [coding-standards.md](coding-standards.md#api-input-validation).
+
 ## Users
 
 Protected routes require `Authorization: Bearer <token>`. Without a valid token, responses are `401 Unauthorized` with an empty body. For per-endpoint controller and service flow, see [api-users-crud.md](api-users-crud.md).
@@ -73,6 +109,41 @@ Returns a single user object with the same shape as one element from the list ab
 
 `404` with an empty body when the ID does not exist.
 
+### `POST /users` — validation failure (`400`)
+
+Same validation problem details shape as login. Typical triggers:
+
+| Input | Validation |
+|-------|------------|
+| Missing, empty, or whitespace-only `loginName` / `displayName` | `[Required]`, `[MinLength(1)]`, `[NotWhiteSpace]` on `UserResource` |
+| `loginName` longer than 450 characters | `[MaxLength(450)]` (matches SQL Server column and unique index) |
+| Negative `salary` when sent | `[Range(0, double.MaxValue)]` |
+
+```json
+{
+  "errors": {
+    "LoginName": [
+      "The LoginName field cannot be empty or whitespace."
+    ]
+  },
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "traceId": "00-..."
+}
+```
+
+`PUT /users/{id}` uses the same rules on the request body. See [api-errors.md](api-errors.md#users--documented-vs-actual-behavior).
+
+### `POST /users` — duplicate `loginName` (`409`)
+
+```json
+{
+  "message": "A user with this loginName already exists."
+}
+```
+
+`PUT /users/{id}` returns the same body when the new `loginName` is already taken by another user.
+
 ### `POST /users` — success (`200`)
 
 Returns the created user as a mapped `UserResource` with server-assigned `id` (and `address.id` when an address was included). Property names match the request body plus generated IDs.
@@ -99,6 +170,10 @@ Returns the created user as a mapped `UserResource` with server-assigned `id` (a
 }
 ```
 
+### `PUT /users/{id}` — not found
+
+`404` with an empty body when the ID does not exist (same as `GET /users/{id}`).
+
 ### `PUT /users/{id}` — success (`200`)
 
 Empty body. The update is applied in place; fetch the user with `GET /users/{id}` to read the current state.
@@ -113,15 +188,21 @@ Empty body.
 
 ## Quick reference
 
-| Endpoint | Success status | Response body |
-|----------|----------------|---------------|
+| Endpoint | Status | Response body |
+|----------|--------|---------------|
 | `POST /auth/login` | `200` | `{ userName, token }` |
+| `POST /auth/login` | `400` | validation problem details (`errors` keyed by PascalCase property names) |
 | `POST /auth/login` | `401` | empty |
 | `GET /users` | `200` | array of user objects |
 | `GET /users/{id}` | `200` | single user object |
 | `GET /users/{id}` | `404` | empty |
 | `POST /users` | `200` | created user object |
+| `POST /users` | `400` | validation problem details |
+| `POST /users` | `409` | `{ "message": "A user with this loginName already exists." }` |
 | `PUT /users/{id}` | `200` | empty |
+| `PUT /users/{id}` | `400` | validation problem details |
+| `PUT /users/{id}` | `404` | empty |
+| `PUT /users/{id}` | `409` | duplicate `loginName` message (same as `POST`) |
 | `DELETE /users/{id}` | `200` | empty |
 | `DELETE /users/{id}` | `404` | empty |
 | Any protected route | `401` | empty (missing, expired, or invalid JWT) |
