@@ -61,7 +61,7 @@ The class and `Login` action include XML doc comments for IDE tooltips and gener
 
 | Method | Route | Action | Request body | Responses |
 |--------|-------|--------|--------------|-----------|
-| `POST` | `/api/v1/auth/login` | `Login` | `Credentials` (`userName`, `password`) | `200` + `Claims` (token) or `401` |
+| `POST` | `/api/v1/auth/login` | `Login` | `Credentials` (`userName`, `password`) | `200` + `Claims` (token); `400` when required fields are missing, empty, or whitespace-only; `401` when validation passes but credentials are wrong |
 
 ```csharp
 [Route("api/v1/auth")]
@@ -92,8 +92,8 @@ Class-level `[Authorize]` protects every action. Requests without a valid JWT ar
 |--------|-------|--------|--------------|----------|
 | `GET` | `/api/v1/users` | `Get()` | — | `200` — array of `UserResource` |
 | `GET` | `/api/v1/users/{id}` | `Get(int id)` | — | `200` — `UserResource`; `404` when missing |
-| `POST` | `/api/v1/users` | `Add` | `UserResource` | `200` — mapped `UserResource` |
-| `PUT` | `/api/v1/users/{id}` | `Update` | `UserResource` | `200` — empty body; `404` when missing |
+| `POST` | `/api/v1/users` | `Add` | `UserResource` | `200` — mapped `UserResource`; `400` on validation failure; `409` when `loginName` is taken |
+| `PUT` | `/api/v1/users/{id}` | `Update` | `UserResource` | `200` — empty body; `400` on validation failure; `404` when missing; `409` when `loginName` is taken |
 | `DELETE` | `/api/v1/users/{id}` | `Delete` | — | `200` — empty body; `404` when missing |
 
 **AutoMapper at the boundary:** `GET` and `POST` actions map domain entities to `UserResource` DTOs before returning. `POST` and `PUT` map inbound `UserResource` to domain `User` entities before calling the service.

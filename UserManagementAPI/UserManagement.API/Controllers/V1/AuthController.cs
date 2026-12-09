@@ -23,7 +23,11 @@ namespace UserManagementAPI.Controllers.V1
         /// Exchanges credentials for a signed JWT.
         /// </summary>
         /// <param name="credentials">Login payload (<c>userName</c>, <c>password</c>).</param>
-        /// <returns><see cref="Claims"/> with a token on success; <see cref="UnauthorizedResult"/> otherwise.</returns>
+        /// <returns>
+        /// <see cref="Claims"/> with a token on success;
+        /// <see cref="BadRequestObjectResult"/> when <paramref name="credentials"/> fails validation;
+        /// <see cref="UnauthorizedResult"/> when credentials are syntactically valid but rejected by <see cref="AuthService"/>.
+        /// </returns>
         [HttpPost("login")]
         public IActionResult Login([FromBody] Credentials credentials)
         {

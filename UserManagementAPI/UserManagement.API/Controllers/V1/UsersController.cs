@@ -60,7 +60,11 @@ namespace UserManagementAPI.Controllers.V1
         /// Creates a new user record.
         /// </summary>
         /// <param name="user">Request body mapped to a domain <see cref="User"/>.</param>
-        /// <returns>Created <see cref="UserResource"/>; <see cref="ConflictObjectResult"/> when <c>loginName</c> is taken.</returns>
+        /// <returns>
+        /// Created <see cref="UserResource"/> on success;
+        /// <see cref="BadRequestObjectResult"/> when <paramref name="user"/> fails validation;
+        /// <see cref="ConflictObjectResult"/> when <c>loginName</c> is taken.
+        /// </returns>
         [HttpPost]
         public IActionResult Add([FromBody] UserResource user)
         {
@@ -94,7 +98,12 @@ namespace UserManagementAPI.Controllers.V1
         /// </summary>
         /// <param name="id">User ID from the route.</param>
         /// <param name="user">Updated fields in <see cref="UserResource"/> shape.</param>
-        /// <returns><see cref="OkResult"/> on success; <see cref="NotFoundResult"/> when missing; <see cref="ConflictObjectResult"/> when <c>loginName</c> is taken.</returns>
+        /// <returns>
+        /// <see cref="OkResult"/> on success;
+        /// <see cref="BadRequestObjectResult"/> when <paramref name="user"/> fails validation;
+        /// <see cref="NotFoundResult"/> when missing;
+        /// <see cref="ConflictObjectResult"/> when <c>loginName</c> is taken.
+        /// </returns>
         [HttpPut("{id}")]
         public IActionResult Update(int id, [FromBody] UserResource user)
         {
