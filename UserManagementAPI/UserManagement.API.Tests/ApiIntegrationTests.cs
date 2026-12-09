@@ -235,6 +235,82 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_WithEmptyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("");
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "empty-jwt-create",
+                DisplayName = "Empty JWT Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithEmptyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("");
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "empty-jwt-update",
+                DisplayName = "Empty JWT Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithEmptyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("");
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("   ");
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "whitespace-jwt-create",
+                DisplayName = "Whitespace JWT Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("   ");
+
+            var response = await PutJsonAsync(authedClient, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "whitespace-jwt-update",
+                DisplayName = "Whitespace JWT Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithWhitespaceOnlyBearerToken_ReturnsUnauthorized()
+        {
+            using var authedClient = CreateAuthedClient("   ");
+
+            var response = await authedClient.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_WithExpiredBearerToken_ReturnsUnauthorized()
         {
             var expiredToken = CreateExpiredToken(AuthService.DevUserName);
