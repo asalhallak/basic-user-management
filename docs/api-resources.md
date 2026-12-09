@@ -69,7 +69,7 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | JSON property | C# property | Type | Create (`POST`) | Update (`PUT`) | Response (`GET`) |
 |---------------|-------------|------|-----------------|----------------|------------------|
 | `id` | `Id` | int | Omit (server assigns) | Set in URL path; controller overwrites body `id` | Always present |
-| `loginName` | `LoginName` | string | **Required** (non-empty) for meaningful create | Can change (unique constraint) | Present |
+| `loginName` | `LoginName` | string | **Required** (non-empty, max **450** characters — matches the SQL Server unique index column) for meaningful create | Can change (unique constraint; same max length) | Present |
 | `displayName` | `DisplayName` | string | **Required** (non-empty) | Send fields to update | Present |
 | `dateOfBirth` | `DateOfBirth` | datetime (ISO 8601) | Send explicitly | Send fields to update | Present |
 | `country` | `Country` | string | User-level country (separate from address) | Same | Present |
@@ -78,7 +78,7 @@ Invalid credentials return `401 Unauthorized` with an empty body (no `Claims` ob
 | `salary` | `Salary` | float | Send explicitly | Send fields to update | Present |
 | `profilePictureUrl` | `ProfilePictureUrl` | string | Optional | Optional | Present (may be null) |
 
-`loginName` and `displayName` are marked `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource` (same pattern as `Credentials`). Missing, empty, or whitespace-only values on `POST` or `PUT` return `400 Bad Request`. `salary` must be zero or greater when included in the body (`[Range(0, double.MaxValue)]`); negative values return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
+`loginName` and `displayName` are marked `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource` (same pattern as `Credentials`); `loginName` also has `[MaxLength(450)]` to match the `Users.LoginName` column used for the unique index. Missing, empty, whitespace-only, or overly long `loginName` values on `POST` or `PUT` return `400 Bad Request`. `salary` must be zero or greater when included in the body (`[Range(0, double.MaxValue)]`); negative values return `400 Bad Request`. Other properties still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). See [api-errors.md](api-errors.md) and [improvement-ideas.md](improvement-ideas.md).
 
 **Example create body:**
 
