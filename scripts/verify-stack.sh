@@ -100,31 +100,10 @@ esac
 
 echo ""
 echo "==> API liveness (${HEALTH_ENDPOINT})"
-health_header_file="$(mktemp)"
-health_response="$(curl -s -D "${health_header_file}" -w $'\n%{http_code}' "${HEALTH_ENDPOINT}" || true)"
-health_code="${health_response##*$'\n'}"
-health_body="${health_response%$'\n'*}"
-health_content_type="$(awk 'BEGIN{IGNORECASE=1} /^Content-Type:/ {sub(/\r$/,"",$0); sub(/^Content-Type:[[:space:]]*/,"",$0); print $0; exit}' "${health_header_file}" 2>/dev/null || true)"
-rm -f "${health_header_file}"
-
-if [[ "${health_code}" == "200" ]]; then
-  if [[ "${health_content_type}" != text/plain* ]]; then
-    echo "FAIL: GET /health returned 200 but Content-Type was '${health_content_type}' (expected text/plain)"
-    exit 1
-  fi
-  if [[ "${health_body}" != "Healthy" ]]; then
-    echo "FAIL: GET /health returned 200 but body was '${health_body}' (expected 'Healthy')"
-    exit 1
-  fi
-  echo "OK: GET /health returned 200 with Content-Type text/plain and body 'Healthy' (API process is listening)"
-elif [[ "${health_code}" == "000" ]]; then
-  echo "FAIL: Could not reach the API at ${API_URL}"
-  echo "Start it with: cd UserManagementAPI/UserManagement.API && dotnet run"
-  exit 1
-else
-  echo "FAIL: Expected 200 from GET /health, got HTTP ${health_code}"
+if ! check_api_liveness; then
   exit 1
 fi
+echo "OK: GET /health returned 200 with Content-Type text/plain and body 'Healthy' (API process is listening)"
 
 echo ""
 echo "==> API (${USERS_ENDPOINT})"
