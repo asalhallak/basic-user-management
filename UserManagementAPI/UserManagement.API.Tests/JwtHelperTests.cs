@@ -111,5 +111,28 @@ namespace UserManagementAPI.Tests
             var expectedExpiry = before.AddDays(7);
             Assert.InRange(jwt.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
         }
+
+        [Theory]
+        [InlineData("-1")]
+        [InlineData("not-a-number")]
+        public void GenerateToken_FallsBackToSevenDaysWhenExpirationCannotBeUsed(string expirationDays)
+        {
+            var config = new ConfigurationBuilder()
+                .AddInMemoryCollection(new Dictionary<string, string>
+                {
+                    ["JwtSecret"] = TestSecret,
+                    ["JwtExpirationDays"] = expirationDays
+                })
+                .Build();
+            var jwtHelper = new JwtHelper(config);
+            var user = new Claims { UserName = AuthService.DevUserName };
+            var before = DateTime.UtcNow;
+
+            var token = jwtHelper.GenerateToken(user);
+            var handler = new JwtSecurityTokenHandler();
+            var jwt = handler.ReadJwtToken(token);
+            var expectedExpiry = before.AddDays(7);
+            Assert.InRange(jwt.ValidTo, expectedExpiry.AddMinutes(-1), expectedExpiry.AddMinutes(1));
+        }
     }
 }
