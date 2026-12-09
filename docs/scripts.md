@@ -2,7 +2,7 @@
 
 Helper scripts under `scripts/` wrap common local development tasks. Each script supports `--help` (or `-h`). Most have a matching Makefile target — run `make help` for the full list.
 
-Smoke and status scripts (`status.sh`, `get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). URL and login defaults mirror `AuthService` and the README configuration tables so shell helpers stay aligned when defaults change.
+Smoke and status scripts (`health.sh`, `status.sh`, `get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). `wait-for-db.sh` sources the same file for the shared `db_container_health` helper used by `status.sh` and `verify-stack.sh`. URL and login defaults mirror `AuthService` and the README configuration tables so shell helpers stay aligned when defaults change.
 
 ## At a glance
 
