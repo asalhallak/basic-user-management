@@ -12,12 +12,15 @@ using Domain.Entities;
 using Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Builder;
+using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.HttpsPolicy;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.IdentityModel.Tokens;
@@ -110,9 +113,24 @@ namespace UserManagementAPI
 
             app.UseEndpoints(endpoints =>
             {
-                endpoints.MapHealthChecks("/health");
+                // Plain-text "Healthy" contract: scripts/health.sh, verify-stack.sh, ApiIntegrationTests.Health_ReturnsOkWithoutAuthentication
+                endpoints.MapHealthChecks("/health", new HealthCheckOptions
+                {
+                    ResponseWriter = WritePlainTextHealthResponse
+                });
                 endpoints.MapControllers();
             });
+        }
+
+        private static Task WritePlainTextHealthResponse(HttpContext context, HealthReport report)
+        {
+            context.Response.ContentType = "text/plain";
+            context.Response.StatusCode = report.Status == HealthStatus.Healthy
+                ? StatusCodes.Status200OK
+                : StatusCodes.Status503ServiceUnavailable;
+
+            var message = report.Status == HealthStatus.Healthy ? "Healthy" : "Unhealthy";
+            return context.Response.WriteAsync(message);
         }
     }
 }
