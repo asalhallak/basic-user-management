@@ -21,6 +21,7 @@ namespace UserManagementAPI.Resources
         [JsonProperty("loginName")]
         [Required]
         [MinLength(1)]
+        [MaxLength(450)]
         [NotWhiteSpace]
         public string LoginName { get; set; }
 
