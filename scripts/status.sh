@@ -70,17 +70,21 @@ case "${db_health}" in
     ;;
 esac
 
-health_code="$(http_code "${HEALTH_ENDPOINT}")"
-if [[ "${health_code}" == "200" ]]; then
-  echo "  API (${API_URL})  up (GET /health)"
+if check_api_liveness 2>/dev/null; then
+  echo "  API (${API_URL})  up (GET /health: Healthy)"
 else
-  api_code="$(http_code "${USERS_ENDPOINT}")"
-  if [[ "${api_code}" == "401" ]]; then
-    echo "  API (${API_URL})  up (401 without token; GET /health returned ${health_code})"
-  elif [[ "${api_code}" == "000" ]]; then
-    echo "  API (${API_URL})  not reachable  (start: make run-api)"
+  health_code="$(http_code "${HEALTH_ENDPOINT}")"
+  if [[ "${health_code}" == "200" ]]; then
+    echo "  API (${API_URL})  reachable but GET /health is not Healthy (run: make health for details)"
   else
-    echo "  API (${API_URL})  HTTP ${api_code}"
+    api_code="$(http_code "${USERS_ENDPOINT}")"
+    if [[ "${api_code}" == "401" ]]; then
+      echo "  API (${API_URL})  up (401 without token; GET /health returned ${health_code})"
+    elif [[ "${api_code}" == "000" ]]; then
+      echo "  API (${API_URL})  not reachable  (start: make run-api)"
+    else
+      echo "  API (${API_URL})  HTTP ${api_code}"
+    fi
   fi
 fi
 

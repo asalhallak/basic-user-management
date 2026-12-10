@@ -26,7 +26,7 @@ See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 | Command | Fails on error? | What it checks |
 |---------|-----------------|----------------|
 | `make health` | Yes | API liveness only: `GET /health` returns HTTP `200` with body exactly `Healthy` (no JWT, database, or front end) |
-| `make status` | No (informational) | Whether the database container, API, and front end appear reachable (API row uses `GET /health` when possible, otherwise infers reachability from `401` on `GET /users`) |
+| `make status` | No (informational) | Whether the database container, API, and front end appear reachable (API row uses the same `GET /health` liveness contract as `make health` when possible, otherwise infers reachability from `401` on `GET /users`) |
 | `make verify` | Yes | Full smoke test: DB up, `GET /health`, `401` without JWT (including non-Bearer schemes), login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
 
 Use `make health` when you only need to confirm the API process is listening (for example before `make token`). Use `status` for a quick snapshot of all three layers; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
