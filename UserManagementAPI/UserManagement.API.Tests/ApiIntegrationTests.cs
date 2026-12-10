@@ -624,6 +624,41 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_WhitespaceOnlyCountry_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "whitespace-country",
+                DisplayName = "Whitespace Country",
+                Country = "   "
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_WhitespaceOnlyAddressCity_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "whitespace-address-city",
+                DisplayName = "Whitespace Address City",
+                Address = new AddressResource
+                {
+                    City = "\t"
+                }
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_MissingDisplayNameField_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();

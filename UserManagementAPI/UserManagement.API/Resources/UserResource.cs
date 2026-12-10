@@ -1,5 +1,7 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
+using System.Linq;
 using Newtonsoft.Json;
 using UserManagementAPI.Helpers;
 
@@ -9,7 +11,7 @@ namespace UserManagementAPI.Resources
     /// Request and response shape for all <c>/api/v1/users</c> endpoints.
     /// Serialized with explicit <see cref="JsonPropertyAttribute"/> names (camelCase JSON).
     /// </summary>
-    public class UserResource
+    public class UserResource : IValidatableObject
     {
         /// <summary>Database-assigned identifier. Set from the URL on update; omit on create.</summary>
         [JsonProperty("id")]
@@ -38,6 +40,7 @@ namespace UserManagementAPI.Resources
 
         /// <summary>User-level country code or name (separate from nested address country).</summary>
         [JsonProperty("country")]
+        [NotWhiteSpace]
         public string Country { get; set; }
 
         /// <summary>Optional nested postal address; persisted as a related <see cref="AddressResource"/> row.</summary>
@@ -55,6 +58,24 @@ namespace UserManagementAPI.Resources
 
         /// <summary>Optional profile picture URL; may be null or omitted.</summary>
         [JsonProperty("profilePictureUrl")]
+        [NotWhiteSpace]
         public string ProfilePictureUrl { get; set; }
+
+        /// <inheritdoc />
+        public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+        {
+            if (Address == null)
+            {
+                yield break;
+            }
+
+            var results = new List<ValidationResult>();
+            Validator.TryValidateObject(Address, new ValidationContext(Address), results, validateAllProperties: true);
+            foreach (var result in results)
+            {
+                var members = result.MemberNames.Select(name => $"{nameof(Address)}.{name}");
+                yield return new ValidationResult(result.ErrorMessage, members);
+            }
+        }
     }
 }
