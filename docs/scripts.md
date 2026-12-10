@@ -70,7 +70,7 @@ API_URL=http://localhost:5050 FRONTEND_URL=http://localhost:4300 ./scripts/statu
 
 **API interpretation:** When `check_api_liveness` succeeds, the API line reports **up** with the full `GET /health` contract (HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy`) — the same check as `make health`. If `/health` returns `200` but the body or content type is wrong, status reports that the host is reachable but not healthy. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
 
-When something is stopped or unreachable, start the relevant services (`make db-up`, `make run-api`, `make run-frontend`), then run `make verify` for a full stack check or `make verify-api` when you are not running the Angular dev server.
+When something is stopped or unreachable, start the relevant services (`make db-up`, `make run-api`, `make run-frontend`). Run `make health` for a quick API liveness probe, then `make verify` for a full stack check or `make verify-api` when you are not running the Angular dev server.
 
 ## health.sh
 
