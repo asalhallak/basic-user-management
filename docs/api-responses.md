@@ -117,6 +117,8 @@ Same validation problem details shape as login. Typical triggers:
 |-------|------------|
 | Missing, empty, or whitespace-only `loginName` / `displayName` | `[Required]`, `[MinLength(1)]`, `[NotWhiteSpace]` on `UserResource` |
 | `loginName` longer than 450 characters | `[MaxLength(450)]` (matches SQL Server column and unique index) |
+| `displayName` longer than 500 characters | `[MaxLength(500)]` |
+| `profilePictureUrl` longer than 2048 characters | `[MaxLength(2048)]` |
 | Negative `salary` when sent | `[Range(0, double.MaxValue)]` |
 
 ```json

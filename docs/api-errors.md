@@ -35,7 +35,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 | `POST /users` with a duplicate `loginName` | `409` | `{ "message": "A user with this loginName already exists." }` |
 | `PUT /users/{id}` with a `loginName` already used by another user | `409` | Same message as duplicate `POST` |
 | `POST /users` with `loginName` / `displayName` null, empty, or whitespace-only | `400` | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `UserResource`; no row is created |
-| `POST` or `PUT /users` with `loginName` longer than 450 or `displayName` longer than 500 characters | `400` | `[MaxLength]` on `UserResource`; no row is created or updated |
+| `POST` or `PUT /users` with `loginName` longer than 450, `displayName` longer than 500, or `profilePictureUrl` longer than 2048 characters | `400` | `[MaxLength]` on `UserResource`; no row is created or updated |
 
 The controller checks for an existing `loginName` before insert or update via `UsersService.LoginNameExists`.
 

@@ -59,6 +59,7 @@ namespace UserManagementAPI.Resources
 
         /// <summary>Optional profile picture URL; may be null or omitted.</summary>
         [JsonProperty("profilePictureUrl")]
+        [MaxLength(2048)]
         [NotWhiteSpace]
         public string ProfilePictureUrl { get; set; }
 

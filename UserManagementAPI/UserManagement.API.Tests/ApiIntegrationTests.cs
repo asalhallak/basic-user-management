@@ -623,6 +623,22 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_ProfilePictureUrlTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "profile-picture-url-too-long",
+                DisplayName = "Profile Picture URL Too Long",
+                ProfilePictureUrl = "https://example.com/" + new string('p', 2048)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_NegativeSalary_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();
@@ -744,6 +760,30 @@ namespace UserManagementAPI.Tests
             {
                 LoginName = "update-long-displayname",
                 DisplayName = new string('e', 501)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_ProfilePictureUrlTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-long-profile-url",
+                DisplayName = "Update Long Profile URL"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-long-profile-url",
+                DisplayName = "Update Long Profile URL",
+                ProfilePictureUrl = "https://example.com/" + new string('q', 2048)
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
