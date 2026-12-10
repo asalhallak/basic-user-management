@@ -695,6 +695,41 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_CountryTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "country-too-long",
+                DisplayName = "Country Too Long",
+                Country = new string('c', UserResource.MaxCountryLength + 1)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task CreateUser_AddressCountryTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "address-country-too-long",
+                DisplayName = "Address Country Too Long",
+                Address = new AddressResource
+                {
+                    Country = new string('n', AddressResource.MaxCountryLength + 1)
+                }
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_WhitespaceOnlyAddressCity_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();
@@ -808,6 +843,30 @@ namespace UserManagementAPI.Tests
                 LoginName = "update-long-profile-url",
                 DisplayName = "Update Long Profile URL",
                 ProfilePictureUrl = "https://example.com/" + new string('q', 2048)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_CountryTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-long-country",
+                DisplayName = "Update Long Country"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-long-country",
+                DisplayName = "Update Long Country",
+                Country = new string('f', UserResource.MaxCountryLength + 1)
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);

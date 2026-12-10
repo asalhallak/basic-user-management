@@ -39,8 +39,12 @@ namespace UserManagementAPI.Resources
         [JsonProperty("dateOfBirth")]
         public DateTime DateOfBirth { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="Country"/> (code or full name).</summary>
+        public const int MaxCountryLength = 100;
+
         /// <summary>User-level country code or name (separate from nested address country).</summary>
         [JsonProperty("country")]
+        [MaxLength(MaxCountryLength)]
         [NotWhiteSpace]
         public string Country { get; set; }
 
