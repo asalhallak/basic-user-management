@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UserManagementAPI.Resources;
 using UserManagementAPI.Services;
@@ -14,6 +15,10 @@ namespace UserManagementAPI.Controllers.V1
     {
         private readonly AuthService _auth;
 
+        /// <summary>
+        /// Creates the controller with the application authentication service.
+        /// </summary>
+        /// <param name="auth">Service that validates development credentials and issues JWTs.</param>
         public AuthController(AuthService auth)
         {
             _auth = auth;

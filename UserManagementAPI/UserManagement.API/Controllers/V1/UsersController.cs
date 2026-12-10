@@ -21,6 +21,11 @@ namespace UserManagementAPI.Controllers.V1
         private readonly UsersService _usersService;
         private readonly IMapper _mapper;
 
+        /// <summary>
+        /// Creates the controller with user persistence and mapping dependencies.
+        /// </summary>
+        /// <param name="usersService">Application service for user CRUD operations.</param>
+        /// <param name="mapper">Maps between domain entities and <see cref="UserResource"/> DTOs.</param>
         public UsersController(UsersService usersService,
             IMapper mapper)
         {
