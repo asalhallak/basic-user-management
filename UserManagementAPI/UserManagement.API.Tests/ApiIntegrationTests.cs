@@ -509,6 +509,30 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task Login_UserNameTooLong_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = new string('a', Credentials.MaxFieldLength + 1),
+                Password = AuthService.DevPassword
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task Login_PasswordTooLong_ReturnsBadRequest()
+        {
+            var response = await PostJsonAsync("/api/v1/auth/login", new Credentials
+            {
+                UserName = AuthService.DevUserName,
+                Password = new string('x', Credentials.MaxFieldLength + 1)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task Login_MissingPasswordField_ReturnsBadRequest()
         {
             var content = new StringContent(
