@@ -9,6 +9,8 @@
 @baseUrl = {{apiOrigin}}/api/v1
 @userName = admin
 @password = 123456789
+# 257 characters — one over Credentials.MaxFieldLength (256); used by login max-length examples below.
+@overlongLoginField = aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 # Expired JWT signed with the development JwtSecret in appsettings.json (nbf/exp in the past).
 @expiredDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTc5NjQzNjMxMn0.lR_c-8mLIHxr9101s0hnJMQmNVVyRJmirxko3dS2mUw
 # Well-formed JWT signed with a different secret than appsettings JwtSecret (wrong signing key).
@@ -126,6 +128,24 @@ Content-Type: application/json
 {
   "userName": "{{userName}}",
   "password": "   "
+}
+
+### Login with userName longer than 256 characters (expect 400)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "userName": "{{overlongLoginField}}",
+  "password": "{{password}}"
+}
+
+### Login with password longer than 256 characters (expect 400)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "userName": "{{userName}}",
+  "password": "{{overlongLoginField}}"
 }
 
 ### Create user with empty loginName (expect 400)
