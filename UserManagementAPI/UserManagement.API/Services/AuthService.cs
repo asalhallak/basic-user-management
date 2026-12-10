@@ -10,9 +10,16 @@ namespace UserManagementAPI.Services
     public class AuthService
     {
         /// <summary>Development-only login name accepted by <see cref="Login"/>.</summary>
+        /// <remarks>
+        /// Keep aligned with <c>AUTH_USER</c> in <c>scripts/defaults.sh</c> so <c>make token</c> and
+        /// <c>verify-stack.sh</c> stay in sync with the API.
+        /// </remarks>
         public const string DevUserName = "admin";
 
         /// <summary>Development-only password accepted by <see cref="Login"/>.</summary>
+        /// <remarks>
+        /// Keep aligned with <c>AUTH_PASSWORD</c> in <c>scripts/defaults.sh</c>.
+        /// </remarks>
         public const string DevPassword = "123456789";
 
         private readonly JwtHelper _jwt;
