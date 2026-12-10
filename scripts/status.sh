@@ -19,6 +19,7 @@ Environment variables:
 Also available as: make status
 
 After fixing anything that shows stopped or not reachable, run:
+  make health        # API liveness only (fails on error; same GET /health contract as verify)
   make verify        # full stack smoke test (fails on error)
   make verify-api    # API-only (SKIP_FRONTEND=1; no Angular dev server)
 EOF
@@ -98,4 +99,4 @@ else
 fi
 
 echo ""
-echo "Next: make verify (full stack) or make verify-api (API-only) for smoke checks that fail on error."
+echo "Next: make health (API liveness), make verify (full stack), or make verify-api (API-only) for checks that fail on error."
