@@ -1,5 +1,6 @@
 using System;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 using Newtonsoft.Json;
 using UserManagementAPI.Helpers;
 
@@ -38,10 +39,12 @@ namespace UserManagementAPI.Resources
 
         /// <summary>User-level country code or name (separate from nested address country).</summary>
         [JsonProperty("country")]
+        [NotWhiteSpace]
         public string Country { get; set; }
 
         /// <summary>Optional nested postal address; persisted as a related <see cref="AddressResource"/> row.</summary>
         [JsonProperty("address")]
+        [ValidateComplexType]
         public AddressResource Address { get; set; }
 
         /// <summary>Whether the user record is active.</summary>
@@ -55,6 +58,7 @@ namespace UserManagementAPI.Resources
 
         /// <summary>Optional profile picture URL; may be null or omitted.</summary>
         [JsonProperty("profilePictureUrl")]
+        [NotWhiteSpace]
         public string ProfilePictureUrl { get; set; }
     }
 }

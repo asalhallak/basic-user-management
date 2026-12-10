@@ -1,4 +1,5 @@
 using Newtonsoft.Json;
+using UserManagementAPI.Helpers;
 
 namespace UserManagementAPI.Resources
 {
@@ -16,26 +17,32 @@ namespace UserManagementAPI.Resources
 
         /// <summary>City or locality name.</summary>
         [JsonProperty("city")]
+        [NotWhiteSpace]
         public string City { get; set; }
 
         /// <summary>Address country (may differ from the user-level <see cref="UserResource.Country"/>).</summary>
         [JsonProperty("country")]
+        [NotWhiteSpace]
         public string Country { get; set; }
 
         /// <summary>Postal or ZIP code.</summary>
         [JsonProperty("postalCode")]
+        [NotWhiteSpace]
         public string PostalCode { get; set; }
 
         /// <summary>State, province, or region.</summary>
         [JsonProperty("state")]
+        [NotWhiteSpace]
         public string State { get; set; }
 
         /// <summary>Street name without the building number.</summary>
         [JsonProperty("streetName")]
+        [NotWhiteSpace]
         public string StreetName { get; set; }
 
         /// <summary>Building or street number.</summary>
         [JsonProperty("streetNumber")]
+        [NotWhiteSpace]
         public string StreetNumber { get; set; }
     }
 }
