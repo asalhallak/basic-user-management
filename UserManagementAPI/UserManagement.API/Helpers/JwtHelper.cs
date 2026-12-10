@@ -18,6 +18,10 @@ namespace UserManagementAPI.Helpers
 
         private readonly IConfiguration _configuration;
 
+        /// <summary>
+        /// Creates the helper using application configuration for signing key and token lifetime.
+        /// </summary>
+        /// <param name="configuration">Provides <c>JwtSecret</c> and optional <c>JwtExpirationDays</c>.</param>
         public JwtHelper(IConfiguration configuration)
         {
             _configuration = configuration;

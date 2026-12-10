@@ -6,7 +6,7 @@ All successful user payloads use **camelCase** property names (for example `logi
 
 ## Health (liveness)
 
-`GET /health` is mapped outside the versioned API prefix. It does not require authentication and does not touch the database — use it to confirm the ASP.NET Core host is listening (`make verify`, `make status`, README verify table).
+`GET /health` is mapped outside the versioned API prefix. It does not require authentication and does not touch the database — use it to confirm the ASP.NET Core host is listening (`make health`, `scripts/health.sh`, `make verify`, `make status`, README verify table).
 
 ### `GET /health` — success (`200`)
 

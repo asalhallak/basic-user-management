@@ -17,6 +17,10 @@ namespace UserManagementAPI.Services
 
         private readonly JwtHelper _jwt;
 
+        /// <summary>
+        /// Creates the service with JWT signing support.
+        /// </summary>
+        /// <param name="jwt">Helper that signs bearer tokens from validated login claims.</param>
         public AuthService(JwtHelper jwt)
         {
             _jwt = jwt;
