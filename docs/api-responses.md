@@ -119,6 +119,7 @@ Same validation problem details shape as login. Typical triggers:
 | `loginName` longer than 450 characters | `[MaxLength(450)]` (matches SQL Server column and unique index) |
 | `displayName` longer than 500 characters | `[MaxLength(500)]` |
 | `profilePictureUrl` longer than 2048 characters | `[MaxLength(2048)]` |
+| User-level `country` or nested `address.country` longer than 100 characters | `[MaxLength(100)]` (`UserResource.MaxCountryLength` / `AddressResource.MaxCountryLength`) |
 | Negative `salary` when sent | `[Range(0, double.MaxValue)]` |
 
 ```json

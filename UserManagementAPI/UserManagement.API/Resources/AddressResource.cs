@@ -1,3 +1,4 @@
+using System.ComponentModel.DataAnnotations;
 using Newtonsoft.Json;
 using UserManagementAPI.Helpers;
 
@@ -20,8 +21,12 @@ namespace UserManagementAPI.Resources
         [NotWhiteSpace]
         public string City { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="Country"/> (code or full name).</summary>
+        public const int MaxCountryLength = 100;
+
         /// <summary>Address country (may differ from the user-level <see cref="UserResource.Country"/>).</summary>
         [JsonProperty("country")]
+        [MaxLength(MaxCountryLength)]
         [NotWhiteSpace]
         public string Country { get; set; }
 
