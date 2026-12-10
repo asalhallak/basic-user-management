@@ -42,7 +42,7 @@ The controller checks for an existing `loginName` before insert or update via `U
 
 `UserResource` requires `loginName` and `displayName` on `POST /users` and `PUT /users/{id}`. When either is missing, empty, or whitespace-only, ASP.NET Core returns `400 Bad Request` with a validation problem details body (`[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]`; automatic `[ApiController]` validation).
 
-Other fields still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). `salary` must be **zero or greater** when present in the JSON body (`[Range(0, double.MaxValue)]` on `UserResource`); negative values return `400 Bad Request`. When `country`, `profilePictureUrl`, or any nested `address` string field is present in JSON, it must not be empty or whitespace-only (`[NotWhiteSpace]` on `UserResource` and `AddressResource`; `[ValidateComplexType]` on `UserResource.Address`).
+Other fields still bind to .NET defaults when omitted (`0`, `false`, `null`, `0001-01-01` for dates). `salary` must be **zero or greater** when present in the JSON body (`[Range(0, double.MaxValue)]` on `UserResource`); negative values return `400 Bad Request`. When `country`, `profilePictureUrl`, or any nested `address` string field is present in JSON, it must not be empty or whitespace-only (`[NotWhiteSpace]` on `UserResource` and `AddressResource`; nested `address` is validated via `UserResource` implementing `IValidatableObject`).
 
 ## Development vs production errors
 
