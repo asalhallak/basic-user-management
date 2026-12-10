@@ -2,7 +2,7 @@
 
 Helper scripts under `scripts/` wrap common local development tasks. Each script supports `--help` (or `-h`). Most have a matching Makefile target — run `make help` for the full list.
 
-Smoke and status scripts (`health.sh`, `status.sh`, `get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). That file defines `db_container_health` (used by `status.sh`, `verify-stack.sh`, and `wait-for-db.sh`) and `check_api_liveness` (used by `health.sh`, `get-token.sh`, and `verify-stack.sh` for the plain-text `Healthy` contract). URL and login defaults mirror `AuthService` and the README configuration tables so shell helpers stay aligned when defaults change.
+Smoke and status scripts (`health.sh`, `status.sh`, `get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). That file defines `db_container_health` (used by `status.sh`, `verify-stack.sh`, and `wait-for-db.sh`) and `check_api_liveness` (used by `health.sh`, `get-token.sh`, `status.sh`, and `verify-stack.sh` for the plain-text `Healthy` contract). URL and login defaults mirror `AuthService` and the README configuration tables so shell helpers stay aligned when defaults change.
 
 ## At a glance
 
@@ -68,7 +68,7 @@ make status
 API_URL=http://localhost:5050 FRONTEND_URL=http://localhost:4300 ./scripts/status.sh
 ```
 
-**API interpretation:** When available, HTTP `200` on `GET /health` means the API process is listening. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
+**API interpretation:** When `check_api_liveness` succeeds, the API line reports **up** with the full `GET /health` contract (HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy`) — the same check as `make health`. If `/health` returns `200` but the body or content type is wrong, status reports that the host is reachable but not healthy. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
 
 When something is stopped or unreachable, start the relevant services (`make db-up`, `make run-api`, `make run-frontend`), then run `make verify` for a full stack check or `make verify-api` when you are not running the Angular dev server.
 
