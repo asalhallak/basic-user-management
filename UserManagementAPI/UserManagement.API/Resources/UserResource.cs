@@ -31,6 +31,7 @@ namespace UserManagementAPI.Resources
         [JsonProperty("displayName")]
         [Required]
         [MinLength(1)]
+        [MaxLength(500)]
         [NotWhiteSpace]
         public string DisplayName { get; set; }
 

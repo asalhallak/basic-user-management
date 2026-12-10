@@ -608,6 +608,21 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_DisplayNameTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "display-name-too-long",
+                DisplayName = new string('d', 501)
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_NegativeSalary_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();
@@ -706,6 +721,29 @@ namespace UserManagementAPI.Tests
             {
                 LoginName = new string('b', 451),
                 DisplayName = "Update Long Login Name"
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_DisplayNameTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var createResponse = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "update-long-displayname",
+                DisplayName = "Update Long Display Name"
+            });
+            Assert.Equal(HttpStatusCode.OK, createResponse.StatusCode);
+            var created = await ReadJsonAsync<UserResource>(createResponse);
+
+            var updateResponse = await PutJsonAsync(authedClient, $"/api/v1/users/{created.Id}", new UserResource
+            {
+                LoginName = "update-long-displayname",
+                DisplayName = new string('e', 501)
             });
 
             Assert.Equal(HttpStatusCode.BadRequest, updateResponse.StatusCode);
