@@ -10,6 +10,7 @@ This sample API intentionally keeps validation and error handling minimal. The t
 |-----------|--------|------|-------|
 | Valid credentials | `200` | `{ userName, token }` | See [api-responses.md](api-responses.md) |
 | Missing, empty, or whitespace-only `userName` / `password` | `400` | validation problem details | `[Required]`, `[MinLength(1)]`, and `[NotWhiteSpace]` on `Credentials`; automatic `[ApiController]` validation |
+| `userName` or `password` longer than 256 characters | `400` | validation problem details | `[MaxLength(256)]` on `Credentials` (`Credentials.MaxFieldLength`) |
 | Wrong username or password | `401` | empty | `AuthService.Login` returns `null`; controller responds with `Unauthorized()` |
 | Missing `Authorization` on a protected route | `401` | empty | JWT middleware rejects the request |
 | Expired or malformed JWT | `401` | empty | Re-login via `POST /auth/login` |

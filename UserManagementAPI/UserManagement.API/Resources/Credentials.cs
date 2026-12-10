@@ -10,12 +10,16 @@ namespace UserManagementAPI.Resources
     /// </summary>
     public class Credentials
     {
+        /// <summary>Maximum allowed length for <see cref="UserName"/> and <see cref="Password"/> on login requests.</summary>
+        public const int MaxFieldLength = 256;
+
         /// <summary>
         /// Development login name. Only <c>admin</c> is accepted in this sample.
         /// </summary>
         [JsonProperty("userName")]
         [Required]
         [MinLength(1)]
+        [MaxLength(MaxFieldLength)]
         [NotWhiteSpace]
         public string UserName { get; set; }
 
@@ -25,6 +29,7 @@ namespace UserManagementAPI.Resources
         [JsonProperty("password")]
         [Required]
         [MinLength(1)]
+        [MaxLength(MaxFieldLength)]
         [NotWhiteSpace]
         public string Password { get; set; }
     }
