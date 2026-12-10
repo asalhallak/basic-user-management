@@ -39,8 +39,8 @@ Controllers bind JSON to these types via ASP.NET Core model binding. Outbound se
 
 | JSON property | C# property | Type | Notes |
 |---------------|-------------|------|-------|
-| `userName` | `UserName` | string | **Required** (non-empty, non-whitespace, max **256** characters); hardcoded login is `admin`; not the same as user-record `loginName` |
-| `password` | `Password` | string | **Required** (non-empty, non-whitespace, max **256** characters); hardcoded development password |
+| `userName` | `UserName` | string | **Required** (non-empty, non-whitespace, max **256** characters). Accepted login name is `AuthService.DevUserName` (`admin` today); not the same as user-record `loginName` — see [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined) |
+| `password` | `Password` | string | **Required** (non-empty, non-whitespace, max **256** characters). Must match `AuthService.DevPassword`; smoke scripts use `AUTH_PASSWORD` in [`defaults.sh`](../scripts/defaults.sh) |
 
 The Angular app sends `{ userName, password }` from `AccountService.login()`, matching the API contract. See [front-end-models.md](front-end-models.md).
 

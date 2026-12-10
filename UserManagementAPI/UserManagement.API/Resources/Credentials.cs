@@ -14,7 +14,9 @@ namespace UserManagementAPI.Resources
         public const int MaxFieldLength = 256;
 
         /// <summary>
-        /// Development login name. Only <c>admin</c> is accepted in this sample.
+        /// Login name for <c>POST /api/v1/auth/login</c>. In this sample only
+        /// <see cref="UserManagementAPI.Services.AuthService.DevUserName"/> is accepted by
+        /// <see cref="UserManagementAPI.Services.AuthService.Login(UserManagementAPI.Resources.Credentials)"/>.
         /// </summary>
         [JsonProperty("userName")]
         [Required]
@@ -24,7 +26,10 @@ namespace UserManagementAPI.Resources
         public string UserName { get; set; }
 
         /// <summary>
-        /// Development password paired with <see cref="UserName"/>.
+        /// Login password. In this sample only
+        /// <see cref="UserManagementAPI.Services.AuthService.DevPassword"/> matches
+        /// <see cref="UserManagementAPI.Services.AuthService.DevUserName"/> in
+        /// <see cref="UserManagementAPI.Services.AuthService.Login(UserManagementAPI.Resources.Credentials)"/>.
         /// </summary>
         [JsonProperty("password")]
         [Required]
