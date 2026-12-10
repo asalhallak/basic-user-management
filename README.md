@@ -390,7 +390,7 @@ All user endpoints require a valid `Authorization: Bearer <token>` header.
 | Status | When |
 |--------|------|
 | `200 OK` | Successful login, read, create, update, or delete |
-| `400 Bad Request` | Missing, empty, or whitespace-only required fields on create/update (`loginName`, `displayName`), `loginName` longer than 450 characters or `displayName` longer than 500, negative `salary`, or login (`userName`, `password`) |
+| `400 Bad Request` | Missing, empty, or whitespace-only required fields on create/update (`loginName`, `displayName`), `loginName` longer than 450 characters, `displayName` longer than 500, `profilePictureUrl` longer than 2048 characters, negative `salary`, or login (`userName`, `password`) |
 | `401 Unauthorized` | Missing/invalid JWT on a protected route, or invalid login credentials |
 | `404 Not Found` | Requested user ID does not exist |
 | `409 Conflict` | Duplicate `loginName` on create or update (see [docs/api-errors.md](docs/api-errors.md)) |
