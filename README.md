@@ -729,32 +729,7 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 
 **Smoke testing:** Use `./scripts/verify-stack.sh` or the [Verify the stack](#verify-the-stack) checklist after starting Docker, the API, and the front end.
 
-**Good first tests to add:**
-
-- ~~`AuthController.Login` maps valid credentials to `200 OK` and invalid credentials to `401 Unauthorized`~~ Fixed — see `UserManagementAPI/UserManagement.API.Tests/AuthControllerTests.cs`
-- ~~`AuthService.Login` returns a token for valid credentials and `null` otherwise~~ Fixed — see `UserManagementAPI/UserManagement.API.Tests/AuthServiceTests.cs`
-- ~~`UsersService` CRUD and duplicate `loginName` checks~~ Fixed — see `UserManagementAPI/UserManagement.API.Tests/UsersServiceTests.cs`
-- ~~Angular `AccountService.login` maps the API response into local storage~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.logout` clears localStorage and navigates to login~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.update` syncs local storage when editing the logged-in user~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.getById` fetches a user without changing the logged-in session~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.getAll` fetches the user list without changing the logged-in session~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.delete` sends DELETE without changing the logged-in session~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AccountService.register` POSTs user payload without changing the logged-in session~~ Fixed — see `front-end/src/app/services/account.service.spec.ts`
-- ~~Angular `AuthGuard` allows authenticated routes and redirects with `returnUrl` when logged out~~ Fixed — see `front-end/src/app/helpers/auth.guard.spec.ts`
-- ~~Angular `HomeComponent` reads session from AccountService and greets with `userName`~~ Fixed — see `front-end/src/app/home/home.component.spec.ts`
-- ~~Angular `AlertService` publishes typed alerts and filters by id~~ Fixed — see `front-end/src/app/services/alert.service.spec.ts`
-- ~~Angular `JwtInterceptor` attaches Bearer tokens to API requests when logged in~~ Fixed — see `front-end/src/app/helpers/jwt.interceptor.spec.ts`
-- ~~Angular `ErrorInterceptor` shows global error alerts and logs out on session expiry~~ Fixed — see `front-end/src/app/helpers/error.interceptor.spec.ts`
-- ~~Angular `LoginComponent` validates the form, calls login, and navigates on success~~ Fixed — see `front-end/src/app/auth/login/login.component.spec.ts`
-- ~~Angular `RegisterComponent` validates the form, maps legacy fields to API shape, and handles session checks~~ Fixed — see `front-end/src/app/auth/register/register.component.spec.ts`
-- ~~Angular `AddEditComponent` validates the form, loads users for edit, and handles create/update success and errors~~ Fixed — see `front-end/src/app/users/add-edit/add-edit.component.spec.ts`
-- ~~Angular `ListComponent` loads users on init, shows loading/empty states, confirms delete, and manages delete loading state~~ Fixed — see `front-end/src/app/users/list/list.component.spec.ts`
-- ~~Angular `AlertComponent` renders alerts, scopes by id, clears on navigation, and auto-dismisses~~ Fixed — see `front-end/src/app/components/alert.component.spec.ts`
-- ~~`UsersController` maps CRUD actions to `200 OK`, `404 NotFound`, and `409 Conflict`~~ Fixed — see `UserManagementAPI/UserManagement.API.Tests/UsersControllerTests.cs`
-- ~~Angular `AppComponent` shows the navbar when logged in and delegates logout~~ Fixed — see `front-end/src/app/app.component.spec.ts`
-- ~~Angular auth and users `LayoutComponent` shell behavior~~ Fixed — see `front-end/src/app/auth/layout.component.spec.ts` and `front-end/src/app/users/layout.component.spec.ts`
-- ~~`UsersController` integration tests with an in-memory database or test container~~ Fixed — see `UserManagementAPI/UserManagement.API.Tests/ApiIntegrationTests.cs`
+**What to add next:** Core API controllers, services, integration tests, and Angular helpers/components listed above already have unit or integration specs under `UserManagementAPI/UserManagement.API.Tests/` and `front-end/src/app/**/*.spec.ts`. For suggested follow-up work (for example E2E smoke flows), see the **Testing** section in [docs/improvement-ideas.md](docs/improvement-ideas.md).
 
 ## Continuous integration
 
