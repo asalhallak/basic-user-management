@@ -173,13 +173,7 @@ namespace UserManagementAPI.Tests
         [Fact]
         public async Task GetUserById_WithBasicAuthorizationScheme_ReturnsUnauthorized()
         {
-            var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
-            {
-                AllowAutoRedirect = false
-            });
-            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-                "Basic",
-                Convert.ToBase64String(Encoding.UTF8.GetBytes("admin:123456789")));
+            using var client = CreateBasicAuthClient();
 
             var response = await client.GetAsync("/api/v1/users/1");
 
@@ -312,6 +306,44 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_WithBasicAuthorizationScheme_ReturnsUnauthorized()
+        {
+            using var client = CreateBasicAuthClient();
+
+            var response = await PostJsonAsync(client, "/api/v1/users", new UserResource
+            {
+                LoginName = "basic-auth-create",
+                DisplayName = "Basic Auth Create"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task UpdateUser_WithBasicAuthorizationScheme_ReturnsUnauthorized()
+        {
+            using var client = CreateBasicAuthClient();
+
+            var response = await PutJsonAsync(client, "/api/v1/users/1", new UserResource
+            {
+                LoginName = "basic-auth-update",
+                DisplayName = "Basic Auth Update"
+            });
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
+        public async Task DeleteUser_WithBasicAuthorizationScheme_ReturnsUnauthorized()
+        {
+            using var client = CreateBasicAuthClient();
+
+            var response = await client.DeleteAsync("/api/v1/users/1");
+
+            Assert.Equal(HttpStatusCode.Unauthorized, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_WithExpiredBearerToken_ReturnsUnauthorized()
         {
             var expiredToken = CreateExpiredToken(AuthService.DevUserName);
@@ -407,13 +439,7 @@ namespace UserManagementAPI.Tests
         [Fact]
         public async Task GetUsers_WithBasicAuthorizationScheme_ReturnsUnauthorized()
         {
-            var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
-            {
-                AllowAutoRedirect = false
-            });
-            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue(
-                "Basic",
-                Convert.ToBase64String(Encoding.UTF8.GetBytes("admin:123456789")));
+            using var client = CreateBasicAuthClient();
 
             var response = await client.GetAsync("/api/v1/users");
 
@@ -1177,6 +1203,18 @@ namespace UserManagementAPI.Tests
                 AllowAutoRedirect = false
             });
             client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
+            return client;
+        }
+
+        private HttpClient CreateBasicAuthClient()
+        {
+            var client = _factory.CreateClient(new WebApplicationFactoryClientOptions
+            {
+                AllowAutoRedirect = false
+            });
+            var credential = Convert.ToBase64String(
+                Encoding.UTF8.GetBytes($"{AuthService.DevUserName}:{AuthService.DevPassword}"));
+            client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Basic", credential);
             return client;
         }
 
