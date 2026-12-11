@@ -74,6 +74,7 @@ The file also includes negative tests at the bottom:
 | Users with invalid token | `401` | Malformed or wrong-signing-key bearer values are rejected |
 | Users with expired dev JWT | `401` | Past `exp` (uses `@expiredDevToken` signed with the sample `JwtSecret`) |
 | Users with wrong-signing-key dev JWT | `401` | Valid JWT structure but not signed with `JwtSecret` (`@wrongSecretDevToken`) |
+| Users with `Basic` auth (`@basicAuthCredential`) | `401` | Only `Bearer` JWT is accepted on list, get-by-id, create, update, and delete |
 
 ## Tips
 
