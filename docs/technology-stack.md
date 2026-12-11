@@ -52,7 +52,7 @@ Source of truth: `front-end/package.json` and `front-end/package-lock.json`.
 
 | Component | Value | Where defined |
 |-----------|-------|---------------|
-| Engine | Microsoft SQL Server (Docker) | `docker-compose.yml` image `mcr.microsoft.com/mssql/server` |
+| Engine | Microsoft SQL Server **2022** (Docker) | `docker-compose.yml` → `mcr.microsoft.com/mssql/server:2022-latest` |
 | Host port | `1434` → container `1433` | `docker-compose.yml` |
 | Database name | `UserManagement` | `UserManagementAPI/UserManagement.API/appsettings.json` |
 
@@ -85,7 +85,7 @@ This sample intentionally targets older but stable versions (ASP.NET Core 3.1, A
 
 1. **Node.js / Angular** — Upgrade Node and Angular together; expect breaking changes in build tooling and dependencies.
 2. **.NET / EF Core** — Target framework and EF Core versions should move in lockstep; regenerate or review migrations after entity changes.
-3. **SQL Server image** — Pin a specific tag in `docker-compose.yml` if you need reproducible container versions (currently uses the rolling `latest` channel tag).
+3. **SQL Server image** — The compose file pins `2022-latest`; bump that tag deliberately when you need a newer CU or release line.
 
 For intentional gaps and smaller improvement tasks, see [improvement-ideas.md](improvement-ideas.md).
 

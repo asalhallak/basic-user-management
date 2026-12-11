@@ -6,6 +6,7 @@ How the SQL Server database is configured, migrated, and inspected during local 
 
 | Setting | Value | Where it is defined |
 |---------|-------|---------------------|
+| Docker image | `mcr.microsoft.com/mssql/server:2022-latest` | `docker-compose.yml` |
 | Host | `127.0.0.1` | `appsettings.json` connection string |
 | Port | `1434` (host) → `1433` (container) | `docker-compose.yml` |
 | Database | `UserManagement` | `appsettings.json` |
