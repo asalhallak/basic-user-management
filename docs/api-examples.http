@@ -15,6 +15,8 @@
 @expiredDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTc5NjQzNjMxMn0.lR_c-8mLIHxr9101s0hnJMQmNVVyRJmirxko3dS2mUw
 # Well-formed JWT signed with a different secret than appsettings JwtSecret (wrong signing key).
 @wrongSecretDevToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJodHRwOi8vc2NoZW1hcy54bWxzb2FwLm9yZy93cy8yMDA1LzA1L2lkZW50aXR5L2NsYWltcy9uYW1lIjoiYWRtaW4iLCJuYmYiOjE3OTYzNDk5MTIsImV4cCI6MTg5NjQzNjMxMn0.WgTdQjGtnDPtnYBtRmw8f7A6u_kC2r3QWMNBpVvCL5U
+# Base64("admin:123456789") — Basic scheme is rejected on JWT-protected routes (verify-stack steps 8 and 25–27).
+@basicAuthCredential = YWRtaW46MTIzNDU2Nzg5
 
 ### Health (liveness, no auth; outside /api/v1)
 # Confirms the API process is listening. Same check as make verify and GET /health in ApiIntegrationTests.
@@ -409,7 +411,35 @@ Authorization: Bearer
 
 ### Users endpoint with Basic auth instead of Bearer JWT (expect 401)
 GET {{baseUrl}}/users
-Authorization: Basic YWRtaW46MTIzNDU2Nzg5
+Authorization: Basic {{basicAuthCredential}}
+
+### Get user by ID with Basic auth instead of Bearer JWT (expect 401; replace 1 with any ID)
+GET {{baseUrl}}/users/1
+Authorization: Basic {{basicAuthCredential}}
+
+### Create user with Basic auth instead of Bearer JWT (expect 401)
+POST {{baseUrl}}/users
+Authorization: Basic {{basicAuthCredential}}
+Content-Type: application/json
+
+{
+  "loginName": "basic-auth-create",
+  "displayName": "Basic Auth Create"
+}
+
+### Update user with Basic auth instead of Bearer JWT (expect 401; replace 1 with any ID)
+PUT {{baseUrl}}/users/1
+Authorization: Basic {{basicAuthCredential}}
+Content-Type: application/json
+
+{
+  "loginName": "basic-auth-update",
+  "displayName": "Basic Auth Update"
+}
+
+### Delete user with Basic auth instead of Bearer JWT (expect 401; replace 1 with any ID)
+DELETE {{baseUrl}}/users/1
+Authorization: Basic {{basicAuthCredential}}
 
 ### Get a user ID that does not exist (expect 404)
 GET {{baseUrl}}/users/99999
