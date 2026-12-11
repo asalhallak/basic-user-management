@@ -390,7 +390,7 @@ All user endpoints require a valid `Authorization: Bearer <token>` header.
 | Status | When |
 |--------|------|
 | `200 OK` | Successful login, read, create, update, or delete |
-| `400 Bad Request` | Missing, empty, or whitespace-only required fields on create/update (`loginName`, `displayName`), `loginName` longer than 450 characters, `displayName` longer than 500, `profilePictureUrl` longer than 2048 characters, user-level or nested `address` `country` longer than 100 characters, negative `salary`, login (`userName`, `password`) missing or whitespace-only, or login `userName` / `password` longer than 256 characters |
+| `400 Bad Request` | Missing, empty, or whitespace-only required fields on create/update (`loginName`, `displayName`), `loginName` longer than 450 characters, `displayName` longer than 500, `profilePictureUrl` longer than 2048 characters, user-level or nested `address` `country` longer than 100 characters, nested `address` `city` / `state` longer than 100 characters, `postalCode` longer than 20, `streetName` longer than 200, or `streetNumber` longer than 50, negative `salary`, login (`userName`, `password`) missing or whitespace-only, or login `userName` / `password` longer than 256 characters |
 | `401 Unauthorized` | Missing/invalid JWT on a protected route, or invalid login credentials |
 | `404 Not Found` | Requested user ID does not exist |
 | `409 Conflict` | Duplicate `loginName` on create or update (see [docs/api-errors.md](docs/api-errors.md)) |
@@ -418,12 +418,12 @@ When creating or updating a user, the nested `address` object supports:
 | Field | Type | Notes |
 |-------|------|-------|
 | `id` | int | Assigned by the database on create |
-| `city` | string | |
-| `country` | string | |
-| `postalCode` | string | |
-| `state` | string | |
-| `streetName` | string | |
-| `streetNumber` | string | |
+| `city` | string | Max 100 characters |
+| `country` | string | Max 100 characters |
+| `postalCode` | string | Max 20 characters |
+| `state` | string | Max 100 characters |
+| `streetName` | string | Max 200 characters |
+| `streetNumber` | string | Max 50 characters |
 
 **Example create-user body:**
 

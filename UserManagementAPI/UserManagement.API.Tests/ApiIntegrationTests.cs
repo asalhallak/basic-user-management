@@ -749,6 +749,25 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public async Task CreateUser_AddressCityTooLong_ReturnsBadRequest()
+        {
+            var token = await LoginAndGetTokenAsync();
+            using var authedClient = CreateAuthedClient(token);
+
+            var response = await PostJsonAsync(authedClient, "/api/v1/users", new UserResource
+            {
+                LoginName = "address-city-too-long",
+                DisplayName = "Address City Too Long",
+                Address = new AddressResource
+                {
+                    City = new string('x', AddressResource.MaxCityLength + 1)
+                }
+            });
+
+            Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Fact]
         public async Task CreateUser_MissingDisplayNameField_ReturnsBadRequest()
         {
             var token = await LoginAndGetTokenAsync();
