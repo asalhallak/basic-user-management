@@ -19,6 +19,8 @@ See [database.md](database.md) for connection-string details and [README — Con
 
 Scripts under `scripts/` and Makefile smoke targets accept the same overrides. Run `./scripts/<name>.sh --help` for usage. For per-script behavior, exit codes, and when to use `status` vs `verify`, see [scripts.md](scripts.md).
 
+`API_URL` and `FRONTEND_URL` may include a trailing slash; `scripts/defaults.sh` strips it so paths like `${API_URL}/health` do not become `//health`.
+
 | Variable | Default | Used by | Purpose |
 |----------|---------|---------|---------|
 | `API_URL` | `http://localhost:5000` | `health.sh`, `get-token.sh`, `status.sh`, `verify-stack.sh` | API base URL (used for `GET /health` and `/api/v1` routes) |
