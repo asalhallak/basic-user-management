@@ -1,7 +1,8 @@
 version: "3.8"
 services:
   db:
-    image: "mcr.microsoft.com/mssql/server"
+    # Pin the major release line so `docker compose pull` does not silently jump versions.
+    image: "mcr.microsoft.com/mssql/server:2022-latest"
     environment:
        SA_PASSWORD: "B!8y!nHXT@C@pVC#Bp%n&B5"
        ACCEPT_EULA: "Y"

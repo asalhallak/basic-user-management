@@ -49,6 +49,7 @@ Makefile equivalents: `make health`, `make status`, `make verify`, `make verify-
 
 | Setting | Location | Default | Notes |
 |---------|----------|---------|-------|
+| SQL Server image | `docker-compose.yml` → `db.image` | `mcr.microsoft.com/mssql/server:2022-latest` | Pinned release line for reproducible local pulls |
 | `SA_PASSWORD` | `docker-compose.yml` → `db.environment` | See compose file | Must match the password in `appsettings.json` |
 | `ACCEPT_EULA` | `docker-compose.yml` | `Y` | Required for the SQL Server image |
 | Host port | `docker-compose.yml` → `ports` | `1434:1433` | Host `1434` maps to container `1433` |
