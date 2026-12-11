@@ -10,11 +10,23 @@ All successful user payloads use **camelCase** property names (for example `logi
 
 ### `GET /health` — success (`200`)
 
-Plain-text body (`Startup` maps `/health` with an explicit `text/plain` writer; see `WritePlainTextHealthResponse`):
+Plain-text body (`Startup` maps `/health` with an explicit `text/plain` writer; see `WritePlainTextHealthResponse` in `Startup.cs`):
 
 ```
 Healthy
 ```
+
+`Content-Type` is `text/plain`. Local smoke helpers (`make health`, `scripts/health.sh`, `check_api_liveness` in `scripts/defaults.sh`) require this exact contract — not just HTTP `200`.
+
+### `GET /health` — degraded (`503`)
+
+When any registered health check reports a non-healthy status, the same endpoint returns **503 Service Unavailable** with a plain-text body:
+
+```
+Unhealthy
+```
+
+This sample registers only the default ASP.NET Core health checks (host process liveness), so you normally see `200` / `Healthy` during local development. The `503` path exists so monitors and scripts can distinguish “host up but failing checks” from a successful liveness probe once you add checks that depend on SQL Server or other dependencies.
 
 ## Authentication
 

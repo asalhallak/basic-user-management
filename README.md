@@ -347,7 +347,7 @@ Base path: `/api/v1`
 |--------|----------|------|-------------|
 | `GET` | `/health` | No | Liveness check (ASP.NET Core health checks; anonymous) |
 
-Returns `200 OK` when the API process is accepting HTTP requests. Use this before JWT-protected routes: a `401` on `/api/v1/users` without a token means JWT middleware is active, but `GET /health` confirms the host is up. See [`api-examples.http`](docs/api-examples.http) and [docs/api-responses.md](docs/api-responses.md).
+Returns `200 OK` with a plain-text body of `Healthy` when the API process is accepting HTTP requests. If health checks fail, the same route returns `503` with body `Unhealthy` (documented in [docs/api-responses.md](docs/api-responses.md#health-liveness)). Use this before JWT-protected routes: a `401` on `/api/v1/users` without a token means JWT middleware is active, but `GET /health` confirms the host is up. See [`api-examples.http`](docs/api-examples.http).
 
 ### Authentication
 
