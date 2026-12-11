@@ -7,7 +7,7 @@ usage() {
 Usage: check-deps.sh [--help]
 
 Verify that Docker (with the Compose V2 plugin), .NET SDK, Node.js, npm, and curl are available.
-Warns when Node.js is not major version 16 (see .nvmrc and CI).
+Warns when the .NET SDK is below 3.1 or Node.js is not major version 16 (see .nvmrc and CI).
 Also reports whether the optional dotnet-ef global tool is installed.
 
 Exit code 0 when all required tools are present; 1 otherwise.
@@ -57,6 +57,21 @@ require ".NET SDK" dotnet "dotnet --version"
 require "Node.js" node "node --version"
 require "npm" npm "npm --version"
 require "curl" curl "curl --version"
+
+if command -v dotnet >/dev/null 2>&1; then
+  dotnet_version="$(dotnet --version 2>/dev/null || true)"
+  if [[ -n "${dotnet_version}" ]]; then
+    IFS=. read -r dotnet_major dotnet_minor _ <<< "${dotnet_version}"
+    if [[ -z "${dotnet_major}" || -z "${dotnet_minor}" ]] \
+      || [[ "${dotnet_major}" -lt 3 ]] \
+      || { [[ "${dotnet_major}" -eq 3 ]] && [[ "${dotnet_minor}" -lt 1 ]]; }; then
+      echo ""
+      echo "WARN: .NET SDK ${dotnet_version} detected (this solution targets .NET Core 3.1 / SDK 3.1+)"
+      echo "      Install a 3.1 or newer SDK: https://dotnet.microsoft.com/download"
+      echo "      See README.md#prerequisites and docs/ci-and-builds.md"
+    fi
+  fi
+fi
 
 if command -v node >/dev/null 2>&1; then
   node_major="$(node -e "console.log(process.versions.node.split('.')[0])" 2>/dev/null || true)"
