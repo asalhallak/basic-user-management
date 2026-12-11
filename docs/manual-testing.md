@@ -36,7 +36,7 @@ From the repository root:
 make ci
 ```
 
-This matches [GitHub Actions CI](../.github/workflows/ci.yml): `dotnet restore/build` and `npm ci` + production Angular build. No database or dev servers required.
+This matches [GitHub Actions CI](../.github/workflows/ci.yml): `dotnet restore`, `dotnet build`, `dotnet test`, then `npm ci`, production Angular build, and headless `npm test`. No database or dev servers required.
 
 For faster iterative builds during development, `make build` is fine; run `make ci` before opening the PR.
 

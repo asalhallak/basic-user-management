@@ -77,7 +77,7 @@ GitHub Actions runs on every push and pull request to `main`:
 make ci
 ```
 
-This restores and builds the .NET solution, then runs `npm ci` and a production Angular build — matching [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It does **not** start Docker or dev servers. Runtime checks use `make verify` instead.
+This restores and builds the .NET solution, runs `dotnet test`, then runs `npm ci`, a production Angular build, and headless Karma unit tests — matching [`.github/workflows/ci.yml`](../.github/workflows/ci.yml). It does **not** start Docker or dev servers. Runtime smoke checks use `make verify` instead.
 
 ## Upgrade guidance
 
