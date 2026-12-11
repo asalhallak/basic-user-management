@@ -1,3 +1,4 @@
+using System;
 using UserManagementAPI.Helpers;
 using UserManagementAPI.Resources;
 
@@ -41,7 +42,8 @@ namespace UserManagementAPI.Services
         /// <returns><see cref="Claims"/> with a token when credentials match; otherwise <see langword="null"/>.</returns>
         public Claims Login(Credentials user)
         {
-            if (user?.UserName == DevUserName && user?.Password == DevPassword)
+            if (string.Equals(user?.UserName, DevUserName, StringComparison.Ordinal)
+                && string.Equals(user?.Password, DevPassword, StringComparison.Ordinal))
             {
                 var claims = new Claims {UserName = user.UserName};
                 claims.Token = _jwt.GenerateToken(claims);

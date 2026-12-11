@@ -56,6 +56,23 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public void Login_DevCredentials_AreCaseSensitive()
+        {
+            var auth = CreateAuthService();
+
+            Assert.Null(auth.Login(new Credentials
+            {
+                UserName = AuthService.DevUserName.ToUpperInvariant(),
+                Password = AuthService.DevPassword
+            }));
+            Assert.Null(auth.Login(new Credentials
+            {
+                UserName = AuthService.DevUserName,
+                Password = AuthService.DevPassword + " "
+            }));
+        }
+
+        [Fact]
         public void Login_NullCredentials_ReturnsNull()
         {
             var auth = CreateAuthService();
