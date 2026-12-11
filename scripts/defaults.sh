@@ -10,6 +10,14 @@
 : "${AUTH_PASSWORD:=123456789}"
 : "${FRONTEND_URL:=http://localhost:4200}"
 
+# Allow callers to pass base URLs with a trailing slash without producing paths like //health.
+while [[ "${API_URL}" == */ ]]; do
+  API_URL="${API_URL%/}"
+done
+while [[ "${FRONTEND_URL}" == */ ]]; do
+  FRONTEND_URL="${FRONTEND_URL%/}"
+done
+
 # Echo one of: stopped, healthy, starting, unhealthy, running (no healthcheck).
 # Exit 0 only when the db service is running and healthy (or running without a healthcheck).
 db_container_health() {
