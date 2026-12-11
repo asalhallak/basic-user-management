@@ -21,9 +21,12 @@ make run-api
 # Terminal 2
 make run-frontend
 
-# Terminal 3 (after API and front end are up)
+# Terminal 3 (after API is up; front end required for full verify)
+make health    # optional quick check: GET /health → 200 and body Healthy
 make verify
 ```
+
+`make health` only needs the API process (`make run-api`). Use it before `make verify` when you want to confirm liveness without starting the Angular dev server. See [quick-start.md — Verify everything works](quick-start.md#verify-everything-works) and [scripts.md — health.sh](scripts.md#healthsh).
 
 Sign in at `http://localhost:4200` with `admin` / `123456789`.
 
@@ -56,7 +59,7 @@ Then branch by what you are changing:
 
 Good low-risk ways to learn the codebase:
 
-1. **API-only smoke test** — Run `make setup`, `make run-api`, and `make verify-api` without starting the Angular dev server.
+1. **API-only smoke test** — Run `make setup`, `make run-api`, then `make health` (liveness only) and `make verify-api` without starting the Angular dev server.
 2. **REST Client** — Follow [rest-client-guide.md](rest-client-guide.md) and send requests from [api-examples.http](api-examples.http).
 3. **Trace a request** — Log in, list users, and follow the flow in [api-users-crud.md](api-users-crud.md) (per-endpoint) or [api-request-flow.md](api-request-flow.md) (middleware pipeline).
 4. **UI walkthrough** — Complete the table in [manual-testing.md](manual-testing.md#3-manual-ui-walkthrough).
