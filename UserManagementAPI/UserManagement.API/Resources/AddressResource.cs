@@ -16,8 +16,12 @@ namespace UserManagementAPI.Resources
         [JsonProperty("id")]
         public int Id { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="City"/>.</summary>
+        public const int MaxCityLength = 100;
+
         /// <summary>City or locality name.</summary>
         [JsonProperty("city")]
+        [MaxLength(MaxCityLength)]
         [NotWhiteSpace]
         public string City { get; set; }
 
@@ -30,23 +34,39 @@ namespace UserManagementAPI.Resources
         [NotWhiteSpace]
         public string Country { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="PostalCode"/>.</summary>
+        public const int MaxPostalCodeLength = 20;
+
         /// <summary>Postal or ZIP code.</summary>
         [JsonProperty("postalCode")]
+        [MaxLength(MaxPostalCodeLength)]
         [NotWhiteSpace]
         public string PostalCode { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="State"/>.</summary>
+        public const int MaxStateLength = 100;
+
         /// <summary>State, province, or region.</summary>
         [JsonProperty("state")]
+        [MaxLength(MaxStateLength)]
         [NotWhiteSpace]
         public string State { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="StreetName"/>.</summary>
+        public const int MaxStreetNameLength = 200;
+
         /// <summary>Street name without the building number.</summary>
         [JsonProperty("streetName")]
+        [MaxLength(MaxStreetNameLength)]
         [NotWhiteSpace]
         public string StreetName { get; set; }
 
+        /// <summary>Maximum allowed length for <see cref="StreetNumber"/>.</summary>
+        public const int MaxStreetNumberLength = 50;
+
         /// <summary>Building or street number.</summary>
         [JsonProperty("streetNumber")]
+        [MaxLength(MaxStreetNumberLength)]
         [NotWhiteSpace]
         public string StreetNumber { get; set; }
     }

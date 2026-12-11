@@ -56,12 +56,12 @@ The `User` entity does not expose `AddressId` as a property; EF Core creates the
 | JSON property | C# (`AddressResource` / `Address`) | SQL column (`Addresses`) | Notes |
 |---------------|-------------------------------------|--------------------------|-------|
 | `id` | `Id` | `Id` | Identity primary key; omitted on create |
-| `city` | `City` | `City` | |
-| `country` | `Country` | `Country` | Address country (may differ from user `country`) |
-| `postalCode` | `PostalCode` | `PostalCode` | |
-| `state` | `State` | `State` | |
-| `streetName` | `StreetName` | `StreetName` | |
-| `streetNumber` | `StreetNumber` | `StreetNumber` | |
+| `city` | `City` | `City` | API `[MaxLength(100)]` on `AddressResource` |
+| `country` | `Country` | `Country` | Address country (may differ from user `country`); API `[MaxLength(100)]` |
+| `postalCode` | `PostalCode` | `PostalCode` | API `[MaxLength(20)]` |
+| `state` | `State` | `State` | API `[MaxLength(100)]` |
+| `streetName` | `StreetName` | `StreetName` | API `[MaxLength(200)]` |
+| `streetNumber` | `StreetNumber` | `StreetNumber` | API `[MaxLength(50)]` |
 
 ## Relationship
 
