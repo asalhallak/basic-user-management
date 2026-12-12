@@ -259,7 +259,7 @@ After starting all services, confirm each layer is reachable:
 | Check | Command or action | Expected result |
 |-------|-------------------|-----------------|
 | Database | `docker compose ps` | `db` container is running |
-| API liveness | `curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/health` | `200` (anonymous; no JWT) |
+| API liveness | `make health` (or `curl -s http://localhost:5000/health`) | HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy` (anonymous; no JWT). Failed health checks return `503` with body `Unhealthy` — see [docs/api-responses.md](docs/api-responses.md#health-liveness) |
 | API | `curl -s -o /dev/null -w "%{http_code}" http://localhost:5000/api/v1/users` | `401` (unauthorized without a token) |
 | Auth | `POST /api/v1/auth/login` with default credentials | `200` with a JWT in the response body |
 | Authenticated API | `GET /api/v1/users` with the JWT from login | `200` with a JSON array (may be empty) |
