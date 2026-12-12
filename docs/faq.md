@@ -126,7 +126,7 @@ The development login pair is centralized in code and mirrored in scripts:
 | `UserManagementAPI/UserManagement.API/Services/AuthService.cs` | `AuthService.DevUserName` and `AuthService.DevPassword` — the values `Login()` compares against |
 | `scripts/defaults.sh` | `AUTH_USER` and `AUTH_PASSWORD` defaults used by `get-token.sh`, `verify-stack.sh`, and `make token` |
 
-API unit and integration tests reference `AuthService` constants so credential changes stay in one place. After editing `defaults.sh`, no rebuild is required; after editing `AuthService`, restart the API. The README [default login](../README.md#default-login) table and [environment-variables.md](environment-variables.md) describe the same defaults for documentation only.
+API unit and integration tests reference `AuthService` constants so credential changes stay in one place. `DevCredentialsSyncTests` fails CI when `scripts/defaults.sh` drifts from `AuthService.DevUserName` / `DevPassword`. After editing `defaults.sh`, no rebuild is required; after editing `AuthService`, restart the API. The README [default login](../README.md#default-login) table and [environment-variables.md](environment-variables.md) describe the same defaults for documentation only.
 
 ### Is the development login case-sensitive?
 
