@@ -37,6 +37,9 @@ Scripts under `scripts/` and Makefile smoke targets accept the same overrides. R
 # API on a different port
 API_URL=http://localhost:5050 make token
 
+# Trailing slashes are stripped in scripts/defaults.sh (paths stay //health-free)
+API_URL=http://localhost:5000/ FRONTEND_URL=http://localhost:4200/ make health
+
 # API-only smoke test (no Angular dev server)
 SKIP_FRONTEND=1 ./scripts/verify-stack.sh
 # or: make verify-api
