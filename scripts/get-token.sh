@@ -38,6 +38,7 @@ fi
 
 login_body="$(printf '{"userName":"%s","password":"%s"}' "${AUTH_USER}" "${AUTH_PASSWORD}")"
 login_response="$(curl -s -w $'\n%{http_code}' -X POST "${LOGIN_ENDPOINT}" \
+  --connect-timeout 2 --max-time 10 \
   -H "Content-Type: application/json" \
   -d "${login_body}" || true)"
 login_http_code="${login_response##*$'\n'}"
@@ -51,6 +52,9 @@ fi
 if [[ "${login_http_code}" != "200" ]]; then
   echo "FAIL: Login returned HTTP ${login_http_code}" >&2
   echo "Response: ${login_payload}" >&2
+  if [[ "${login_http_code}" == "401" ]]; then
+    echo "Hint: Development login is case-sensitive (${AUTH_USER} / credentials in AuthService). Override AUTH_USER and AUTH_PASSWORD if needed; see docs/faq.md#is-the-development-login-case-sensitive." >&2
+  fi
   exit 1
 fi
 
