@@ -68,7 +68,9 @@ check_api_liveness() {
   trap "rm -f '${header_file}'" RETURN
 
   local response http_code body content_type
-  response="$(curl -s -D "${header_file}" -w $'\n%{http_code}' "${endpoint}" || true)"
+  # Fail fast when the API is stopped (status.sh already uses --connect-timeout on probes).
+  response="$(curl -s -D "${header_file}" -w $'\n%{http_code}' \
+    --connect-timeout 2 --max-time 10 "${endpoint}" || true)"
   http_code="$(echo "${response}" | tail -n1)"
   body="$(echo "${response}" | sed '$d')"
   content_type="$(awk 'BEGIN{IGNORECASE=1} /^Content-Type:/ {sub(/\r$/,"",$0); sub(/^Content-Type:[[:space:]]*/,"",$0); print $0; exit}' "${header_file}" 2>/dev/null || true)"
