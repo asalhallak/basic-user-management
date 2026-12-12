@@ -41,13 +41,17 @@ See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 
 | Command | Fails on error? | What it checks |
 |---------|-----------------|----------------|
-| `make health` | Yes | API liveness only: `GET /health` returns HTTP `200` with body exactly `Healthy` (no JWT, database, or front end) |
+| `make health` | Yes | API liveness only: `GET /health` returns HTTP `200`, `Content-Type: text/plain`, and body exactly `Healthy` (no JWT, database, or front end). A failing health report returns `503` with body `Unhealthy` |
 | `make status` | No (informational) | Whether the database container, API, and front end appear reachable (API row uses the same `GET /health` liveness contract as `make health` when possible, otherwise infers reachability from `401` on `GET /users`) |
 | `make verify` | Yes | Full smoke test: DB up, `GET /health`, `401` without JWT (including non-Bearer schemes), login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
 
 Use `make health` when you only need to confirm the API process is listening (for example before `make token`). Use `status` for a quick snapshot of all three layers; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
+
+### Does HTTP `200` on `/health` mean the smoke scripts will pass?
+
+Not always. `make health`, `make token`, and `verify-stack.sh` share the stricter contract in `scripts/defaults.sh` (`check_api_liveness`): HTTP `200`, `Content-Type` starting with `text/plain`, and a body of exactly `Healthy`. A quick status-code-only curl can return `200` while still failing those checks if the body or content type differs. Use `make health` or `curl -s http://localhost:5000/health` and confirm the body is `Healthy`. See [api-responses.md — Health](api-responses.md#health-liveness).
 
 ### Why does `make db-up` fail with `docker compose` not found?
 
