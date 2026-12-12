@@ -68,7 +68,7 @@ For the full DI table and middleware order, see [solution-structure.md — Depen
 
 **Current behavior:**
 
-1. Compares `user.UserName` and `user.Password` to `AuthService.DevUserName` and `AuthService.DevPassword` (development-only constants, currently `admin` / `123456789`). API unit and integration tests reference these constants so credential changes stay in one place.
+1. Compares `user.UserName` and `user.Password` to `AuthService.DevUserName` and `AuthService.DevPassword` using `StringComparison.Ordinal` (case-sensitive, culture-invariant). Variants such as `Admin` or a trailing space on the password do not match. API unit and integration tests reference these constants so credential changes stay in one place (`Login_DevCredentials_AreCaseSensitive` in `AuthServiceTests`).
 2. On match, builds a `Claims` object and calls `JwtHelper.GenerateToken(claims)`.
 3. Returns `null` for any other credentials.
 
