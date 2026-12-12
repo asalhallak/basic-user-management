@@ -60,7 +60,7 @@ make check-deps   # equivalent
 
 ## status.sh
 
-Prints whether the SQL Server container, API, and Angular dev server respond. When `docker-compose.yml` defines a health check, the database line includes **healthy**, **starting**, or **unhealthy** from `docker compose ps`. Does not log in or validate JWT behavior.
+Prints whether the SQL Server container, API, and Angular dev server respond. HTTP probes use `curl --connect-timeout 2 --max-time 10` (same bounds as `check_api_liveness` and `get-token.sh`) so a hung service does not block the report. When `docker-compose.yml` defines a health check, the database line includes **healthy**, **starting**, or **unhealthy** from `docker compose ps`. Does not log in or validate JWT behavior.
 
 ```bash
 ./scripts/status.sh
