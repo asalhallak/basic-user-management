@@ -49,6 +49,19 @@ Use `make health` when you only need to confirm the API process is listening (fo
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
+### Why does `make token` or `get-token.sh` fail?
+
+`make token` runs [`scripts/get-token.sh`](../scripts/get-token.sh), which checks API liveness (`GET /health` with the plain-text `Healthy` contract) before `POST /api/v1/auth/login`. Common failures:
+
+| Message or symptom | Likely cause | What to try |
+|--------------------|--------------|-------------|
+| Same error as `make health` | API not running, wrong `API_URL`, or unhealthy host | `make run-api`, set `API_URL` if needed, run `make health` |
+| `FAIL: Login returned HTTP 401` | Wrong dev credentials (comparison is case-sensitive) | Use `admin` / `123456789`, or set `AUTH_USER` and `AUTH_PASSWORD` to match `AuthService`; see [Is the development login case-sensitive?](#is-the-development-login-case-sensitive) |
+| `FAIL: Could not reach … after GET /health succeeded` | Login `POST` timed out or the connection dropped | Confirm the API is still listening on `API_URL`; retry |
+| `FAIL: Login succeeded but no token was found` | Unexpected login response body | Compare with [api-responses.md](api-responses.md); ensure nothing else is bound to the same host port |
+
+The script prints stderr hints on `401`. For variables and inline usage, run `./scripts/get-token.sh --help` or see [scripts.md — get-token.sh](scripts.md#get-tokensh).
+
 ### Does HTTP `200` on `/health` mean the smoke scripts will pass?
 
 Not always. `make health`, `make token`, and `verify-stack.sh` share the stricter contract in `scripts/defaults.sh` (`check_api_liveness`): HTTP `200`, `Content-Type` starting with `text/plain`, and a body of exactly `Healthy`. A quick status-code-only curl can return `200` while still failing those checks if the body or content type differs. Use `make health` or `curl -s http://localhost:5000/health` and confirm the body is `Healthy`. See [api-responses.md — Health](api-responses.md#health-liveness).
