@@ -217,7 +217,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | Target | What it does |
 |--------|----------------|
 | `make help` | List all targets |
-| `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl are on PATH |
+| `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl are on PATH; warns when .NET SDK &lt; 3.1, Node ≠ 16, or `dotnet-ef` is missing |
 | `make install` | Run `npm install`, `dotnet restore`, and install `dotnet-ef` if missing |
 | `make install-ef` | Install the `dotnet-ef` global tool (required for migrations) |
 | `make setup` | Start the database and apply migrations (first-time setup) |
