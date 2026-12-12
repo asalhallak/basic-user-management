@@ -45,7 +45,7 @@ flowchart TD
 
 ## check-deps.sh
 
-Verifies prerequisites listed in the [README](../README.md#prerequisites). Warns when the active **.NET SDK** is below **3.1** (this solution targets ASP.NET Core 3.1). Warns when Node.js is not major version **16** (matches `.nvmrc` and CI; Node 17+ can break Angular 11 builds). Also reports whether the optional `dotnet-ef` global tool is installed (warns if missing; run `make install-ef`).
+Verifies prerequisites listed in the [README](../README.md#prerequisites). Warns when the active **.NET SDK** is below **3.1** (this solution targets ASP.NET Core 3.1). Warns when Node.js is not the major version in [`.nvmrc`](../.nvmrc) (currently **16**; Node 17+ can break Angular 11 builds). Also reports whether the optional `dotnet-ef` global tool is installed (warns if missing; run `make install-ef`).
 
 ```bash
 ./scripts/check-deps.sh
@@ -56,7 +56,7 @@ make check-deps   # equivalent
 
 **.NET SDK version:** The script prints a warning (not a failure) when `dotnet --version` parses to something below `3.1`. Install a supported SDK before `dotnet build` or `make run-api`.
 
-**Node.js version:** The script prints a warning (not a failure) when the active Node major version is not `16`. Use `nvm use` or install Node 16 before running `npm run build` locally.
+**Node.js version:** The script reads the recommended major version from `.nvmrc` and prints a warning (not a failure) when the active Node major differs. Use `nvm use` or install that version before running `npm run build` locally.
 
 ## status.sh
 
