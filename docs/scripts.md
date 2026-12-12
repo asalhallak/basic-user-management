@@ -88,7 +88,7 @@ API_URL=http://localhost:5050 ./scripts/health.sh
 
 ## get-token.sh
 
-Calls `GET /health` before `POST /api/v1/auth/login`, then prints the JWT to stdout (suitable for shell capture). The liveness preflight uses the shared `check_api_liveness` helper in `defaults.sh` (HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy`) — the same contract as `health.sh` and step 2 of `verify-stack.sh` — so a stopped API fails fast with a clear message instead of a generic login error. Requires the API to be running.
+Calls `GET /health` before `POST /api/v1/auth/login`, then prints the JWT to stdout (suitable for shell capture). The liveness preflight uses the shared `check_api_liveness` helper in `defaults.sh` (HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy`) — the same contract as `health.sh` and step 2 of `verify-stack.sh` — so a stopped API fails fast with a clear message instead of a generic login error. The login `POST` uses `curl --connect-timeout 2 --max-time 10` so a hung API does not block shell scripts indefinitely. On HTTP `401`, the script prints a hint about case-sensitive dev credentials and `AUTH_USER` / `AUTH_PASSWORD`. Requires the API to be running.
 
 ```bash
 TOKEN=$(./scripts/get-token.sh)
