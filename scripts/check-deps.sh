@@ -7,7 +7,7 @@ usage() {
 Usage: check-deps.sh [--help]
 
 Verify that Docker (with the Compose V2 plugin), .NET SDK, Node.js, npm, and curl are available.
-Warns when the .NET SDK is below 3.1 or Node.js is not major version 16 (see .nvmrc and CI).
+Warns when the .NET SDK is below 3.1 or Node.js major version differs from .nvmrc (see CI).
 Also reports whether the optional dotnet-ef global tool is installed.
 
 Exit code 0 when all required tools are present; 1 otherwise.
@@ -19,6 +19,18 @@ EOF
 if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
   usage
   exit 0
+fi
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
+
+# Keep Node version warnings aligned with .nvmrc (single source of truth for local dev).
+RECOMMENDED_NODE_MAJOR="16"
+if [[ -f "${REPO_ROOT}/.nvmrc" ]]; then
+  nvmrc_value="$(tr -d '[:space:]' < "${REPO_ROOT}/.nvmrc")"
+  if [[ "${nvmrc_value}" =~ ^[0-9]+$ ]]; then
+    RECOMMENDED_NODE_MAJOR="${nvmrc_value}"
+  fi
 fi
 
 fail=0
@@ -75,9 +87,9 @@ fi
 
 if command -v node >/dev/null 2>&1; then
   node_major="$(node -e "console.log(process.versions.node.split('.')[0])" 2>/dev/null || true)"
-  if [[ -n "${node_major}" && "${node_major}" != "16" ]]; then
+  if [[ -n "${node_major}" && "${node_major}" != "${RECOMMENDED_NODE_MAJOR}" ]]; then
     echo ""
-    echo "WARN: Node.js major version is ${node_major} (recommended: 16 per .nvmrc and GitHub Actions CI)"
+    echo "WARN: Node.js major version is ${node_major} (recommended: ${RECOMMENDED_NODE_MAJOR} per .nvmrc and GitHub Actions CI)"
     echo "      Angular 11 front-end builds may fail on Node 17+ without NODE_OPTIONS=--openssl-legacy-provider"
     echo "      See README.md#troubleshooting or run: nvm use"
   fi
