@@ -20,6 +20,10 @@ Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](.
 
 Treat warnings as setup hints, not blockers. See [scripts.md — check-deps.sh](scripts.md#check-depssh).
 
+### Can I set `API_URL` or `FRONTEND_URL` with a trailing slash?
+
+Yes. `scripts/defaults.sh` strips trailing slashes from both variables before building paths such as `${API_URL}/health` or `${API_URL}/api/v1/users`, so `http://localhost:5000/` and `http://localhost:5000` behave the same in `make health`, `make token`, `make status`, and `verify-stack.sh`. The Angular app uses `apiUrl` in `environment.ts` separately — normalize that value yourself if you change it. See [environment-variables.md — Shell script variables](environment-variables.md#shell-script-variables).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
