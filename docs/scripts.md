@@ -94,9 +94,14 @@ Calls `GET /health` before `POST /api/v1/auth/login`, then prints the JWT to std
 TOKEN=$(./scripts/get-token.sh)
 curl -s http://localhost:5000/api/v1/users -H "Authorization: Bearer $TOKEN"
 
+# Inline usage and environment variables
+./scripts/get-token.sh --help
+
 # Makefile shortcut
 TOKEN=$(make token)
 ```
+
+When login fails, see [faq.md — Why does make token or get-token.sh fail?](faq.md#why-does-make-token-or-get-tokensh-fail).
 
 Default credentials match the [default login](../README.md#default-login): `admin` / `123456789`. Override with `AUTH_USER` and `AUTH_PASSWORD` when testing different accounts.
 

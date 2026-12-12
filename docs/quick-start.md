@@ -65,7 +65,7 @@ Response shape: [api-responses.md — Health](api-responses.md#health-liveness).
 | `make help` | List all Makefile targets |
 | `make status` | Show whether database, API, and front end are running |
 | `make health` | Confirm `GET /health` returns `200` and body `Healthy` (API must be running) |
-| `make token` | Print a JWT for curl or REST Client |
+| `make token` | `GET /health`, then print a JWT for curl or REST Client |
 | `make build` | Build API and front end |
 | `make test` | Run API and front-end unit tests (after `make build`) |
 | `make lint-frontend` | Run TSLint on the Angular app |

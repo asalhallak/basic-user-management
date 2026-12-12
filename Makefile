@@ -91,5 +91,5 @@ verify-api: ## Run API-only smoke checks (set SKIP_FRONTEND=1)
 health: ## Ping GET /health on the local API (expects plain-text Healthy)
 	./scripts/health.sh
 
-token: ## Print a JWT from the local API (for curl or manual testing)
+token: ## GET /health, then print a JWT from login (for curl or manual testing)
 	./scripts/get-token.sh
