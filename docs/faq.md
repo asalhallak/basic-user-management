@@ -95,6 +95,10 @@ The development login pair is centralized in code and mirrored in scripts:
 
 API unit and integration tests reference `AuthService` constants so credential changes stay in one place. After editing `defaults.sh`, no rebuild is required; after editing `AuthService`, restart the API. The README [default login](../README.md#default-login) table and [environment-variables.md](environment-variables.md) describe the same defaults for documentation only.
 
+### Is the development login case-sensitive?
+
+Yes. `AuthService.Login` compares `userName` and `password` to `DevUserName` and `DevPassword` with ordinal (case-sensitive) equality. `Admin` instead of `admin`, or an extra character on the password, returns `401 Unauthorized` like any other wrong credential. See [api-services.md — AuthService](api-services.md#authservice) and `Login_DevCredentials_AreCaseSensitive` in `AuthServiceTests`.
+
 ### I created a user — why can't I log in with that account?
 
 Login and user records are separate in this sample:
