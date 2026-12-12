@@ -8,6 +8,18 @@ Short answers to common setup and behavior questions. For step-by-step setup, se
 
 Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](../.github/workflows/ci.yml)). Angular 11 can fail on Node 17+ with OpenSSL/Webpack errors. Fix: switch to Node 16, or run `NODE_OPTIONS=--openssl-legacy-provider npm run build`. Details: [ci-and-builds.md](ci-and-builds.md).
 
+### Why does `make check-deps` print warnings but still exit 0?
+
+`check-deps` **fails** (exit `1`) only when a required tool is missing: Docker with the Compose V2 plugin, .NET SDK, Node.js, npm, or curl. It **warns** (exit `0`) when optional tooling is missing or when versions are misaligned with this repo:
+
+| Warning | Meaning |
+|---------|---------|
+| `dotnet-ef` not installed | Run `make install-ef` before `make migrate` |
+| .NET SDK below 3.1 | This solution targets ASP.NET Core 3.1 — install a 3.1+ SDK |
+| Node.js major version not 16 | Local Angular builds may need Node 16 or `NODE_OPTIONS=--openssl-legacy-provider` |
+
+Treat warnings as setup hints, not blockers. See [scripts.md — check-deps.sh](scripts.md#check-depssh).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
