@@ -38,7 +38,8 @@ USERS_ENDPOINT="${API_URL}/api/v1/users"
 
 http_code() {
   local code
-  code="$(curl -s -o /dev/null -w "%{http_code}" --connect-timeout 2 "$1" 2>/dev/null || true)"
+  code="$(curl -s -o /dev/null -w "%{http_code}" \
+    --connect-timeout 2 --max-time 10 "$1" 2>/dev/null || true)"
   if [[ -z "${code}" || "${code}" == "000" ]]; then
     echo "000"
   else
