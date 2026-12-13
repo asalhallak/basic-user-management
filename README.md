@@ -553,6 +553,8 @@ These examples assume the API is running on `http://localhost:5000`.
 
 **1. Log in and capture the token:**
 
+`make token` and `./scripts/get-token.sh` call `GET /health` first (same plain-text `Healthy` contract as `make health`) so unreachable APIs fail before login.
+
 ```bash
 TOKEN=$(./scripts/get-token.sh)
 ```

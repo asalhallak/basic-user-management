@@ -19,7 +19,7 @@
 @basicAuthCredential = YWRtaW46MTIzNDU2Nzg5
 
 ### Health (liveness, no auth; outside /api/v1)
-# Confirms the API process is listening. Same check as make verify and GET /health in ApiIntegrationTests.
+# Confirms the API process is listening. Same check as make health, make token, make verify, and ApiIntegrationTests.Health_ReturnsOkWithoutAuthentication.
 GET {{apiOrigin}}/health
 
 ### Log in (no auth required)
