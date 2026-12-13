@@ -63,6 +63,15 @@
           "endsPattern": "Compiled successfully"
         }
       }
+    },
+    {
+      "label": "health",
+      "type": "shell",
+      "command": "make health",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }
