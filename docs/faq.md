@@ -49,6 +49,17 @@ Use `make health` when you only need to confirm the API process is listening (fo
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
+### When should I use `make verify-api` instead of `make verify`?
+
+Both run [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) and fail on the first problem. **`make verify-api`** sets `SKIP_FRONTEND=1`, so the script does **not** require `make run-frontend` or a reachable `http://localhost:4200`.
+
+| Situation | Command |
+|-----------|---------|
+| API, auth, database, or script changes only | `make setup`, `make run-api`, then `make verify-api` |
+| Front-end or end-to-end UI behavior changed | Also run `make run-frontend` and `make verify` |
+
+`make ci` still does not replace either smoke target — it does not start Docker or dev servers. See [manual-testing.md](manual-testing.md) and [glossary.md](glossary.md).
+
 ### Why can `make status` take several seconds when a service is stopped?
 
 `status.sh` uses `curl --connect-timeout 2 --max-time 10` on each HTTP probe (API `GET /health`, fallback `GET /users`, and the Angular dev server). That matches `check_api_liveness` in `defaults.sh` and the login preflight in `get-token.sh`, so a hung or unreachable host does not block the report for the full default TCP timeout.
