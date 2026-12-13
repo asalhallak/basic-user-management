@@ -15,7 +15,7 @@ A short pre-pull-request checklist for verifying changes locally. CI builds the 
 | See what is running | `make status` | Docker (for DB row) |
 | Full stack smoke test | `make verify` | Docker, running API, Angular dev server |
 | API-only smoke test | `make verify-api` | Docker, running API |
-| Get a JWT for curl | `make token` | Running API |
+| Get a JWT for curl | `make token` | Running API (`GET /health` liveness before login) |
 
 ## Pre-PR checklist
 

@@ -44,8 +44,9 @@ You can work on the back end without running the Angular dev server:
 ```bash
 make setup
 make run-api
-make verify-api    # SKIP_FRONTEND=1 smoke checks
-make token         # JWT for curl or docs/api-examples.http
+make health        # optional: GET /health liveness before longer smoke checks
+make verify-api    # SKIP_FRONTEND=1 smoke checks (calls GET /health first)
+make token         # GET /health, then JWT for curl or docs/api-examples.http
 ```
 
 Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md#try-it-with-curl) in the README. Expected response shapes are in [api-responses.md](api-responses.md).
