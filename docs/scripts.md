@@ -80,7 +80,7 @@ When something is stopped or unreachable, start the relevant services (`make db-
 
 ## health.sh
 
-Calls `GET /health` on the running API and prints the plain-text liveness body when the response is HTTP `200`, `Content-Type` is `text/plain`, and the body is exactly `Healthy` (same assertions as step 2 of `verify-stack.sh` and `Health_ReturnsOkWithoutAuthentication` in `ApiIntegrationTests`). Exits non-zero when the host is unreachable, the status is not `200`, the content type differs, or the body differs. Use this for a minimal API probe before `make token` or `make verify`.
+Calls `GET /health` on the running API and prints the plain-text liveness body when the response is HTTP `200`, `Content-Type` is `text/plain`, and the body is exactly `Healthy` (same assertions as step 2 of `verify-stack.sh` and `Health_ReturnsOkWithoutAuthentication` in `ApiIntegrationTests`). Exits non-zero when the host is unreachable, the status is not `200`, the content type differs, or the body differs. When the API returns HTTP `503` with body `Unhealthy`, `check_api_liveness` in `defaults.sh` prints a specific hint to stderr before exiting `1` (see [api-responses.md — Health](api-responses.md#health-liveness)). Use this for a minimal API probe before `make token` or `make verify`.
 
 ```bash
 ./scripts/health.sh
