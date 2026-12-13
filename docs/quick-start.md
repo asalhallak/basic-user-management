@@ -40,23 +40,16 @@ Open `http://localhost:4200` and sign in with:
 
 ## Verify everything works
 
-With the API running (and the front end, unless you skip that check):
+With the API running (and the front end for full-stack checks):
 
 ```bash
 make status          # quick report: what is running right now
+make health          # API liveness first (same probe verify-stack uses)
 make verify          # full stack (database + API + front end)
 make verify-api      # API only (SKIP_FRONTEND=1)
 ```
 
-Quick API liveness (no JWT; expects HTTP `200` and body `Healthy`):
-
-```bash
-make health          # fails with a clear message if the API is down or unhealthy
-# or:
-curl -s http://localhost:5000/health
-```
-
-Response shape: [api-responses.md — Health](api-responses.md#health-liveness).
+`make health` expects HTTP `200` and body `Healthy` (no JWT). Manual alternative: `curl -s http://localhost:5000/health`. Response shape: [api-responses.md — Health](api-responses.md#health-liveness).
 
 ## Everyday commands
 

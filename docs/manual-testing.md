@@ -23,7 +23,7 @@ Copy this into your pull request description when you changed runtime behavior:
 
 - [ ] `make ci` passes (minimum for every PR)
 - [ ] `make setup` succeeds on a clean database (when migrations or Docker config changed)
-- [ ] `make verify` or `make verify-api` passes (when API, auth, or scripts changed)
+- [ ] `make health` then `make verify` or `make verify-api` passes (when API, auth, or scripts changed)
 - [ ] Manual UI walkthrough completed (when front-end or auth flow changed)
 - [ ] Accessibility spot checks completed (when templates, labels, or loading states changed — see [section 3.1](#31-accessibility-spot-checks-optional))
 - [ ] README, `docs/`, or CONTRIBUTING updated (when setup or workflow changed)
@@ -50,10 +50,11 @@ make run-api      # terminal 1
 make run-frontend # terminal 2 (skip for API-only changes)
 ```
 
-Check status, then run automated smoke checks:
+Check status, confirm API liveness, then run automated smoke checks:
 
 ```bash
 make status
+make health       # fails fast if GET /health is not Healthy
 make verify       # or: make verify-api
 ```
 
