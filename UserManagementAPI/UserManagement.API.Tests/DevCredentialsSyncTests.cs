@@ -7,7 +7,7 @@ using Xunit;
 namespace UserManagementAPI.Tests
 {
     /// <summary>
-    /// Guards the documented contract between API dev credentials and smoke-script defaults.
+    /// Guards the documented contract between API dev credentials, smoke-script defaults, and key docs.
     /// </summary>
     public class DevCredentialsSyncTests
     {
@@ -24,6 +24,29 @@ namespace UserManagementAPI.Tests
 
             Assert.Equal(AuthService.DevUserName, authUser);
             Assert.Equal(AuthService.DevPassword, authPassword);
+        }
+
+        [Fact]
+        public void Readme_DefaultLoginTable_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var readmePath = Path.Combine(repoRoot, "README.md");
+            var content = File.ReadAllText(readmePath);
+
+            Assert.Contains($"| Username | `{AuthService.DevUserName}` |", content);
+            Assert.Contains($"| Password | `{AuthService.DevPassword}` |", content);
+        }
+
+        [Fact]
+        public void QuickStart_DefaultLoginTable_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var quickStartPath = Path.Combine(repoRoot, "docs", "quick-start.md");
+            Assert.True(File.Exists(quickStartPath), $"Expected {quickStartPath} to exist.");
+
+            var content = File.ReadAllText(quickStartPath);
+            Assert.Contains($"| Username | `{AuthService.DevUserName}` |", content);
+            Assert.Contains($"| Password | `{AuthService.DevPassword}` |", content);
         }
 
         private static string ReadDefaultsShAssignment(string defaultsShContent, string variableName)
