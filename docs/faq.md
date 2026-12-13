@@ -49,6 +49,12 @@ Use `make health` when you only need to confirm the API process is listening (fo
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
+### Why can `make status` take several seconds when a service is stopped?
+
+`status.sh` uses `curl --connect-timeout 2 --max-time 10` on each HTTP probe (API `GET /health`, fallback `GET /users`, and the Angular dev server). That matches `check_api_liveness` in `defaults.sh` and the login preflight in `get-token.sh`, so a hung or unreachable host does not block the report for the full default TCP timeout.
+
+When the API and front end are both down, the script may wait up to about **10 seconds per probe** (often less when nothing is listening). The command always exits `0` — it is informational only. For a single API liveness check that fails fast with a non-zero exit, use `make health` instead. See [scripts.md — status.sh](scripts.md#statussh).
+
 ### Why does `make token` or `get-token.sh` fail?
 
 `make token` runs [`scripts/get-token.sh`](../scripts/get-token.sh), which checks API liveness (`GET /health` with the plain-text `Healthy` contract) before `POST /api/v1/auth/login`. Common failures:

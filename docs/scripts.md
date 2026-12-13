@@ -49,6 +49,7 @@ Verifies prerequisites listed in the [README](../README.md#prerequisites). Warns
 
 ```bash
 ./scripts/check-deps.sh
+./scripts/check-deps.sh --help
 make check-deps   # equivalent
 ```
 
@@ -64,11 +65,14 @@ Prints whether the SQL Server container, API, and Angular dev server respond. HT
 
 ```bash
 ./scripts/status.sh
+./scripts/status.sh --help
 make status
 
 # Custom ports
 API_URL=http://localhost:5050 FRONTEND_URL=http://localhost:4300 ./scripts/status.sh
 ```
+
+When the API or front end is not running, each HTTP probe can take up to about 10 seconds before reporting **not reachable** — see [faq.md — Why can make status take several seconds when a service is stopped?](faq.md#why-can-make-status-take-several-seconds-when-a-service-is-stopped).
 
 **API interpretation:** When `check_api_liveness` succeeds, the API line reports **up** with the full `GET /health` contract (HTTP `200`, `Content-Type: text/plain`, body exactly `Healthy`) — the same check as `make health`. If `/health` returns `200` but the body or content type is wrong, status reports that the host is reachable but not healthy. Otherwise HTTP `401` on `GET /api/v1/users` without a token is treated as "up" (JWT protection is active). HTTP `000` means the API is not reachable.
 
@@ -80,6 +84,7 @@ Calls `GET /health` on the running API and prints the plain-text liveness body w
 
 ```bash
 ./scripts/health.sh
+./scripts/health.sh --help
 make health
 
 # Custom API base URL
@@ -112,6 +117,7 @@ Polls `docker compose` until the `db` service reports **healthy** (see `docker-c
 ```bash
 make db-up
 ./scripts/wait-for-db.sh
+./scripts/wait-for-db.sh --help
 make migrate   # runs wait-for-db.sh, then applies migrations
 ```
 
