@@ -1,6 +1,7 @@
 # API examples for local development
 # Use with the VS Code REST Client extension or JetBrains HTTP Client.
 # Start the API first: make run-api
+# Optional liveness check (same as make health): send the Health request below, or run `make health`
 # Default credentials: admin / 123456789
 # Example response bodies: docs/api-responses.md
 # Error and edge cases: docs/api-errors.md
