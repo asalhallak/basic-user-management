@@ -59,8 +59,9 @@ Start `run-api` and `run-frontend` in separate task terminals when you prefer ta
 ## Test endpoints with REST Client
 
 1. Start the API (`make run-api`, the **run-api** task, or **Launch API** debug configuration).
-2. Open [`docs/api-examples.http`](api-examples.http).
-3. Send **Login** first, then use the returned JWT for protected routes.
+2. Optional: from the repo root, run `make health` (or send the **Health** request in the file) to confirm `GET /health` returns `Healthy` before login.
+3. Open [`docs/api-examples.http`](api-examples.http).
+4. Send **Log in**, then use the captured JWT for protected routes.
 
 See [rest-client-guide.md](rest-client-guide.md) for variable capture, request order, and troubleshooting.
 
