@@ -68,7 +68,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
 | **`make lint-frontend`** | Run TSLint via `npm run lint` in `front-end/` (not part of CI). |
 | **`make verify`** | Runtime smoke test: database up, JWT guard, login, authenticated users, and front end. |
-| **`make status`** | Informational report of what appears to be running. Never fails. |
+| **`make status`** | Informational report of what appears to be running (`scripts/status.sh`). HTTP probes use `curl --connect-timeout 2 --max-time 10`, so unreachable API or front-end URLs may take up to about 10 seconds each. Never fails (exit `0`). See [faq.md](faq.md#why-can-make-status-take-several-seconds-when-a-service-is-stopped). |
 | **`make health`** | Calls `GET /health` on the running API via `scripts/health.sh` and prints the liveness body. |
 | **`make token`** | Runs `scripts/get-token.sh`: `GET /health` liveness check, then `POST /api/v1/auth/login` to print a JWT to stdout. |
 | **SA password** | SQL Server system administrator password in `docker-compose.yml`. Must match the API connection string. |
