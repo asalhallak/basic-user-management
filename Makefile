@@ -39,7 +39,7 @@ run-api: ## Run the ASP.NET Core API (blocks; http://localhost:5000)
 run-frontend: ## Run the Angular dev server (blocks; http://localhost:4200)
 	cd front-end && npm start
 
-migrate: ## Apply EF Core migrations to the local database
+migrate: ## Wait for SQL Server (wait-for-db.sh), then apply EF Core migrations; tune wait with WAIT_FOR_DB_ATTEMPTS / WAIT_FOR_DB_INTERVAL
 	./scripts/wait-for-db.sh
 	@for i in 1 2 3; do \
 		if cd UserManagementAPI/UserManagement.DataAccess.EFCore && \
