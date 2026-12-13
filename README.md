@@ -249,6 +249,7 @@ Example local workflow:
 make setup
 make run-api       # terminal 1
 make run-frontend  # terminal 2
+make health        # terminal 3 — quick API liveness before longer smoke tests
 make verify        # terminal 3 (after API and front end are up)
 ```
 
