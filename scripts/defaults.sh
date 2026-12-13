@@ -82,7 +82,15 @@ check_api_liveness() {
   fi
 
   if [[ "${http_code}" != "200" ]]; then
-    echo "FAIL: GET /health returned HTTP ${http_code} (expected 200)" >&2
+    if [[ "${http_code}" == "503" && "${body}" == "Unhealthy" ]]; then
+      echo "FAIL: GET /health returned HTTP 503 with body Unhealthy (registered health checks failed)" >&2
+      echo "See docs/api-responses.md#health-liveness and confirm dependencies such as SQL Server" >&2
+    else
+      echo "FAIL: GET /health returned HTTP ${http_code} (expected 200)" >&2
+      if [[ -n "${body}" ]]; then
+        echo "Response body: ${body}" >&2
+      fi
+    fi
     return 1
   fi
 
