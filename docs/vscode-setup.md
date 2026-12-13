@@ -53,13 +53,14 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `setup` | `make setup` | Start SQL Server and apply migrations |
 | `run-api` | `make run-api` | Background task; API listens on port 5000 |
 | `run-frontend` | `make run-frontend` | Background task; Angular dev server on port 4200 |
+| `health` | `make health` | Quick `GET /health` liveness check (run after starting the API) |
 
 Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell.
 
 ## Test endpoints with REST Client
 
 1. Start the API (`make run-api`, the **run-api** task, or **Launch API** debug configuration).
-2. Optional: from the repo root, run `make health` (or send the **Health** request in the file) to confirm `GET /health` returns `Healthy` before login.
+2. Optional: confirm liveness before login — **Terminal → Run Task… → health**, `make health` in a shell, or send the **Health** request in the file (expects body `Healthy`).
 3. Open [`docs/api-examples.http`](api-examples.http).
 4. Send **Log in**, then use the captured JWT for protected routes.
 
