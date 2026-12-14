@@ -94,7 +94,7 @@ If CI passes locally with `make ci` but `make build` fails, run `npm ci` in `fro
 | `dotnet build` errors | API compile or package issues | Run `make build-api` locally and fix reported errors |
 | `dotnet test` fails with `libssl.so.1.1` / OpenSSL errors on Ubuntu 22.04+ | .NET Core 3.1 test host needs libssl1.1 | Install libssl1.1 as in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), or run tests on a machine with the library available |
 | `npm ci` fails | `package-lock.json` out of sync with `package.json` | Run `npm install` in `front-end/` and commit the updated lockfile |
-| `npm run build` fails with OpenSSL / `ERR_OSSL_EVP_UNSUPPORTED` | Node.js 17+ locally | Use Node 16 (`nvm use`) or `NODE_OPTIONS=--openssl-legacy-provider npm run build` |
+| `npm run build` fails with OpenSSL / `ERR_OSSL_EVP_UNSUPPORTED` | Node.js 17+ locally | Use Node 16 (`nvm use`), or `make build-frontend` / `make ci` (they call [`npm-front-end.sh`](../scripts/npm-front-end.sh)), or `NODE_OPTIONS=--openssl-legacy-provider npm run build` in `front-end/` |
 | CI green but app broken at runtime | CI does not smoke-test | Run `make verify` after starting the stack |
 
 ## Workflow diagram

@@ -229,7 +229,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make run-api` | Run the API with `dotnet run` (listens on `http://localhost:5000`) |
 | `make run-frontend` | Run the Angular dev server with `npm start` (listens on `http://localhost:4200`) |
 | `make build-api` | Build the .NET solution |
-| `make build-frontend` | Production build of the Angular app |
+| `make build-frontend` | Production build of the Angular app (auto `NODE_OPTIONS` on Node 17+ via `scripts/npm-front-end.sh`) |
 | `make lint-frontend` | Run TSLint on the Angular app (`npm run lint`) |
 | `make test-api` | Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline) |
 | `make test-frontend` | Run Angular unit tests once (ChromeHeadless; matches CI) |
@@ -695,6 +695,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   ├── health.sh               # Ping GET /health on the local API
 │   ├── status.sh               # Show whether database, API, and front end are up
 │   ├── verify-stack.sh         # Smoke-check database + API locally
+│   ├── npm-front-end.sh        # npm in front-end/ with NODE_OPTIONS on Node 17+ (Makefile Angular targets)
 │   └── wait-for-db.sh          # Poll until SQL Server container is healthy (used by make migrate)
 ├── front-end/                  # Angular SPA
 │   └── src/app/
