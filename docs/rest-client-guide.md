@@ -24,7 +24,7 @@ The file uses REST Client variables so later requests can reuse the JWT automati
 |----------|-------------|---------|
 | `@apiOrigin` | Top of `api-examples.http` | API host (`http://localhost:5000`; used for `GET /health`) |
 | `@baseUrl` | Top of `api-examples.http` | Versioned API root (`{{apiOrigin}}/api/v1`) |
-| `@userName`, `@password` | Top of file | Default login credentials |
+| `@userName`, `@password` | Top of file | Default login credentials (must match `AuthService.DevUserName` / `DevPassword`; `DevCredentialsSyncTests` fails CI on drift) |
 | `@token` | After login block | Captured from the login response |
 
 The login request is named so the token can be extracted:
