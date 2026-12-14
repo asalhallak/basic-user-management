@@ -227,15 +227,15 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make db-reset` | Wipe the database volume and re-apply migrations |
 | `make migrate` | Wait for SQL Server container health, then apply EF Core migrations (short retry on connection blips) |
 | `make run-api` | Run the API with `dotnet run` (listens on `http://localhost:5000`) |
-| `make run-frontend` | Run the Angular dev server with `npm start` (listens on `http://localhost:4200`) |
+| `make run-frontend` | Run the Angular dev server via `scripts/npm-front-end.sh start` (listens on `http://localhost:4200`; sets `NODE_OPTIONS` on Node 17+) |
 | `make build-api` | Build the .NET solution |
 | `make build-frontend` | Production build of the Angular app (auto `NODE_OPTIONS` on Node 17+ via `scripts/npm-front-end.sh`) |
 | `make lint-frontend` | Run TSLint on the Angular app (`npm run lint`) |
 | `make test-api` | Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline) |
-| `make test-frontend` | Run Angular unit tests once (ChromeHeadless; matches CI) |
+| `make test-frontend` | Run Angular unit tests once via `scripts/npm-front-end.sh` (ChromeHeadless; matches CI; sets `NODE_OPTIONS` on Node 17+) |
 | `make test` | Run all unit tests (`test-api` then `test-frontend`; run after `make build`) |
 | `make build` | Build API and front end |
-| `make ci` | Run CI-equivalent build and test steps (`dotnet restore/build/test` + `npm ci` + `npm run build` + headless `npm test`; no database required) |
+| `make ci` | Run CI-equivalent build and test steps (`dotnet restore/build/test` + front-end `npm ci`, production build, and headless tests via `scripts/npm-front-end.sh`; no database required) |
 | `make clean` | Remove .NET `bin`/`obj` folders and the Angular `dist` output |
 | `make status` | Show whether the database, API, and front end are running |
 | `make health` | Call `GET /health` on the running API and print the liveness body (`Healthy`) |
@@ -766,7 +766,7 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 | Register fails with `401` | User endpoints require a JWT | Log in first; register is not a public endpoint (see [Authentication vs user data](#authentication-vs-user-data)) |
 | `docker compose` not found or `make db-up` fails | Legacy `docker-compose` v1 binary only, or Compose plugin missing | Install the **Docker Compose V2** plugin (`docker compose`; used by the Makefile and scripts). The standalone `docker-compose` command is not supported. Run `make check-deps` to verify; see [docs/faq.md](docs/faq.md#why-does-make-db-up-fail-with-docker-compose-not-found) |
 | `dotnet ef` command not found | EF Core CLI tool not installed | Run `make install-ef` or `dotnet tool install --global dotnet-ef` |
-| `npm run build` fails with OpenSSL error on Node 17+ | Angular 11 Webpack incompatibility | Use Node.js 16 (as in CI), or run `NODE_OPTIONS=--openssl-legacy-provider npm run build` |
+| `npm run build` fails with OpenSSL error on Node 17+ | Angular 11 Webpack incompatibility | Use Node.js 16 (as in CI), or run `make build-frontend` / `make ci` (they call [`scripts/npm-front-end.sh`](scripts/npm-front-end.sh)), or `NODE_OPTIONS=--openssl-legacy-provider npm run build` in `front-end/` |
 | `dotnet test` fails with `libssl.so.1.1` on Ubuntu 22.04+ | .NET Core 3.1 test host requires libssl1.1 | See [docs/ci-and-builds.md](docs/ci-and-builds.md#net-core-31-and-openssl-on-ubuntu) and the install step in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
 **Reset the database completely:**
