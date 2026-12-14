@@ -70,6 +70,8 @@ Good low-risk ways to learn the codebase:
 make ci
 ```
 
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
+
 When your change affects runtime behavior, also run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md).
 
 Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.

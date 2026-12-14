@@ -727,8 +727,9 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 | `make test-api` | repository root | Same xUnit run as CI (run after `make build-api`) |
 | `make test-frontend` | repository root | Same headless Karma run as CI |
 | `make test` | repository root | Runs `test-api` then `test-frontend` (run after `make build`) |
+| `make lint-frontend` | repository root | TSLint via `scripts/npm-front-end.sh run lint` (not part of CI; run before PRs that touch `front-end/`; sets `NODE_OPTIONS` on Node 17+) |
 | `npm test` | `front-end/` | Karma/Jasmine; includes unit tests for `extractHttpErrorMessage`, `JwtInterceptor`, `ErrorInterceptor`, `AuthGuard`, `AppComponent`, auth and users `LayoutComponent`, `HomeComponent`, `LoginComponent`, `RegisterComponent`, `AddEditComponent`, `ListComponent`, `AlertComponent`, `AlertService`, `AccountService.isLoggedIn`, `AccountService.login`, `AccountService.logout`, `AccountService.register`, `AccountService.update`, `AccountService.getById`, `AccountService.getAll`, and `AccountService.delete` (run `npm test -- --watch=false --browsers=ChromeHeadless` in CI-like environments) |
-| `npm run lint` | `front-end/` | TSLint available |
+| `npm run lint` | `front-end/` | TSLint available; prefer `make lint-frontend` on Node 17+ |
 | `npm run e2e` | `front-end/` | Protractor configured; no e2e specs present |
 
 **Smoke testing:** Use `./scripts/verify-stack.sh` or the [Verify the stack](#verify-the-stack) checklist after starting Docker, the API, and the front end.
@@ -750,6 +751,8 @@ Run the same steps locally before opening a pull request:
 ```bash
 make ci
 ```
+
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md](CONTRIBUTING.md#pull-requests).
 
 This restores and builds the API, runs API unit tests, then runs `npm ci`, a production front-end build, and headless unit tests—matching CI without starting Docker or the dev servers.
 
