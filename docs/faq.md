@@ -6,7 +6,15 @@ Short answers to common setup and behavior questions. For step-by-step setup, se
 
 ### Which Node.js version should I use?
 
-Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](../.github/workflows/ci.yml)). Angular 11 can fail on Node 17+ with OpenSSL/Webpack errors. Fix: switch to Node 16, or run `NODE_OPTIONS=--openssl-legacy-provider npm run build`. Details: [ci-and-builds.md](ci-and-builds.md).
+Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](../.github/workflows/ci.yml)). Angular 11 can fail on Node 17+ with OpenSSL/Webpack errors (`ERR_OSSL_EVP_UNSUPPORTED`).
+
+**Fix (pick one):**
+
+1. **Recommended:** install Node 16 (`nvm use` when `.nvmrc` is present).
+2. **Stay on Node 17+:** use Makefile targets or [`npm-front-end.sh`](../scripts/npm-front-end.sh), which set `NODE_OPTIONS=--openssl-legacy-provider` when the active Node major differs from `.nvmrc` — for example `make build-frontend`, `make run-frontend`, `make test-frontend`, or `make ci`.
+3. **Manual:** `cd front-end` and `NODE_OPTIONS=--openssl-legacy-provider npm run build` (or export `NODE_OPTIONS` before other `npm` commands).
+
+Details: [ci-and-builds.md](ci-and-builds.md) and [scripts.md — npm-front-end.sh](scripts.md#npm-front-endsh).
 
 ### Why does `make check-deps` print warnings but still exit 0?
 
@@ -16,7 +24,7 @@ Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](.
 |---------|---------|
 | `dotnet-ef` not installed | Run `make install-ef` before `make migrate` |
 | .NET SDK below 3.1 | This solution targets ASP.NET Core 3.1 — install a 3.1+ SDK |
-| Node.js major version not 16 | Local Angular builds may need Node 16 or `NODE_OPTIONS=--openssl-legacy-provider` |
+| Node.js major version not 16 | Prefer Node 16; otherwise use `make build-frontend` / `make ci` (they call `npm-front-end.sh`) or set `NODE_OPTIONS=--openssl-legacy-provider` before raw `npm` in `front-end/` |
 
 Treat warnings as setup hints, not blockers. See [scripts.md — check-deps.sh](scripts.md#check-depssh).
 
