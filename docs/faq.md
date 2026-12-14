@@ -113,6 +113,11 @@ If migration still fails:
 1. Confirm the container is up: `docker compose ps` or `make status` (starting **health** means keep waiting).
 2. Follow logs: `make db-logs`.
 3. Retry from the repository root: `make migrate`.
+4. On a slow host or first Docker pull, [`wait-for-db.sh`](../scripts/wait-for-db.sh) may time out before SQL Server is ready. Increase the poll budget and retry:
+   ```bash
+   WAIT_FOR_DB_INTERVAL=10 WAIT_FOR_DB_ATTEMPTS=36 make migrate
+   ```
+   Defaults and other overrides: [environment-variables.md — Shell script variables](environment-variables.md#shell-script-variables).
 
 For manual `dotnet ef database update`, wait until the container is healthy — see [database.md](database.md) and [README — Troubleshooting](../README.md#troubleshooting).
 

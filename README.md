@@ -757,7 +757,7 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
-| Migration fails with a connection error | SQL Server container is still starting | From the repository root, run `make migrate` (runs [`wait-for-db.sh`](scripts/wait-for-db.sh) until the `db` service is **healthy**, then retries EF up to three times). Or wait until `docker compose ps` shows **healthy**, then `make migrate`. Use `make db-logs` to watch startup; see [docs/database.md](docs/database.md) |
+| Migration fails with a connection error | SQL Server container is still starting (or `wait-for-db.sh` timed out on a slow machine) | From the repository root, run `make migrate` (runs [`wait-for-db.sh`](scripts/wait-for-db.sh) until the `db` service is **healthy**, then retries EF up to three times). Or wait until `docker compose ps` shows **healthy**, then `make migrate`. On slow hosts, retry with a longer poll budget: `WAIT_FOR_DB_INTERVAL=10 WAIT_FOR_DB_ATTEMPTS=36 make migrate` — see [docs/environment-variables.md](docs/environment-variables.md#shell-script-variables). Use `make db-logs` to watch startup; see [docs/database.md](docs/database.md) |
 | `Cannot open database "UserManagement"` | Migrations not applied | Run the migration step from [Getting started](#getting-started) |
 | Port `1434` already in use | Another SQL Server instance on the host | Stop the conflicting service or change the host port in `docker-compose.yml` and update `appsettings.json` to match |
 | API returns `401` on all user endpoints | Missing or expired JWT | Log in again via `/api/v1/auth/login` and include `Authorization: Bearer <token>` |
