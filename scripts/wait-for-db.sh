@@ -16,6 +16,9 @@ Environment variables:
   WAIT_FOR_DB_ATTEMPTS  Max polls (default: 24)
   WAIT_FOR_DB_INTERVAL  Seconds between polls (default: 5)
 
+Default wait budget: up to (ATTEMPTS - 1) * INTERVAL seconds between polls
+(23 * 5 = 115s by default). Increase both vars on slow hosts — see docs/environment-variables.md.
+
 Also invoked by: make migrate (before EF Core database update)
 
 See docs/database.md and docs/scripts.md.
@@ -70,6 +73,8 @@ for ((i = 1; i <= MAX_ATTEMPTS; i++)); do
   fi
 done
 
-echo "FAIL: timed out after ${MAX_ATTEMPTS} attempts (${INTERVAL}s apart)."
+max_wait="$(( (MAX_ATTEMPTS - 1) * INTERVAL ))"
+echo "FAIL: timed out after ${MAX_ATTEMPTS} attempts (${INTERVAL}s apart; waited up to ~${max_wait}s)."
+echo "Retry with a longer budget, for example: WAIT_FOR_DB_INTERVAL=10 WAIT_FOR_DB_ATTEMPTS=36 ./scripts/wait-for-db.sh"
 echo "Check: docker compose ps && make db-logs"
 exit 1
