@@ -14,6 +14,7 @@ Smoke and status scripts (`health.sh`, `status.sh`, `get-token.sh`, `verify-stac
 | [`get-token.sh`](../scripts/get-token.sh) | `make token` | `GET /health`, then print a JWT from `POST /api/v1/auth/login` | `0` with token on stdout; `1` if liveness fails, the API is unreachable, or login fails |
 | [`verify-stack.sh`](../scripts/verify-stack.sh) | `make verify`, `make verify-api` | Smoke-check database, JWT protection, login, authenticated users, and optionally the front end | `0` when all checks pass; `1` on the first failure |
 | [`wait-for-db.sh`](../scripts/wait-for-db.sh) | `make migrate` (first step) | Poll until the SQL Server container is healthy and ready for connections | `0` when ready; `1` if stopped, unhealthy, or timed out |
+| [`npm-front-end.sh`](../scripts/npm-front-end.sh) | `make build-frontend`, `make run-frontend`, `make test-frontend`, `make ci` (front-end npm steps) | Run npm in `front-end/`; sets `NODE_OPTIONS=--openssl-legacy-provider` on Node 17+ when `.nvmrc` recommends Node 16 | Same as the wrapped `npm` subcommand |
 
 Environment variable overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`, `FRONTEND_URL`, `SKIP_FRONTEND`) are documented in [environment-variables.md](environment-variables.md).
 
@@ -57,7 +58,19 @@ make check-deps   # equivalent
 
 **.NET SDK version:** The script prints a warning (not a failure) when `dotnet --version` parses to something below `3.1`. Install a supported SDK before `dotnet build` or `make run-api`.
 
-**Node.js version:** The script reads the recommended major version from `.nvmrc` and prints a warning (not a failure) when the active Node major differs. Use `nvm use` or install that version before running `npm run build` locally.
+**Node.js version:** The script reads the recommended major version from `.nvmrc` and prints a warning (not a failure) when the active Node major differs. Use `nvm use` or install that version before running `npm run build` locally. Makefile front-end targets (`build-frontend`, `run-frontend`, `test-frontend`, and the Angular steps in `make ci`) call [`npm-front-end.sh`](#npm-front-endsh) so Node 17+ builds still work without manually exporting `NODE_OPTIONS`.
+
+## npm-front-end.sh
+
+Wraps `npm` in `front-end/`. When the active Node.js major version differs from [`.nvmrc`](../.nvmrc) and `NODE_OPTIONS` is unset, the script exports `NODE_OPTIONS=--openssl-legacy-provider` before running npm (Angular 11 / Webpack on Node 17+).
+
+```bash
+./scripts/npm-front-end.sh run build
+./scripts/npm-front-end.sh --help
+make build-frontend   # equivalent to npm-front-end.sh run build
+```
+
+Respects an existing `NODE_OPTIONS` value (the script does not overwrite it).
 
 ## status.sh
 

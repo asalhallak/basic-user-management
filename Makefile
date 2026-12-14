@@ -36,8 +36,8 @@ db-reset: ## Wipe the database volume and re-apply migrations
 run-api: ## Run the ASP.NET Core API (blocks; http://localhost:5000)
 	cd UserManagementAPI/UserManagement.API && dotnet run
 
-run-frontend: ## Run the Angular dev server (blocks; http://localhost:4200)
-	cd front-end && npm start
+run-frontend: ## Run the Angular dev server (blocks; http://localhost:4200; sets NODE_OPTIONS on Node 17+)
+	./scripts/npm-front-end.sh start
 
 migrate: ## Wait for SQL Server (wait-for-db.sh), then apply EF Core migrations; tune wait with WAIT_FOR_DB_ATTEMPTS / WAIT_FOR_DB_INTERVAL
 	./scripts/wait-for-db.sh
@@ -55,8 +55,8 @@ migrate: ## Wait for SQL Server (wait-for-db.sh), then apply EF Core migrations;
 build-api: ## Build the .NET solution
 	cd UserManagementAPI && dotnet build
 
-build-frontend: ## Production build of the Angular app
-	cd front-end && npm run build
+build-frontend: ## Production build of the Angular app (sets NODE_OPTIONS on Node 17+ per .nvmrc)
+	./scripts/npm-front-end.sh run build
 
 lint-frontend: ## Run TSLint on the Angular project (ng lint)
 	cd front-end && npm run lint
@@ -64,8 +64,8 @@ lint-frontend: ## Run TSLint on the Angular project (ng lint)
 test-api: ## Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline)
 	cd UserManagementAPI && dotnet test --verbosity normal
 
-test-frontend: ## Run Angular unit tests once (helpers, services, AppComponent, auth/users shells, login/register, list/add-edit; ChromeHeadless; matches CI)
-	cd front-end && npm test -- --watch=false --browsers=ChromeHeadless
+test-frontend: ## Run Angular unit tests once (ChromeHeadless; sets NODE_OPTIONS on Node 17+)
+	./scripts/npm-front-end.sh test -- --watch=false --browsers=ChromeHeadless
 
 test: test-api test-frontend ## Run all unit tests (API + front end)
 
@@ -73,7 +73,9 @@ build: build-api build-frontend ## Build API and front end
 
 ci: ## Run the same build steps as GitHub Actions CI (no database required)
 	cd UserManagementAPI && dotnet restore && dotnet build --no-restore && dotnet test --no-build --verbosity normal
-	cd front-end && npm ci && npm run build && npm test -- --watch=false --browsers=ChromeHeadless
+	./scripts/npm-front-end.sh ci
+	./scripts/npm-front-end.sh run build
+	./scripts/npm-front-end.sh test -- --watch=false --browsers=ChromeHeadless
 
 clean: ## Remove build artifacts (dotnet bin/obj and front-end dist)
 	cd UserManagementAPI && dotnet clean
