@@ -49,6 +49,18 @@ namespace UserManagementAPI.Tests
             Assert.Contains($"| Password | `{AuthService.DevPassword}` |", content);
         }
 
+        [Fact]
+        public void ApiExamplesHttp_RestClientVariables_MatchAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var httpExamplesPath = Path.Combine(repoRoot, "docs", "api-examples.http");
+            Assert.True(File.Exists(httpExamplesPath), $"Expected {httpExamplesPath} to exist.");
+
+            var content = File.ReadAllText(httpExamplesPath);
+            Assert.Contains($"@userName = {AuthService.DevUserName}", content);
+            Assert.Contains($"@password = {AuthService.DevPassword}", content);
+        }
+
         private static string ReadDefaultsShAssignment(string defaultsShContent, string variableName)
         {
             var pattern = $@": ""\$\{{{variableName}:=([^}}]*)\}}""";
