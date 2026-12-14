@@ -134,7 +134,7 @@ make db-up
 make migrate   # runs wait-for-db.sh, then applies migrations
 ```
 
-Override polling with `WAIT_FOR_DB_ATTEMPTS` (default `24`) and `WAIT_FOR_DB_INTERVAL` (default `5` seconds). With the defaults, the script sleeps at most **115 seconds** between polls (`(24 - 1) × 5`). On slow hosts, increase both values — see [environment-variables.md](environment-variables.md#shell-script-variables) and the [FAQ migration entry](faq.md#why-does-make-migrate-fail-with-a-connection-error).
+Override polling with `WAIT_FOR_DB_ATTEMPTS` (default `24`) and `WAIT_FOR_DB_INTERVAL` (default `5` seconds). With the defaults, the script sleeps at most **115 seconds** between polls (`(24 - 1) × 5`). On slow hosts, increase both values — see [environment-variables.md](environment-variables.md#shell-script-variables) and [faq.md — make migrate connection errors](faq.md#why-does-make-migrate-fail-with-a-connection-error-right-after-docker-compose-up).
 
 ## verify-stack.sh
 
