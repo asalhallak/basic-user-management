@@ -106,7 +106,7 @@ See [scripts.md — check-deps.sh](scripts.md#check-deps) and [README — Prereq
 
 ### Why does `make migrate` fail with a connection error right after `docker compose up`?
 
-SQL Server inside the `db` container needs time to accept TCP connections. `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core does not run until Docker reports the service as **healthy** (or **running** when no health check is defined). It then retries `dotnet ef database update` up to three times if the connection fails briefly.
+SQL Server inside the `db` container needs time to accept TCP connections. `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core does not run until Docker reports the service as **healthy** (or **running** when no health check is defined). It then retries `dotnet ef database update` up to three times, **5 seconds** apart, if the connection still fails briefly after the container is healthy.
 
 If migration still fails:
 

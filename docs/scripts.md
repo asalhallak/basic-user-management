@@ -136,6 +136,8 @@ make migrate   # runs wait-for-db.sh, then applies migrations
 
 Override polling with `WAIT_FOR_DB_ATTEMPTS` (default `24`) and `WAIT_FOR_DB_INTERVAL` (default `5` seconds). With the defaults, the script sleeps at most **115 seconds** between polls (`(24 - 1) × 5`). On slow hosts, increase both values — see [environment-variables.md](environment-variables.md#shell-script-variables) and [faq.md — make migrate connection errors](faq.md#why-does-make-migrate-fail-with-a-connection-error-right-after-docker-compose-up).
 
+After `wait-for-db.sh` succeeds, **`make migrate`** (defined in the root `Makefile`, not a separate script) runs `dotnet ef database update` with up to **three** attempts. Each failed attempt prints a retry message and waits **5 seconds** before the next try. That second phase covers brief connection blips after Docker reports **healthy** but before EF Core can open the database.
+
 ## verify-stack.sh
 
 Runs an ordered smoke test:
