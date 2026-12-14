@@ -225,7 +225,7 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make db-down` | Stop the SQL Server container |
 | `make db-logs` | Follow SQL Server container logs (helpful when migrations fail) |
 | `make db-reset` | Wipe the database volume and re-apply migrations |
-| `make migrate` | Wait for SQL Server container health, then apply EF Core migrations (short retry on connection blips) |
+| `make migrate` | Run `wait-for-db.sh`, then apply EF Core migrations with up to **3** attempts (**5 s** apart) if `dotnet ef database update` hits a transient connection error |
 | `make run-api` | Run the API with `dotnet run` (listens on `http://localhost:5000`) |
 | `make run-frontend` | Run the Angular dev server via `scripts/npm-front-end.sh start` (listens on `http://localhost:4200`; sets `NODE_OPTIONS` on Node 17+) |
 | `make build-api` | Build the .NET solution |
