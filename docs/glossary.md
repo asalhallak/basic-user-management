@@ -66,7 +66,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 |------|-------------------------|
 | **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
-| **`make lint-frontend`** | Run TSLint via `npm run lint` in `front-end/` (not part of CI). |
+| **`make lint-frontend`** | Run TSLint via `scripts/npm-front-end.sh run lint` (not part of CI; sets `NODE_OPTIONS` on Node 17+ like other Makefile Angular targets). |
 | **`make verify`** | Full runtime smoke test via `scripts/verify-stack.sh`: database up, API liveness (`GET /health`), JWT guard, login, authenticated `GET /users`, and Angular dev server reachability. Fails on the first check that does not pass. |
 | **`make verify-api`** | Same as `make verify` with `SKIP_FRONTEND=1` — skips the Angular dev server probe. Use when you are changing API, auth, or scripts only and are not running `make run-frontend`. Equivalent to `SKIP_FRONTEND=1 make verify`. See [faq.md](faq.md#when-should-i-use-make-verify-api-instead-of-make-verify). |
 | **`make status`** | Informational report of what appears to be running (`scripts/status.sh`). HTTP probes use `curl --connect-timeout 2 --max-time 10`, so unreachable API or front-end URLs may take up to about 10 seconds each. Never fails (exit `0`). See [faq.md](faq.md#why-can-make-status-take-several-seconds-when-a-service-is-stopped). |

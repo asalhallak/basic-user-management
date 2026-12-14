@@ -16,7 +16,7 @@ Examples:
   ./scripts/npm-front-end.sh test -- --watch=false --browsers=ChromeHeadless
   ./scripts/npm-front-end.sh ci
 
-Makefile: build-frontend, run-frontend, test-frontend, and the front-end npm steps in ci.
+Makefile: build-frontend, run-frontend, test-frontend, lint-frontend, and the front-end npm steps in ci.
 
 See README.md#troubleshooting and docs/ci-and-builds.md.
 EOF
