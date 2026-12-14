@@ -11,7 +11,7 @@ Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](.
 **Fix (pick one):**
 
 1. **Recommended:** install Node 16 (`nvm use` when `.nvmrc` is present).
-2. **Stay on Node 17+:** use Makefile targets or [`npm-front-end.sh`](../scripts/npm-front-end.sh), which set `NODE_OPTIONS=--openssl-legacy-provider` when the active Node major differs from `.nvmrc` — for example `make build-frontend`, `make run-frontend`, `make test-frontend`, or `make ci`.
+2. **Stay on Node 17+:** use Makefile targets or [`npm-front-end.sh`](../scripts/npm-front-end.sh), which set `NODE_OPTIONS=--openssl-legacy-provider` when the active Node major differs from `.nvmrc` — for example `make build-frontend`, `make run-frontend`, `make test-frontend`, `make lint-frontend`, or `make ci`.
 3. **Manual:** `cd front-end` and `NODE_OPTIONS=--openssl-legacy-provider npm run build` (or export `NODE_OPTIONS` before other `npm` commands).
 
 Details: [ci-and-builds.md](ci-and-builds.md) and [scripts.md — npm-front-end.sh](scripts.md#npm-front-endsh).

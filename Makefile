@@ -58,8 +58,8 @@ build-api: ## Build the .NET solution
 build-frontend: ## Production build of the Angular app (sets NODE_OPTIONS on Node 17+ per .nvmrc)
 	./scripts/npm-front-end.sh run build
 
-lint-frontend: ## Run TSLint on the Angular project (ng lint)
-	cd front-end && npm run lint
+lint-frontend: ## Run TSLint on the Angular project (ng lint; sets NODE_OPTIONS on Node 17+)
+	./scripts/npm-front-end.sh run lint
 
 test-api: ## Run .NET unit and integration tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, HTTP pipeline)
 	cd UserManagementAPI && dotnet test --verbosity normal
