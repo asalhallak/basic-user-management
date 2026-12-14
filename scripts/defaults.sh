@@ -3,7 +3,8 @@
 # Override any value via the environment before invoking a script.
 #
 # Keep AUTH_USER and AUTH_PASSWORD aligned with AuthService.DevUserName and
-# AuthService.DevPassword in UserManagementAPI/UserManagement.API/Services/AuthService.cs.
+# AuthService.DevPassword in UserManagementAPI/UserManagement.API/Services/AuthService.cs,
+# docs/api-examples.http (@userName / @password), and DevCredentialsSyncTests.
 
 : "${API_URL:=http://localhost:5000}"
 : "${AUTH_USER:=admin}"

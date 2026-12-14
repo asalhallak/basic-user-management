@@ -12,14 +12,15 @@ namespace UserManagementAPI.Services
     {
         /// <summary>Development-only login name accepted by <see cref="Login"/>.</summary>
         /// <remarks>
-        /// Keep aligned with <c>AUTH_USER</c> in <c>scripts/defaults.sh</c> so <c>make token</c> and
-        /// <c>verify-stack.sh</c> stay in sync with the API.
+        /// Keep aligned with <c>AUTH_USER</c> in <c>scripts/defaults.sh</c> and <c>@userName</c> in
+        /// <c>docs/api-examples.http</c> so smoke scripts and REST Client examples stay in sync with the API.
         /// </remarks>
         public const string DevUserName = "admin";
 
         /// <summary>Development-only password accepted by <see cref="Login"/>.</summary>
         /// <remarks>
-        /// Keep aligned with <c>AUTH_PASSWORD</c> in <c>scripts/defaults.sh</c>.
+        /// Keep aligned with <c>AUTH_PASSWORD</c> in <c>scripts/defaults.sh</c> and <c>@password</c> in
+        /// <c>docs/api-examples.http</c>.
         /// </remarks>
         public const string DevPassword = "123456789";
 
