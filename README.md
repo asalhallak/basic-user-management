@@ -752,7 +752,7 @@ Run the same steps locally before opening a pull request:
 make ci
 ```
 
-When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md](CONTRIBUTING.md#before-you-submit).
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md](CONTRIBUTING.md#pull-requests).
 
 This restores and builds the API, runs API unit tests, then runs `npm ci`, a production front-end build, and headless unit tests—matching CI without starting Docker or the dev servers.
 
