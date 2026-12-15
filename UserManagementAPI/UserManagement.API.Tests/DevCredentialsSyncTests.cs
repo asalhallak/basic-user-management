@@ -160,6 +160,32 @@ namespace UserManagementAPI.Tests
                 content);
         }
 
+        [Fact]
+        public void Scripts_DefaultCredentialsSentence_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "scripts.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"Default credentials match the [default login](../README.md#default-login): `{AuthService.DevUserName}` / `{AuthService.DevPassword}`.",
+                content);
+        }
+
+        [Fact]
+        public void FrontEndUsers_ManualTestingLoginStep_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "front-end-users.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"1. Log in with `{AuthService.DevUserName}` / `{AuthService.DevPassword}`.",
+                content);
+        }
+
         private static void AssertInlineDevLoginSentence(string markdownContent)
         {
             Assert.Contains(
