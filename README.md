@@ -583,7 +583,16 @@ curl -s http://localhost:5000/api/v1/users \
   -H "Authorization: Bearer $TOKEN"
 ```
 
-**3. Create a user:**
+**3. Get one user by ID (replace `{id}` with a user ID from the list):**
+
+```bash
+curl -s http://localhost:5000/api/v1/users/{id} \
+  -H "Authorization: Bearer $TOKEN"
+```
+
+A missing ID returns HTTP `404` (see [API reference — Users](#users)).
+
+**4. Create a user:**
 
 ```bash
 curl -s -X POST http://localhost:5000/api/v1/users \
@@ -607,7 +616,7 @@ curl -s -X POST http://localhost:5000/api/v1/users \
   }'
 ```
 
-**4. Update a user (replace `{id}` with the user ID):**
+**5. Update a user (replace `{id}` with the user ID):**
 
 ```bash
 curl -s -X PUT http://localhost:5000/api/v1/users/{id} \
@@ -616,7 +625,7 @@ curl -s -X PUT http://localhost:5000/api/v1/users/{id} \
   -d '{"displayName":"Jane Smith","isActive":true}'
 ```
 
-**5. Delete a user:**
+**6. Delete a user:**
 
 ```bash
 curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
