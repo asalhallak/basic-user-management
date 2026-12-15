@@ -113,7 +113,7 @@ namespace UserManagementAPI
 
             app.UseEndpoints(endpoints =>
             {
-                // Plain-text "Healthy" contract: scripts/health.sh, verify-stack.sh, ApiIntegrationTests.Health_ReturnsOkWithoutAuthentication
+                // Plain-text liveness contract: HealthLiveness, scripts/health.sh, verify-stack.sh, ApiIntegrationTests.Health_ReturnsOkWithoutAuthentication
                 endpoints.MapHealthChecks("/health", new HealthCheckOptions
                 {
                     ResponseWriter = WritePlainTextHealthResponse
@@ -124,12 +124,14 @@ namespace UserManagementAPI
 
         private static Task WritePlainTextHealthResponse(HttpContext context, HealthReport report)
         {
-            context.Response.ContentType = "text/plain";
+            context.Response.ContentType = HealthLiveness.ContentType;
             context.Response.StatusCode = report.Status == HealthStatus.Healthy
                 ? StatusCodes.Status200OK
                 : StatusCodes.Status503ServiceUnavailable;
 
-            var message = report.Status == HealthStatus.Healthy ? "Healthy" : "Unhealthy";
+            var message = report.Status == HealthStatus.Healthy
+                ? HealthLiveness.HealthyBody
+                : HealthLiveness.UnhealthyBody;
             return context.Response.WriteAsync(message);
         }
     }

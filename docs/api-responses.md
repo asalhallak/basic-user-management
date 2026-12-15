@@ -10,7 +10,7 @@ All successful user payloads use **camelCase** property names (for example `logi
 
 ### `GET /health` — success (`200`)
 
-Plain-text body (`Startup` maps `/health` with an explicit `text/plain` writer; see `WritePlainTextHealthResponse` in `Startup.cs`):
+Plain-text body (`Startup` maps `/health` with an explicit `text/plain` writer; canonical strings live in `HealthLiveness` in `UserManagement.API/Helpers/HealthLiveness.cs`):
 
 ```
 Healthy
