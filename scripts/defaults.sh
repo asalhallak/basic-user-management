@@ -7,7 +7,9 @@
 # docs/api-examples.http (@userName / @password), docs/environment-variables.md (AUTH_* table and
 # hardcoded login row), docs/onboarding.md and docs/day-2-workflows.md (inline dev login sentence),
 # docs/manual-testing.md (UI walkthrough login row), docs/front-end-login-register.md
-# (login page credentials sentence and manual-testing login step), docs/glossary.md (login credentials row),
+# (login page credentials sentence and manual-testing login step), docs/front-end-users.md
+# (manual-testing login step), docs/scripts.md (get-token default credentials sentence),
+# docs/glossary.md (login credentials row),
 # and DevCredentialsSyncTests.
 
 : "${API_URL:=http://localhost:5000}"
