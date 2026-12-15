@@ -105,7 +105,7 @@ CI does not start Docker or run smoke scripts — it runs `dotnet build`, `npm r
 
 ## Hardcoded development credentials
 
-These are intentional sample values, not environment variables:
+These are intentional sample values, not environment variables. `DevCredentialsSyncTests` in CI asserts the shell-variable defaults and the login row below match `AuthService.DevUserName` / `DevPassword` (same guard as `scripts/defaults.sh` and the README default-login table).
 
 | Concern | Location | Value |
 |---------|----------|-------|

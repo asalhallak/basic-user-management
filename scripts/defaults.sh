@@ -4,8 +4,9 @@
 #
 # Keep AUTH_USER and AUTH_PASSWORD aligned with AuthService.DevUserName and
 # AuthService.DevPassword in UserManagementAPI/UserManagement.API/Services/AuthService.cs,
-# docs/api-examples.http (@userName / @password), docs/onboarding.md and docs/day-2-workflows.md
-# (inline dev login sentence), and DevCredentialsSyncTests.
+# docs/api-examples.http (@userName / @password), docs/environment-variables.md (AUTH_* table and
+# hardcoded login row), docs/onboarding.md and docs/day-2-workflows.md (inline dev login sentence),
+# and DevCredentialsSyncTests.
 
 : "${API_URL:=http://localhost:5000}"
 : "${AUTH_USER:=admin}"
