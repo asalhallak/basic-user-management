@@ -134,6 +134,32 @@ namespace UserManagementAPI.Tests
                 content);
         }
 
+        [Fact]
+        public void FrontEndLoginRegister_DefaultDevCredentialsSentence_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "front-end-login-register.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"The default dev credentials are `{AuthService.DevUserName}` / `{AuthService.DevPassword}` —",
+                content);
+        }
+
+        [Fact]
+        public void FrontEndLoginRegister_ManualTestingLoginStep_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "front-end-login-register.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"Log in with `{AuthService.DevUserName}` / `{AuthService.DevPassword}` —",
+                content);
+        }
+
         private static void AssertInlineDevLoginSentence(string markdownContent)
         {
             Assert.Contains(
