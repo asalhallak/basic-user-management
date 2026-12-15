@@ -16,6 +16,15 @@
       "problemMatcher": "$msCompile"
     },
     {
+      "label": "check-deps",
+      "type": "shell",
+      "command": "make check-deps",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "setup",
       "type": "shell",
       "command": "make setup",
