@@ -186,6 +186,58 @@ namespace UserManagementAPI.Tests
                 content);
         }
 
+        [Fact]
+        public void ClientServerAuth_LoginRow_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "client-server-auth.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"Hardcoded `{AuthService.DevUserName}` / `{AuthService.DevPassword}` in `AuthService`",
+                content);
+        }
+
+        [Fact]
+        public void DomainModel_LoginRow_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "domain-model.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"Hardcoded in `AuthService` (`{AuthService.DevUserName}` / `{AuthService.DevPassword}`)",
+                content);
+        }
+
+        [Fact]
+        public void ApiJwtAuthentication_InlineDevCredentials_MatchAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "api-jwt-authentication.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"(`{AuthService.DevUserName}` / `{AuthService.DevPassword}`).",
+                content);
+        }
+
+        [Fact]
+        public void TechnologyStack_LoginCredentialsRow_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var path = Path.Combine(repoRoot, "docs", "technology-stack.md");
+            Assert.True(File.Exists(path), $"Expected {path} to exist.");
+
+            var content = File.ReadAllText(path);
+            Assert.Contains(
+                $"| Login credentials | Hardcoded `{AuthService.DevUserName}` / `{AuthService.DevPassword}` | `AuthService.cs` |",
+                content);
+        }
+
         private static void AssertInlineDevLoginSentence(string markdownContent)
         {
             Assert.Contains(
