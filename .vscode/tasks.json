@@ -92,6 +92,15 @@
       "problemMatcher": []
     },
     {
+      "label": "token",
+      "type": "shell",
+      "command": "make token",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "lint-frontend",
       "type": "shell",
       "command": "make lint-frontend",

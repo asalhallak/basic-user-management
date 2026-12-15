@@ -56,6 +56,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `health` | `make health` | Quick `GET /health` liveness check (run after starting the API) |
 | `status` | `make status` | Informational report: database container, API, and front-end reachability (always exits 0) |
 | `verify-api` | `make verify-api` | API-only smoke test via `verify-stack.sh` (`SKIP_FRONTEND=1`; requires Docker and a running API, not the Angular dev server) |
+| `token` | `make token` | `GET /health`, then print a JWT to the task terminal (API must be running; same as `scripts/get-token.sh`) |
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
 
 Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell.
@@ -63,7 +64,7 @@ Start `run-api` and `run-frontend` in separate task terminals when you prefer ta
 ## Test endpoints with REST Client
 
 1. Start the API (`make run-api`, the **run-api** task, or **Launch API** debug configuration).
-2. Optional: confirm liveness before login — **Terminal → Run Task… → health**, `make health` in a shell, or send the **Health** request in the file (expects body `Healthy`).
+2. Optional: confirm liveness before login — **Terminal → Run Task… → health**, `make health` in a shell, or send the **Health** request in the file (expects body `Healthy`). To capture a JWT without REST Client, run the **token** task (prints the bearer token to the terminal).
 3. Open [`docs/api-examples.http`](api-examples.http).
 4. Send **Log in**, then use the captured JWT for protected routes.
 
