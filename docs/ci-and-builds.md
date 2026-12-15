@@ -60,8 +60,8 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI |
 | Front-end lint | `make lint-frontend` | TSLint via `scripts/npm-front-end.sh run lint`; not run in CI—use before PRs that touch `front-end/` |
 | Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` |
-| Full runtime smoke check | `make verify` | Requires Docker, running API, and Angular dev server |
-| API-only smoke check | `make verify-api` | Skips the front-end check (`SKIP_FRONTEND=1`) |
+| Full runtime smoke check | `make verify` | `verify-stack.sh` (37 checks through JWT, login, authenticated users, missing-id `404`; requires Docker, running API, and Angular dev server). Step list: [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) |
+| API-only smoke check | `make verify-api` | Same script with `SKIP_FRONTEND=1` (skips port `4200`). See [faq.md](faq.md#when-should-i-use-make-verify-api-instead-of-make-verify) |
 
 ```bash
 # Minimum before opening a PR (same as CI)

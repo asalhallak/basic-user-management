@@ -239,8 +239,8 @@ The repository root includes a `Makefile` that wraps the commands above for day-
 | `make clean` | Remove .NET `bin`/`obj` folders and the Angular `dist` output |
 | `make status` | Show whether the database, API, and front end are running |
 | `make health` | Call `GET /health` on the running API and print the liveness body (`Healthy`) |
-| `make verify` | Run `./scripts/verify-stack.sh` (full stack) |
-| `make verify-api` | Run verify-stack with `SKIP_FRONTEND=1` (API only) |
+| `make verify` | Full runtime smoke test via `./scripts/verify-stack.sh` (37 checks: DB, `GET /health`, JWT guards on `/users`, login validation, authenticated list, missing-id `404`, and Angular on port `4200`). See [docs/scripts.md — verify-stack.sh](docs/scripts.md#verify-stacksh) |
+| `make verify-api` | Same as `make verify` with `SKIP_FRONTEND=1` (no Angular dev server). See [docs/faq.md](docs/faq.md#when-should-i-use-make-verify-api-instead-of-make-verify) |
 | `make token` | `GET /health`, then print a JWT from the running API (for curl or manual testing) |
 
 Example local workflow:

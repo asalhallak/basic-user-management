@@ -13,8 +13,8 @@ A short pre-pull-request checklist for verifying changes locally. CI builds the 
 | Front-end unit tests | `make test-frontend` | Node.js 16 (or `NODE_OPTIONS=--openssl-legacy-provider` on Node 17+) |
 | Front-end lint | `make lint-frontend` | Node.js 16 (`npm install` in `front-end/`); on Node 17+ the target sets `NODE_OPTIONS` via `scripts/npm-front-end.sh` |
 | See what is running | `make status` | Docker (for DB row) |
-| Full stack smoke test | `make verify` | Docker, running API, Angular dev server |
-| API-only smoke test | `make verify-api` | Docker, running API |
+| Full stack smoke test | `make verify` | Docker, running API, Angular dev server (`verify-stack.sh` — [37 steps](scripts.md#verify-stacksh), including missing-id `404`) |
+| API-only smoke test | `make verify-api` | Docker, running API (`SKIP_FRONTEND=1`; same script, no port `4200` check) |
 | Get a JWT for curl | `make token` | Running API (`GET /health` liveness before login) |
 
 ## Pre-PR checklist
