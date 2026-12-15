@@ -108,6 +108,32 @@ namespace UserManagementAPI.Tests
                 content);
         }
 
+        [Fact]
+        public void ManualTesting_UiWalkthroughLoginRow_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var manualTestingPath = Path.Combine(repoRoot, "docs", "manual-testing.md");
+            Assert.True(File.Exists(manualTestingPath), $"Expected {manualTestingPath} to exist.");
+
+            var content = File.ReadAllText(manualTestingPath);
+            Assert.Contains(
+                $"| 2 | Sign in with `{AuthService.DevUserName}` / `{AuthService.DevPassword}` |",
+                content);
+        }
+
+        [Fact]
+        public void Glossary_LoginCredentialsRow_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var glossaryPath = Path.Combine(repoRoot, "docs", "glossary.md");
+            Assert.True(File.Exists(glossaryPath), $"Expected {glossaryPath} to exist.");
+
+            var content = File.ReadAllText(glossaryPath);
+            Assert.Contains(
+                $"username/password (`{AuthService.DevUserName}` / `{AuthService.DevPassword}`)",
+                content);
+        }
+
         private static void AssertInlineDevLoginSentence(string markdownContent)
         {
             Assert.Contains(
