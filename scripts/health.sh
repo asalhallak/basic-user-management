@@ -32,4 +32,4 @@ if ! check_api_liveness; then
   exit 1
 fi
 
-printf '%s\n' "Healthy"
+printf '%s\n' "${HEALTH_LIVENESS_HEALTHY_BODY}"

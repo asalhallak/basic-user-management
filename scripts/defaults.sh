@@ -10,12 +10,16 @@
 # (login page credentials sentence and manual-testing login step), docs/front-end-users.md
 # (manual-testing login step), docs/scripts.md (get-token default credentials sentence),
 # docs/glossary.md (login credentials row),
-# and DevCredentialsSyncTests.
+# DevCredentialsSyncTests, and HealthLivenessSyncTests.
+#
+# HEALTH_LIVENESS_* mirror UserManagement.API/Helpers/HealthLiveness.cs (HealthyBody, UnhealthyBody).
 
 : "${API_URL:=http://localhost:5000}"
 : "${AUTH_USER:=admin}"
 : "${AUTH_PASSWORD:=123456789}"
 : "${FRONTEND_URL:=http://localhost:4200}"
+: "${HEALTH_LIVENESS_HEALTHY_BODY:=Healthy}"
+: "${HEALTH_LIVENESS_UNHEALTHY_BODY:=Unhealthy}"
 
 # Allow callers to pass base URLs with a trailing slash without producing paths like //health.
 while [[ "${API_URL}" == */ ]]; do
@@ -89,8 +93,8 @@ check_api_liveness() {
   fi
 
   if [[ "${http_code}" != "200" ]]; then
-    if [[ "${http_code}" == "503" && "${body}" == "Unhealthy" ]]; then
-      echo "FAIL: GET /health returned HTTP 503 with body Unhealthy (registered health checks failed)" >&2
+    if [[ "${http_code}" == "503" && "${body}" == "${HEALTH_LIVENESS_UNHEALTHY_BODY}" ]]; then
+      echo "FAIL: GET /health returned HTTP 503 with body ${HEALTH_LIVENESS_UNHEALTHY_BODY} (registered health checks failed)" >&2
       echo "See docs/api-responses.md#health-liveness and confirm dependencies such as SQL Server" >&2
     else
       echo "FAIL: GET /health returned HTTP ${http_code} (expected 200)" >&2
@@ -106,11 +110,11 @@ check_api_liveness() {
     return 1
   fi
 
-  if [[ "${body}" != "Healthy" ]]; then
+  if [[ "${body}" != "${HEALTH_LIVENESS_HEALTHY_BODY}" ]]; then
     if [[ -z "${body}" ]]; then
-      echo "FAIL: GET /health returned an empty body (expected 'Healthy')" >&2
+      echo "FAIL: GET /health returned an empty body (expected '${HEALTH_LIVENESS_HEALTHY_BODY}')" >&2
     else
-      echo "FAIL: GET /health returned body '${body}' (expected 'Healthy')" >&2
+      echo "FAIL: GET /health returned body '${body}' (expected '${HEALTH_LIVENESS_HEALTHY_BODY}')" >&2
     fi
     return 1
   fi
