@@ -305,7 +305,7 @@ Authentication is intentionally simple for local development:
 | Username | `admin` |
 | Password | `123456789` |
 
-The API enforces these values via `AuthService.DevUserName` and `AuthService.DevPassword` in `UserManagementAPI/UserManagement.API/Services/AuthService.cs`. Smoke scripts (`make token`, `verify-stack.sh`, `get-token.sh`) default to the same pair through `scripts/defaults.sh`, [`docs/api-examples.http`](docs/api-examples.http) uses the same pair for `@userName` / `@password`, and [docs/faq.md](docs/faq.md) repeats the pair in auth answers — keep **all** of these aligned if you change dev credentials locally (`DevCredentialsSyncTests` guards them in CI). See [docs/faq.md](docs/faq.md#where-are-the-default-login-credentials-defined).
+The API enforces these values via `AuthService.DevUserName` and `AuthService.DevPassword` in `UserManagementAPI/UserManagement.API/Services/AuthService.cs`. Smoke scripts (`make token`, `verify-stack.sh`, `get-token.sh`) default to the same pair through `scripts/defaults.sh`, [`docs/api-examples.http`](docs/api-examples.http) uses the same pair for `@userName` / `@password`, [docs/environment-variables.md](docs/environment-variables.md) documents the same pair for script defaults, and [docs/faq.md](docs/faq.md) repeats the pair in auth answers — keep **all** of these aligned if you change dev credentials locally (`DevCredentialsSyncTests` guards them in CI). See [docs/faq.md](docs/faq.md#where-are-the-default-login-credentials-defined).
 
 After login, the JWT is attached to subsequent API requests automatically.
 

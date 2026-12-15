@@ -93,6 +93,21 @@ namespace UserManagementAPI.Tests
             Assert.Contains($"@password = {AuthService.DevPassword}", content);
         }
 
+        [Fact]
+        public void EnvironmentVariables_ShellAndHardcodedTables_MatchAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var envVarsPath = Path.Combine(repoRoot, "docs", "environment-variables.md");
+            Assert.True(File.Exists(envVarsPath), $"Expected {envVarsPath} to exist.");
+
+            var content = File.ReadAllText(envVarsPath);
+            Assert.Contains($"| `AUTH_USER` | `{AuthService.DevUserName}` |", content);
+            Assert.Contains($"| `AUTH_PASSWORD` | `{AuthService.DevPassword}` |", content);
+            Assert.Contains(
+                $"| Login | `AuthService.cs` | `{AuthService.DevUserName}` / `{AuthService.DevPassword}` |",
+                content);
+        }
+
         private static void AssertInlineDevLoginSentence(string markdownContent)
         {
             Assert.Contains(
