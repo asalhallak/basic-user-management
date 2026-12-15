@@ -31,7 +31,7 @@ make install
 make setup
 ```
 
-Or run the **setup** task: **Terminal → Run Task… → setup**.
+Or run **check-deps** then **setup**: **Terminal → Run Task… → check-deps**, then **setup**.
 
 ## Debug the API
 
@@ -50,6 +50,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | Task | Equivalent | Notes |
 |------|------------|-------|
 | `build-api` | `make build-api` | Default build task (Ctrl+Shift+B / Cmd+Shift+B) |
+| `check-deps` | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl (warnings only for version drift; missing tools fail the task) |
 | `setup` | `make setup` | Start SQL Server and apply migrations |
 | `run-api` | `make run-api` | Background task; API listens on port 5000 |
 | `run-frontend` | `make run-frontend` | Background task; Angular dev server on port 4200 |
