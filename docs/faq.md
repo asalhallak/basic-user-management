@@ -51,7 +51,7 @@ See [manual-testing.md](manual-testing.md) for the pre-PR checklist.
 |---------|-----------------|----------------|
 | `make health` | Yes | API liveness only: `GET /health` returns HTTP `200`, `Content-Type: text/plain`, and body exactly `Healthy` (no JWT, database, or front end). A failing health report returns `503` with body `Unhealthy` |
 | `make status` | No (informational) | Whether the database container, API, and front end appear reachable (API row uses the same `GET /health` liveness contract as `make health` when possible, otherwise infers reachability from `401` on `GET /users`) |
-| `make verify` | Yes | Full smoke test: DB up, `GET /health`, `401` without JWT (including non-Bearer schemes), login, authenticated `GET /users`, and front end (unless `SKIP_FRONTEND=1`) |
+| `make verify` | Yes | Full smoke test via `verify-stack.sh`: DB up, `GET /health`, JWT guard on list/get-by-id and mutating `/users` routes (including non-Bearer schemes), login validation, authenticated `GET /users`, `GET /users/99999` → `404` for a missing id, and front end (unless `SKIP_FRONTEND=1`). See [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) for all 37 steps. |
 
 Use `make health` when you only need to confirm the API process is listening (for example before `make token`). Use `status` for a quick snapshot of all three layers; use `verify` before opening a PR when runtime behavior changed. See [scripts.md](scripts.md).
 
