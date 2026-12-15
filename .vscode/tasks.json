@@ -74,6 +74,15 @@
       "problemMatcher": []
     },
     {
+      "label": "status",
+      "type": "shell",
+      "command": "make status",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "verify-api",
       "type": "shell",
       "command": "make verify-api",
