@@ -75,7 +75,15 @@ Database connection details, migrations, and sqlcmd examples: [database.md](data
 - **REST Client:** See [`rest-client-guide.md`](rest-client-guide.md) for setup, then send requests from [`api-examples.http`](api-examples.http).
 - **Response shapes:** See [`api-responses.md`](api-responses.md) for example JSON bodies returned by each endpoint.
 - **Errors and edge cases:** See [`api-errors.md`](api-errors.md) for `401`/`404`/`409` behavior, duplicate `loginName`, and missing-user handling.
-- **curl:** `TOKEN=$(make token)` then `curl -H "Authorization: Bearer $TOKEN" http://localhost:5000/api/v1/users`
+- **curl:** obtain a JWT and call the users API (replace `1` with a real user ID from the list response):
+
+```bash
+TOKEN=$(make token)
+curl -s -H "Authorization: Bearer $TOKEN" http://localhost:5000/api/v1/users
+curl -s -H "Authorization: Bearer $TOKEN" http://localhost:5000/api/v1/users/1
+```
+
+More examples (create, update, delete): [README — Try it with curl](../README.md#try-it-with-curl).
 
 ## Authentication flow
 
