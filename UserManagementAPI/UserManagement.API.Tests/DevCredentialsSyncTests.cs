@@ -70,6 +70,18 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public void Faq_InlineDevCredentials_MatchAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var faqPath = Path.Combine(repoRoot, "docs", "faq.md");
+            Assert.True(File.Exists(faqPath), $"Expected {faqPath} to exist.");
+
+            var content = File.ReadAllText(faqPath);
+            var inlinePair = $"(`{AuthService.DevUserName}` / `{AuthService.DevPassword}`)";
+            Assert.Contains(inlinePair, content);
+        }
+
+        [Fact]
         public void ApiExamplesHttp_RestClientVariables_MatchAuthServiceDevCredentials()
         {
             var repoRoot = FindRepositoryRoot();
