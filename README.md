@@ -637,7 +637,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │   ├── extensions.json         # Recommended editor extensions
 │   ├── launch.json             # Debug the API (F5) and attach to a running process
 │   ├── settings.json           # REST Client defaults for api-examples.http
-│   └── tasks.json              # Makefile-backed tasks (setup, run-api, run-frontend, health)
+│   └── tasks.json              # Makefile-backed tasks (setup, run-api, run-frontend, health, lint-frontend)
 ├── CONTRIBUTING.md             # Contributor workflow and PR expectations
 ├── SECURITY.md                 # Security policy and known sample-app limitations
 ├── LICENSE                     # MIT license
