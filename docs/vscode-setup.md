@@ -54,6 +54,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `run-api` | `make run-api` | Background task; API listens on port 5000 |
 | `run-frontend` | `make run-frontend` | Background task; Angular dev server on port 4200 |
 | `health` | `make health` | Quick `GET /health` liveness check (run after starting the API) |
+| `verify-api` | `make verify-api` | API-only smoke test via `verify-stack.sh` (`SKIP_FRONTEND=1`; requires Docker and a running API, not the Angular dev server) |
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
 
 Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell.

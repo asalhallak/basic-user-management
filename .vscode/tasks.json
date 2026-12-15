@@ -74,6 +74,15 @@
       "problemMatcher": []
     },
     {
+      "label": "verify-api",
+      "type": "shell",
+      "command": "make verify-api",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "lint-frontend",
       "type": "shell",
       "command": "make lint-frontend",
