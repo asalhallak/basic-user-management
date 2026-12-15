@@ -50,6 +50,26 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public void Onboarding_InlineDevLogin_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var onboardingPath = Path.Combine(repoRoot, "docs", "onboarding.md");
+            Assert.True(File.Exists(onboardingPath), $"Expected {onboardingPath} to exist.");
+
+            AssertInlineDevLoginSentence(File.ReadAllText(onboardingPath));
+        }
+
+        [Fact]
+        public void Day2Workflows_InlineDevLogin_MatchesAuthServiceDevCredentials()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var day2Path = Path.Combine(repoRoot, "docs", "day-2-workflows.md");
+            Assert.True(File.Exists(day2Path), $"Expected {day2Path} to exist.");
+
+            AssertInlineDevLoginSentence(File.ReadAllText(day2Path));
+        }
+
+        [Fact]
         public void ApiExamplesHttp_RestClientVariables_MatchAuthServiceDevCredentials()
         {
             var repoRoot = FindRepositoryRoot();
@@ -59,6 +79,13 @@ namespace UserManagementAPI.Tests
             var content = File.ReadAllText(httpExamplesPath);
             Assert.Contains($"@userName = {AuthService.DevUserName}", content);
             Assert.Contains($"@password = {AuthService.DevPassword}", content);
+        }
+
+        private static void AssertInlineDevLoginSentence(string markdownContent)
+        {
+            Assert.Contains(
+                $"with `{AuthService.DevUserName}` / `{AuthService.DevPassword}`.",
+                markdownContent);
         }
 
         private static string ReadDefaultsShAssignment(string defaultsShContent, string variableName)
