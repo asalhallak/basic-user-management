@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Newtonsoft.Json;
+using UserManagementAPI.Helpers;
 using UserManagementAPI.Resources;
 using UserManagementAPI.Services;
 using Xunit;
@@ -35,9 +36,9 @@ namespace UserManagementAPI.Tests
             var response = await _client.GetAsync("/health");
 
             Assert.Equal(HttpStatusCode.OK, response.StatusCode);
-            Assert.Equal("text/plain", response.Content.Headers.ContentType?.MediaType);
+            Assert.Equal(HealthLiveness.ContentType, response.Content.Headers.ContentType?.MediaType);
             var body = await response.Content.ReadAsStringAsync();
-            Assert.Equal("Healthy", body);
+            Assert.Equal(HealthLiveness.HealthyBody, body);
         }
 
         [Fact]
