@@ -13,6 +13,7 @@ A quick reference for where to change common behavior. For architecture and setu
 | Change repository queries | `UserManagementAPI/UserManagement.DataAccess.EFCore/Repositories/` | Implement interfaces from `UserManagement.Domain/Interfaces/`; see [repository-pattern.md](repository-pattern.md) |
 | Map entities ↔ API models | `UserManagementAPI/UserManagement.API/Mapper/DomainToResourceMappingProfile.cs` | Uses AutoMapper profiles; see [automapper-mapping.md](automapper-mapping.md) |
 | Adjust CORS for the Angular app | `UserManagementAPI/UserManagement.API/MiddlewareConfiguration/CorsOriginConfiguration.cs` | Permissive for local development; see [cors-configuration.md](cors-configuration.md) |
+| Change health/liveness responses (`Healthy` / `Unhealthy`, `text/plain`) | `UserManagementAPI/UserManagement.API/Helpers/HealthLiveness.cs`, `Startup.cs` (`/health` writer) | Keep `scripts/defaults.sh` (`HEALTH_LIVENESS_*`), `scripts/health.sh`, `scripts/verify-stack.sh`, `HealthLivenessSyncTests`, and [api-responses.md#health-liveness](api-responses.md#health-liveness) aligned |
 | Change API base URL from the UI | `front-end/src/environments/environment.ts` | Production URL in `environment.prod.ts` |
 | Change login/register UI | `front-end/src/app/auth/` | Login/register forms, `returnUrl`, and register quirks; see [front-end-login-register.md](front-end-login-register.md) and [front-end-models.md](front-end-models.md) |
 | Change user list/editor UI | `front-end/src/app/users/` | List and add/edit components post to `/api/v1/users`; see [front-end-users.md](front-end-users.md) |
@@ -57,6 +58,7 @@ All routes are defined under `UserManagementAPI/UserManagement.API/Controllers/V
 
 | Method | Route | Auth | Controller action | Source file |
 |--------|-------|------|-------------------|-------------|
+| `GET` | `/health` | No | ASP.NET Core health checks (plain-text writer in `Startup`) | [`Startup.cs`](../UserManagementAPI/UserManagement.API/Startup.cs), [`HealthLiveness.cs`](../UserManagementAPI/UserManagement.API/Helpers/HealthLiveness.cs) |
 | `POST` | `/api/v1/auth/login` | No | `AuthController.Login` | [`AuthController.cs`](../UserManagementAPI/UserManagement.API/Controllers/V1/AuthController.cs) |
 | `GET` | `/api/v1/users` | Yes | `UsersController.Get` | [`UsersController.cs`](../UserManagementAPI/UserManagement.API/Controllers/V1/UsersController.cs) |
 | `GET` | `/api/v1/users/{id}` | Yes | `UsersController.Get` | [`UsersController.cs`](../UserManagementAPI/UserManagement.API/Controllers/V1/UsersController.cs) |
