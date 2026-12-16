@@ -76,6 +76,8 @@ When your change affects runtime behavior, also run `make verify` (or `make veri
 
 Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.
 
+In VS Code, **Terminal → Run Task… → ci** (or **test**, **lint-frontend**, **verify**, **verify-api**) runs the same Makefile targets from [`.vscode/tasks.json`](../.vscode/tasks.json). See [vscode-setup.md](vscode-setup.md).
+
 ## Related docs
 
 - [docs/README.md](README.md) — full documentation index
