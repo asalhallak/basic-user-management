@@ -27,6 +27,7 @@ Scripts under `scripts/` and Makefile smoke targets accept the same overrides. R
 | `AUTH_USER` | `admin` | `get-token.sh`, `verify-stack.sh` | Login username for smoke checks; default matches `AuthService.DevUserName` (see `scripts/defaults.sh`) |
 | `AUTH_PASSWORD` | `123456789` | `get-token.sh`, `verify-stack.sh` | Login password for smoke checks; default matches `AuthService.DevPassword` |
 | `FRONTEND_URL` | `http://localhost:4200` | `status.sh`, `verify-stack.sh` | Angular dev server to probe |
+| `HEALTH_LIVENESS_CONTENT_TYPE` | `text/plain` | `check_api_liveness` in `defaults.sh` | Expected `Content-Type` prefix for `GET /health`; mirrors `HealthLiveness.ContentType` (`HealthLivenessSyncTests`) |
 | `SKIP_FRONTEND` | `0` | `verify-stack.sh` | Set to `1` for API-only checks (`make verify-api`) |
 | `WAIT_FOR_DB_ATTEMPTS` | `24` | `wait-for-db.sh` | Maximum polls before `make migrate` gives up waiting for SQL Server |
 | `WAIT_FOR_DB_INTERVAL` | `5` | `wait-for-db.sh` | Seconds between polls while waiting for the `db` container; default budget is up to `(ATTEMPTS - 1) × INTERVAL` seconds (115s) |

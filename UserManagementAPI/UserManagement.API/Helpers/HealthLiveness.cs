@@ -2,7 +2,7 @@ namespace UserManagementAPI.Helpers
 {
     /// <summary>
     /// Plain-text liveness responses for <c>GET /health</c>.
-    /// Keep aligned with <c>scripts/defaults.sh</c> (<c>HEALTH_LIVENESS_*</c>, <c>check_api_liveness</c>), <c>scripts/health.sh</c>,
+    /// Keep aligned with <c>scripts/defaults.sh</c> (<c>HEALTH_LIVENESS_*</c> including <c>HEALTH_LIVENESS_CONTENT_TYPE</c>, <c>check_api_liveness</c>), <c>scripts/health.sh</c>,
     /// <c>scripts/verify-stack.sh</c>, and <c>docs/api-responses.md#health-liveness</c>.
     /// </summary>
     public static class HealthLiveness

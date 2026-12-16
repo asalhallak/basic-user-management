@@ -25,6 +25,9 @@ namespace UserManagementAPI.Tests
             Assert.Equal(
                 HealthLiveness.UnhealthyBody,
                 ReadDefaultsShAssignment(content, "HEALTH_LIVENESS_UNHEALTHY_BODY"));
+            Assert.Equal(
+                HealthLiveness.ContentType,
+                ReadDefaultsShAssignment(content, "HEALTH_LIVENESS_CONTENT_TYPE"));
         }
 
         private static string ReadDefaultsShAssignment(string defaultsShContent, string variableName)
