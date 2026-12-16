@@ -7,7 +7,7 @@ Supplementary guides and assets for local development. The main setup guide live
 | Resource | Description |
 |----------|-------------|
 | [onboarding.md](onboarding.md) | New contributor path: setup, reading order, first tasks, and pre-PR checks |
-| [quick-start.md](quick-start.md) | One-page checklist: install, run, verify, and everyday commands |
+| [quick-start.md](quick-start.md) | One-page checklist: install, run, verify, pre-PR checks, and everyday commands |
 | [day-2-workflows.md](day-2-workflows.md) | Daily dev loop, after `git pull`, API-only work, resets, and troubleshooting flow |
 | [code-map.md](code-map.md) | Where to change API endpoints, auth, database schema, and Angular UI |
 | [solution-structure.md](solution-structure.md) | .NET solution layout, project references, DI registration, and Angular folders |

@@ -69,9 +69,21 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 
 Database connection details, migrations, and sqlcmd examples: [database.md](database.md).
 
+## Before opening a pull request
+
+From the repository root:
+
+```bash
+make ci
+```
+
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When runtime behavior changed, run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md). In VS Code, **Terminal → Run Task… → ci** (or **test**) runs the same Makefile targets without a shell alias.
+
+See [onboarding.md — Before you open a pull request](onboarding.md#before-you-open-a-pull-request) and [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
+
 ## Test the API
 
-- **VS Code:** See [`vscode-setup.md`](vscode-setup.md) to debug the API (F5) or run `setup` / `run-api` / `run-frontend` from **Run Task…**.
+- **VS Code:** See [`vscode-setup.md`](vscode-setup.md) to debug the API (F5) or run Makefile tasks from **Terminal → Run Task…** (`setup`, `run-api`, `run-frontend`, `health`, `verify`, `ci`, and others).
 - **REST Client:** See [`rest-client-guide.md`](rest-client-guide.md) for setup, then send requests from [`api-examples.http`](api-examples.http).
 - **Response shapes:** See [`api-responses.md`](api-responses.md) for example JSON bodies returned by each endpoint.
 - **Errors and edge cases:** See [`api-errors.md`](api-errors.md) for `401`/`404`/`409` behavior, duplicate `loginName`, and missing-user handling.
