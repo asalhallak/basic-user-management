@@ -77,7 +77,11 @@ From the repository root:
 make ci
 ```
 
-When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When runtime behavior changed, run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md). In VS Code, **Terminal → Run Task… → ci** (or **test**) runs the same Makefile targets without a shell alias.
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When runtime behavior changed, run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md).
+
+Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.
+
+In VS Code, **Terminal → Run Task… → ci** (or **test**) runs the same Makefile targets without a shell alias.
 
 See [onboarding.md — Before you open a pull request](onboarding.md#before-you-open-a-pull-request) and [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
 
