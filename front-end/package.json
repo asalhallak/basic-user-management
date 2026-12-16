@@ -1,6 +1,12 @@
 {
   "name": "user-management",
   "version": "0.0.0",
+  "description": "Angular 11 SPA for the Basic User Management sample — JWT login and user CRUD against the .NET API.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asalhallak/basic-user-management.git",
+    "directory": "front-end"
+  },
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
