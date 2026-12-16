@@ -57,6 +57,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `health` | `make health` | Quick `GET /health` liveness check (run after starting the API) |
 | `status` | `make status` | Informational report: database container, API, and front-end reachability (always exits 0) |
 | `verify-api` | `make verify-api` | API-only smoke test via `verify-stack.sh` (`SKIP_FRONTEND=1`; requires Docker and a running API, not the Angular dev server) |
+| `verify` | `make verify` | Full stack smoke test via `verify-stack.sh` (requires Docker, a running API, and the Angular dev server on port 4200) |
 | `token` | `make token` | `GET /health`, then print a JWT to the task terminal (API must be running; same as `scripts/get-token.sh`) |
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
 
