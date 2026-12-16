@@ -63,6 +63,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `token` | `make token` | `GET /health`, then print a JWT to the task terminal (API must be running; same as `scripts/get-token.sh`) |
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
 | `test` | `make test` | Run API and front-end unit tests (`test-api` then `test-frontend`; no database required) |
+| `ci` | `make ci` | Same build and test steps as GitHub Actions CI (no database required; recommended before opening a PR) |
 
 Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell.
 
