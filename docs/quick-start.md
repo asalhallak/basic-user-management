@@ -87,7 +87,7 @@ See [onboarding.md — Before you open a pull request](onboarding.md#before-you-
 
 ## Test the API
 
-- **VS Code:** See [`vscode-setup.md`](vscode-setup.md) to debug the API (F5) or run Makefile tasks from **Terminal → Run Task…** (`setup`, `run-api`, `run-frontend`, `health`, `verify`, `ci`, and others).
+- **VS Code:** See [`vscode-setup.md`](vscode-setup.md) to debug the API (F5) or run Makefile tasks from **Terminal → Run Task…** (`check-deps`, `install`, `setup`, `run-api`, `run-frontend`, `health`, `verify`, `ci`, and others).
 - **REST Client:** See [`rest-client-guide.md`](rest-client-guide.md) for setup, then send requests from [`api-examples.http`](api-examples.http).
 - **Response shapes:** See [`api-responses.md`](api-responses.md) for example JSON bodies returned by each endpoint.
 - **Errors and edge cases:** See [`api-errors.md`](api-errors.md) for `401`/`404`/`409` behavior, duplicate `loginName`, and missing-user handling.

@@ -31,7 +31,7 @@ make install
 make setup
 ```
 
-Or run **check-deps** then **setup**: **Terminal → Run Task… → check-deps**, then **setup**. To start only the database or re-apply migrations after the container is healthy, use **db-up** or **migrate** instead of full **setup**.
+Or run **check-deps**, then **install**, then **setup**: **Terminal → Run Task… → check-deps**, **install**, **setup**. To start only the database or re-apply migrations after the container is healthy, use **db-up** or **migrate** instead of full **setup**.
 
 ## Debug the API
 
@@ -51,6 +51,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 |------|------------|-------|
 | `build-api` | `make build-api` | Default build task (Ctrl+Shift+B / Cmd+Shift+B) |
 | `check-deps` | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl (warnings only for version drift; missing tools fail the task) |
+| `install` | `make install` | `npm install`, `dotnet restore`, and ensure `dotnet-ef` is installed (run once per clone or after dependency changes) |
 | `setup` | `make setup` | Start SQL Server and apply migrations |
 | `db-up` | `make db-up` | Start the SQL Server container only (no migrations) |
 | `migrate` | `make migrate` | Wait for SQL Server health, then apply EF Core migrations |

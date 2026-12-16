@@ -25,6 +25,15 @@
       "problemMatcher": []
     },
     {
+      "label": "install",
+      "type": "shell",
+      "command": "make install",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "setup",
       "type": "shell",
       "command": "make setup",
