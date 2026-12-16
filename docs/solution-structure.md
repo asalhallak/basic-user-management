@@ -107,6 +107,8 @@ Project folder names use the `UserManagement.*` prefix, but several projects set
 
 When searching the codebase, try both the folder name and the namespace (for example `using Domain.Interfaces` vs path `UserManagement.Domain/Interfaces/`).
 
+Each layer project’s `.csproj` also sets MSBuild package metadata (`Description`, `Authors`, `RepositoryUrl`, `PackageProjectUrl`) so IDE tooling and NuGet-style manifests point at this repository — matching `UserManagement.API.csproj` and `front-end/package.json`.
+
 ## Dependency injection (Startup.cs)
 
 Services registered in `ConfigureServices`:

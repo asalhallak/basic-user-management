@@ -3,6 +3,11 @@
     <PropertyGroup>
         <TargetFramework>netcoreapp3.1</TargetFramework>
         <RootNamespace>Domain</RootNamespace>
+        <Description>Domain entities and repository interfaces for the Basic User Management sample.</Description>
+        <Authors>Abdullah Al-Hallak</Authors>
+        <RepositoryUrl>https://github.com/asalhallak/basic-user-management.git</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+        <PackageProjectUrl>https://github.com/asalhallak/basic-user-management/tree/main/UserManagementAPI/UserManagement.Domain</PackageProjectUrl>
     </PropertyGroup>
 
 </Project>
