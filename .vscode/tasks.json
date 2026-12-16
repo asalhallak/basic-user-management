@@ -34,6 +34,24 @@
       "problemMatcher": []
     },
     {
+      "label": "db-up",
+      "type": "shell",
+      "command": "make db-up",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "migrate",
+      "type": "shell",
+      "command": "make migrate",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "run-api",
       "type": "shell",
       "command": "make run-api",
