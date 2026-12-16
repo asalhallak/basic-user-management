@@ -101,6 +101,15 @@
       "problemMatcher": []
     },
     {
+      "label": "verify",
+      "type": "shell",
+      "command": "make verify",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "token",
       "type": "shell",
       "command": "make token",
