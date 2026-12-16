@@ -12,7 +12,7 @@
 # docs/glossary.md (login credentials row),
 # DevCredentialsSyncTests, and HealthLivenessSyncTests.
 #
-# HEALTH_LIVENESS_* mirror UserManagement.API/Helpers/HealthLiveness.cs (HealthyBody, UnhealthyBody).
+# HEALTH_LIVENESS_* mirror UserManagement.API/Helpers/HealthLiveness.cs (HealthyBody, UnhealthyBody, ContentType).
 
 : "${API_URL:=http://localhost:5000}"
 : "${AUTH_USER:=admin}"
@@ -20,6 +20,7 @@
 : "${FRONTEND_URL:=http://localhost:4200}"
 : "${HEALTH_LIVENESS_HEALTHY_BODY:=Healthy}"
 : "${HEALTH_LIVENESS_UNHEALTHY_BODY:=Unhealthy}"
+: "${HEALTH_LIVENESS_CONTENT_TYPE:=text/plain}"
 
 # Allow callers to pass base URLs with a trailing slash without producing paths like //health.
 while [[ "${API_URL}" == */ ]]; do
@@ -105,8 +106,8 @@ check_api_liveness() {
     return 1
   fi
 
-  if [[ "${content_type}" != text/plain* ]]; then
-    echo "FAIL: GET /health returned Content-Type '${content_type}' (expected text/plain)" >&2
+  if [[ "${content_type}" != "${HEALTH_LIVENESS_CONTENT_TYPE}"* ]]; then
+    echo "FAIL: GET /health returned Content-Type '${content_type}' (expected ${HEALTH_LIVENESS_CONTENT_TYPE})" >&2
     return 1
   fi
 
