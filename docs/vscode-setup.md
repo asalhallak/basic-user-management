@@ -31,7 +31,7 @@ make install
 make setup
 ```
 
-Or run **check-deps** then **setup**: **Terminal → Run Task… → check-deps**, then **setup**.
+Or run **check-deps** then **setup**: **Terminal → Run Task… → check-deps**, then **setup**. To start only the database or re-apply migrations after the container is healthy, use **db-up** or **migrate** instead of full **setup**.
 
 ## Debug the API
 
@@ -52,6 +52,8 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `build-api` | `make build-api` | Default build task (Ctrl+Shift+B / Cmd+Shift+B) |
 | `check-deps` | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl (warnings only for version drift; missing tools fail the task) |
 | `setup` | `make setup` | Start SQL Server and apply migrations |
+| `db-up` | `make db-up` | Start the SQL Server container only (no migrations) |
+| `migrate` | `make migrate` | Wait for SQL Server health, then apply EF Core migrations |
 | `run-api` | `make run-api` | Background task; API listens on port 5000 |
 | `run-frontend` | `make run-frontend` | Background task; Angular dev server on port 4200 |
 | `health` | `make health` | Quick `GET /health` liveness check (run after starting the API) |
