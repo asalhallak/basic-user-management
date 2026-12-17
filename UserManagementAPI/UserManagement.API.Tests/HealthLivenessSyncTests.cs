@@ -30,6 +30,22 @@ namespace UserManagementAPI.Tests
                 ReadDefaultsShAssignment(content, "HEALTH_LIVENESS_CONTENT_TYPE"));
         }
 
+        [Fact]
+        public void Glossary_HealthLivenessRows_MatchHealthLivenessHelper()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var glossaryPath = Path.Combine(repoRoot, "docs", "glossary.md");
+            Assert.True(File.Exists(glossaryPath), $"Expected {glossaryPath} to exist.");
+
+            var content = File.ReadAllText(glossaryPath);
+            Assert.Contains($"plain-text `{HealthLiveness.HealthyBody}`", content);
+            Assert.Contains($"body `{HealthLiveness.UnhealthyBody}`", content);
+            Assert.Contains("HEALTH_LIVENESS_HEALTHY_BODY", content);
+            Assert.Contains("HEALTH_LIVENESS_UNHEALTHY_BODY", content);
+            Assert.Contains("HEALTH_LIVENESS_CONTENT_TYPE", content);
+            Assert.Contains("HealthLivenessSyncTests", content);
+        }
+
         private static string ReadDefaultsShAssignment(string defaultsShContent, string variableName)
         {
             var pattern = $@": ""\$\{{{variableName}:=([^}}]*)\}}""";
