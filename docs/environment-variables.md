@@ -27,6 +27,8 @@ Scripts under `scripts/` and Makefile smoke targets accept the same overrides. R
 | `AUTH_USER` | `admin` | `get-token.sh`, `verify-stack.sh` | Login username for smoke checks; default matches `AuthService.DevUserName` (see `scripts/defaults.sh`) |
 | `AUTH_PASSWORD` | `123456789` | `get-token.sh`, `verify-stack.sh` | Login password for smoke checks; default matches `AuthService.DevPassword` |
 | `FRONTEND_URL` | `http://localhost:4200` | `status.sh`, `verify-stack.sh` | Angular dev server to probe |
+| `HEALTH_LIVENESS_HEALTHY_BODY` | `Healthy` | `check_api_liveness`, `health.sh` in `defaults.sh` | Expected plain-text body for HTTP `200` on `GET /health`; mirrors `HealthLiveness.HealthyBody` (`HealthLivenessSyncTests`) |
+| `HEALTH_LIVENESS_UNHEALTHY_BODY` | `Unhealthy` | `check_api_liveness` in `defaults.sh` | Recognized plain-text body for HTTP `503` when registered health checks fail; mirrors `HealthLiveness.UnhealthyBody` (`HealthLivenessSyncTests`) |
 | `HEALTH_LIVENESS_CONTENT_TYPE` | `text/plain` | `check_api_liveness` in `defaults.sh` | Expected `Content-Type` prefix for `GET /health`; mirrors `HealthLiveness.ContentType` (`HealthLivenessSyncTests`) |
 | `SKIP_FRONTEND` | `0` | `verify-stack.sh` | Set to `1` for API-only checks (`make verify-api`) |
 | `WAIT_FOR_DB_ATTEMPTS` | `24` | `wait-for-db.sh` | Maximum polls before `make migrate` gives up waiting for SQL Server |
