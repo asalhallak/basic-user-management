@@ -182,6 +182,8 @@ Runs an ordered smoke test:
 36. `GET /api/v1/users/99999` returns `404` with the JWT (matches `GetUserById_NotFound_ReturnsNotFound` in `ApiIntegrationTests`)
 37. Angular dev server returns `200` (unless `SKIP_FRONTEND=1`)
 
+The numbered list above, `verify-stack.sh --help`, and the `make verify` row in the README must stay in sync. `VerifyStackSyncTests` in CI asserts the step count matches across those sources.
+
 ```bash
 ./scripts/verify-stack.sh
 make verify
