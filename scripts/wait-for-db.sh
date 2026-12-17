@@ -21,6 +21,9 @@ Default wait budget: up to (ATTEMPTS - 1) * INTERVAL seconds between polls
 
 Also invoked by: make migrate (before EF Core database update)
 
+Exit code 0 when the db service is healthy or running without a healthcheck;
+1 if the container is stopped, unhealthy, or polling times out.
+
 See docs/database.md and docs/scripts.md.
 EOF
 }

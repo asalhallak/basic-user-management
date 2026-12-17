@@ -54,6 +54,8 @@ Environment variables:
   SKIP_FRONTEND   Set to 1 to skip the front-end check (API-only)
 
 Also available as: make verify or make verify-api (SKIP_FRONTEND=1).
+
+Exit code 0 when all checks pass; 1 on the first failure.
 EOF
 }
 
