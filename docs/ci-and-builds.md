@@ -9,11 +9,15 @@ On every push and pull request to `main`, [`.github/workflows/ci.yml`](../.githu
 | Step | Command | Purpose |
 |------|---------|---------|
 | Build API | `dotnet restore` + `dotnet build --no-restore` | Compile the .NET solution |
-| Test API | `dotnet test --no-build` | Run xUnit tests (`AuthController.Login`, `UsersController` CRUD/not-found/conflict mapping, `AuthService.Login`, `JwtHelper.GenerateToken`, `UsersService`, HTTP integration tests with in-memory EF Core) |
+| Test API | `dotnet test --no-build` | xUnit: controllers, services, `JwtHelper`, `NotWhiteSpaceAttribute`, HTTP integration tests with in-memory EF Core, plus documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`) |
 | Build front end | `npm ci` + `npm run build` | Production Angular build |
 | Test front end | `npm test -- --watch=false --browsers=ChromeHeadless` | Run Karma/Jasmine unit tests (`extractHttpErrorMessage`, `JwtInterceptor`, `ErrorInterceptor`, `AuthGuard`, `AppComponent`, auth and users `LayoutComponent`, `HomeComponent`, `LoginComponent`, `RegisterComponent`, `AddEditComponent`, `ListComponent`, `AlertComponent`, `AlertService`, `AccountService.isLoggedIn`, `AccountService.login`, `AccountService.logout`, `AccountService.register`, `AccountService.update`, `AccountService.getById`, `AccountService.getAll`, and `AccountService.delete`) |
 
 The workflow uses **.NET SDK 3.1.x** and **Node.js 16** (matching [`.nvmrc`](../.nvmrc)).
+
+### Documentation sync guards
+
+`dotnet test` also runs xUnit guards that fail CI when dev login defaults, `GET /health` liveness strings, or `verify-stack.sh` step counts drift between API code, shell scripts, and docs. If you only change README credentials tables, `scripts/defaults.sh`, `HealthLiveness`, or smoke-script steps, run `make test-api` and update every guarded file listed in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
 
 ### GitHub Actions runner image
 
@@ -56,7 +60,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | API compile only | `make build-api` | .NET solution only |
 | Front-end production build | `make build-frontend` | Angular `dist/` output |
 | All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) |
-| API unit tests | `make test-api` | xUnit run; same command as CI (run after `make build-api`) |
+| API unit tests | `make test-api` | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) |
 | Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI |
 | Front-end lint | `make lint-frontend` | TSLint via `scripts/npm-front-end.sh run lint`; not run in CI—use before PRs that touch `front-end/` |
 | Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` |
@@ -92,6 +96,7 @@ If CI passes locally with `make ci` but `make build` fails, run `npm ci` in `fro
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | `dotnet build` errors | API compile or package issues | Run `make build-api` locally and fix reported errors |
+| `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, or `VerifyStackSyncTests` fails | Doc or script text out of sync with `AuthService`, `HealthLiveness`, or `verify-stack.sh` | Update all guarded paths cited in the test failure and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests) |
 | `dotnet test` fails with `libssl.so.1.1` / OpenSSL errors on Ubuntu 22.04+ | .NET Core 3.1 test host needs libssl1.1 | Install libssl1.1 as in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), or run tests on a machine with the library available |
 | `npm ci` fails | `package-lock.json` out of sync with `package.json` | Run `npm install` in `front-end/` and commit the updated lockfile |
 | `npm run build` fails with OpenSSL / `ERR_OSSL_EVP_UNSUPPORTED` | Node.js 17+ locally | Use Node 16 (`nvm use`), or `make build-frontend` / `make ci` (they call [`npm-front-end.sh`](../scripts/npm-front-end.sh)), or `NODE_OPTIONS=--openssl-legacy-provider npm run build` in `front-end/` |
@@ -134,5 +139,6 @@ flowchart LR
 
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — pull request checklist
 - [README — Continuous integration](../README.md#continuous-integration)
+- [README — Testing](../README.md#testing) — unit test scope and documentation sync guards
 - [quick-start.md](quick-start.md) — install, run, and verify the stack
 - [README — Troubleshooting](../README.md#troubleshooting) — OpenSSL and migration issues
