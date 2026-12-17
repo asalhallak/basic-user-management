@@ -19,7 +19,8 @@ Short definitions for terms used across the README, API, Angular app, and script
 
 | Term | Meaning in this project |
 |------|-------------------------|
-| **`GET /health`** | Anonymous liveness probe at the API root (not under `/api/v1`). Returns plain-text `Healthy` with `Content-Type: text/plain` when the host is up. Used by `health.sh`, `verify-stack.sh`, and `make health`. See [api-responses.md](api-responses.md#health-liveness). |
+| **`GET /health`** | Anonymous liveness probe at the API root (not under `/api/v1`). Returns plain-text `Healthy` with `Content-Type: text/plain` when the host is up; HTTP `503` with body `Unhealthy` when registered health checks fail. Constants live in `HealthLiveness.cs`; shell scripts read matching `HEALTH_LIVENESS_*` defaults in `scripts/defaults.sh`. Used by `health.sh`, `verify-stack.sh`, `make health`, and `make token`. See [api-responses.md](api-responses.md#health-liveness) and [environment-variables.md](environment-variables.md#shell-script-variables). |
+| **`HEALTH_LIVENESS_*`** | Shell variables in `scripts/defaults.sh` (`HEALTH_LIVENESS_HEALTHY_BODY`, `HEALTH_LIVENESS_UNHEALTHY_BODY`, `HEALTH_LIVENESS_CONTENT_TYPE`) that mirror `HealthLiveness` in the API. `check_api_liveness` and `health.sh` assert the `GET /health` contract against these values. Guarded by `HealthLivenessSyncTests`. |
 | **`/api/v1`** | Base path for all REST endpoints (version 1). |
 | **`userName`** | JSON field on the login request body (`Credentials.cs`). ASP.NET Core binding is case-insensitive, so `username` from the Angular app also works. |
 | **`loginName`** | Unique identifier for a user **record** in the database and API (`UserResource`). Not the same as the hardcoded login username. |
