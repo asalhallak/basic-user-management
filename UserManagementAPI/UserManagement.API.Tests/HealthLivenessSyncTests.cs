@@ -31,6 +31,25 @@ namespace UserManagementAPI.Tests
         }
 
         [Fact]
+        public void EnvironmentVariables_HealthLivenessRows_MatchHealthLivenessHelper()
+        {
+            var repoRoot = FindRepositoryRoot();
+            var envVarsPath = Path.Combine(repoRoot, "docs", "environment-variables.md");
+            Assert.True(File.Exists(envVarsPath), $"Expected {envVarsPath} to exist.");
+
+            var content = File.ReadAllText(envVarsPath);
+            Assert.Contains(
+                $"| `HEALTH_LIVENESS_HEALTHY_BODY` | `{HealthLiveness.HealthyBody}` |",
+                content);
+            Assert.Contains(
+                $"| `HEALTH_LIVENESS_UNHEALTHY_BODY` | `{HealthLiveness.UnhealthyBody}` |",
+                content);
+            Assert.Contains(
+                $"| `HEALTH_LIVENESS_CONTENT_TYPE` | `{HealthLiveness.ContentType}` |",
+                content);
+        }
+
+        [Fact]
         public void Glossary_HealthLivenessRows_MatchHealthLivenessHelper()
         {
             var repoRoot = FindRepositoryRoot();
