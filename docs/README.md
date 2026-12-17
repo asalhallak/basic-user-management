@@ -52,7 +52,8 @@ Supplementary guides and assets for local development. The main setup guide live
 | [../scripts/health.sh](../scripts/health.sh) | Ping `GET /health` on the running API (`make health`) |
 | [../scripts/get-token.sh](../scripts/get-token.sh) | `GET /health`, then fetch a JWT from the running API (`make token`) |
 | [../scripts/status.sh](../scripts/status.sh) | Show whether database, API, and front end are running (`make status`) |
-| [../scripts/verify-stack.sh](../scripts/verify-stack.sh) | Smoke-check database, API auth, and front end (`make verify`) |
+| [../scripts/verify-stack.sh](../scripts/verify-stack.sh) | Smoke-check database, API auth, and front end (`make verify`, `make verify-api` with `SKIP_FRONTEND=1`) |
+| [../scripts/npm-front-end.sh](../scripts/npm-front-end.sh) | Run npm in `front-end/` with `NODE_OPTIONS` on Node 17+ (`make build-frontend`, `make run-frontend`, `make test-frontend`, `make lint-frontend`, front-end steps in `make ci`) |
 | [../scripts/wait-for-db.sh](../scripts/wait-for-db.sh) | Poll until the SQL Server container is ready (`make migrate` runs this first) |
 | [../scripts/defaults.sh](../scripts/defaults.sh) | Shared `API_URL`, auth, and front-end URL defaults sourced by smoke scripts (not run directly) |
 
