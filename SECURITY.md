@@ -35,6 +35,16 @@ The following behaviors are intentional for local demos but **must be changed be
 - Replace `JwtSecret`, database passwords, and authentication logic before deploying anywhere reachable from the internet.
 - Use `make check-deps` and the [README troubleshooting guide](README.md#troubleshooting) for setup issues—not security hardening.
 
+## Changing development login credentials locally
+
+The sample login (`admin` / `123456789`) is defined in `AuthService.DevUserName` and `AuthService.DevPassword`. You may change these on your machine for personal demos, but **do not commit ad-hoc passwords** unless you update every place CI guards for drift.
+
+1. Edit the constants in `UserManagementAPI/UserManagement.API/Services/AuthService.cs`.
+2. Update the mirrored defaults listed in [docs/solution-structure.md](docs/solution-structure.md#usermanagementapitests) (for example `scripts/defaults.sh`, `docs/api-examples.http`, and the README [default login](README.md#default-login) table). The `DevCredentialsSyncTests` suite fails CI when those sources disagree with the API.
+3. Run `make test-api` (or `make ci`) before pushing.
+
+For production-style auth, replace hardcoded validation entirely—see [docs/improvement-ideas.md](docs/improvement-ideas.md) and [SECURITY.md — Known limitations](#known-limitations-by-design).
+
 ## Dependency updates
 
 Front-end (`npm`) and back-end (`dotnet`) dependencies are updated through normal pull requests. Run `make ci` after upgrading packages to confirm builds still pass.
