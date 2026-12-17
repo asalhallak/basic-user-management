@@ -732,8 +732,8 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 
 | Command | Location | Status |
 |---------|----------|--------|
-| `dotnet test` | `UserManagementAPI/` | xUnit; includes `AuthController.Login`, `UsersController` CRUD/not-found/conflict mapping, `AuthService.Login`, `JwtHelper.GenerateToken`, `NotWhiteSpaceAttribute`, `UsersService` CRUD/duplicate-login tests, and HTTP integration tests (`ApiIntegrationTests`) |
-| `make test-api` | repository root | Same xUnit run as CI (run after `make build-api`) |
+| `dotnet test` | `UserManagementAPI/` | xUnit; includes `AuthController.Login`, `UsersController` CRUD/not-found/conflict mapping, `AuthService.Login`, `JwtHelper.GenerateToken`, `NotWhiteSpaceAttribute`, `UsersService` CRUD/duplicate-login tests, HTTP integration tests (`ApiIntegrationTests`), and documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`) |
+| `make test-api` | repository root | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) |
 | `make test-frontend` | repository root | Same headless Karma run as CI |
 | `make test` | repository root | Runs `test-api` then `test-frontend` (run after `make build`) |
 | `make lint-frontend` | repository root | TSLint via `scripts/npm-front-end.sh run lint` (not part of CI; run before PRs that touch `front-end/`; sets `NODE_OPTIONS` on Node 17+) |
@@ -742,6 +742,8 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 | `npm run e2e` | `front-end/` | Protractor configured; no e2e specs present |
 
 **Smoke testing:** Use `./scripts/verify-stack.sh` or the [Verify the stack](#verify-the-stack) checklist after starting Docker, the API, and the front end.
+
+**Documentation sync guards:** `make test-api` also runs xUnit tests that fail CI when dev login defaults (`DevCredentialsSyncTests`), `GET /health` liveness strings (`HealthLivenessSyncTests`), or `verify-stack.sh` step counts drift between API code, shell scripts, and docs (`VerifyStackSyncTests`). Update the guarded files listed in [docs/solution-structure.md](docs/solution-structure.md#usermanagementapitests) when you change `AuthService` credentials or `HealthLiveness` constants.
 
 **What to add next:** Core API controllers, services, integration tests, and Angular helpers/components listed above already have unit or integration specs under `UserManagementAPI/UserManagement.API.Tests/` and `front-end/src/app/**/*.spec.ts`. For suggested follow-up work (for example E2E smoke flows), see the **Testing** section in [docs/improvement-ideas.md](docs/improvement-ideas.md).
 
@@ -772,6 +774,7 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 | Migration fails with a connection error | SQL Server container is still starting (or `wait-for-db.sh` timed out on a slow machine) | From the repository root, run `make migrate` (runs [`wait-for-db.sh`](scripts/wait-for-db.sh) until the `db` service is **healthy**, then retries EF up to three times). Or wait until `docker compose ps` shows **healthy**, then `make migrate`. On slow hosts, retry with a longer poll budget: `WAIT_FOR_DB_INTERVAL=10 WAIT_FOR_DB_ATTEMPTS=36 make migrate` — see [docs/environment-variables.md](docs/environment-variables.md#shell-script-variables). Use `make db-logs` to watch startup; see [docs/database.md](docs/database.md) |
 | `Cannot open database "UserManagement"` | Migrations not applied | Run the migration step from [Getting started](#getting-started) |
 | Port `1434` already in use | Another SQL Server instance on the host | Stop the conflicting service or change the host port in `docker-compose.yml` and update `appsettings.json` to match |
+| `make health`, `make token`, or `make verify` fails but `curl` shows HTTP `200` on `/health` | Liveness contract mismatch (body not exactly `Healthy`, or `Content-Type` not `text/plain`) | Use `make health` or `curl -s -D - http://localhost:5000/health` and confirm the body is `Healthy` with `Content-Type: text/plain`. HTTP `503` with body `Unhealthy` means a registered health check failed. See [docs/api-responses.md](docs/api-responses.md#health-liveness) and [docs/faq.md](docs/faq.md#does-http-200-on-health-mean-the-smoke-scripts-will-pass) |
 | API returns `401` on all user endpoints | Missing or expired JWT | Log in again via `/api/v1/auth/login` and include `Authorization: Bearer <token>` |
 | Front end cannot reach the API | API not running or wrong URL | Confirm `dotnet run` is active and `environment.apiUrl` points to `http://localhost:5000` |
 | Login works in curl but not in the UI | Stale local storage from an older tutorial run | Clear browser local storage for `http://localhost:4200` and log in again |
