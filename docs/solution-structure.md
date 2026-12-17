@@ -57,6 +57,7 @@ Solution file: `UserManagementAPI/UserManagementAPI.sln`
 | `UserManagement.API` | `UserManagement.API/` | Domain, DataAccess.EFCore | ASP.NET Core, EF Core (via DataAccess), JWT, AutoMapper |
 | `UserManagement.Domain` | `UserManagement.Domain/` | *(none)* | .NET SDK only — no EF, no HTTP |
 | `UserManagement.DataAccess.EFCore` | `UserManagement.DataAccess.EFCore/` | Domain | EF Core 5, SQL Server provider |
+| `UserManagement.API.Tests` | `UserManagement.API.Tests/` | API | xUnit, `Microsoft.AspNetCore.Mvc.Testing`, EF Core InMemory (integration tests) |
 
 **Dependency rule:** Domain has no infrastructure references. The API references both Domain and DataAccess; services depend on `IUnitOfWork` and repository interfaces from Domain, not on EF types directly.
 
@@ -70,7 +71,7 @@ HTTP entry point and application services.
 | `Services/` | `AuthService`, `UsersService` — business logic — see [api-services.md](api-services.md) |
 | `Resources/` | Request/response DTOs (`UserResource`, `Credentials`, `AddressResource`) |
 | `Mapper/` | AutoMapper profiles (entity ↔ resource) |
-| `Helpers/` | `JwtHelper` — token creation |
+| `Helpers/` | `JwtHelper` (token creation), `HealthLiveness` (`GET /health` plain-text contract), `NotWhiteSpaceAttribute` (validation) — see [api-jwt-authentication.md](api-jwt-authentication.md) and [api-responses.md#health-liveness](api-responses.md#health-liveness) |
 | `MiddlewareConfiguration/` | CORS setup for local Angular dev — see [cors-configuration.md](cors-configuration.md) |
 | `Startup.cs` | DI registration, JWT middleware, EF `DbContext` (includes XML doc comments) |
 | `appsettings.json` | Connection string, `JwtSecret`, `JwtExpirationDays` |
@@ -94,6 +95,20 @@ Persistence implementation and schema migrations.
 | `Repositories/` | Concrete repository classes |
 | `UnitOfWorks/` | `UnitOfWork` — coordinates repositories and `SaveChanges` (see [repository-pattern.md](repository-pattern.md)) |
 | `Migrations/` | EF Core migration history (apply with `make migrate`) |
+
+### UserManagement.API.Tests
+
+xUnit test project for the API. Run from the repository root with `make test-api` or under `UserManagementAPI/` with `dotnet test`.
+
+| Area | Files | Purpose |
+|------|-------|---------|
+| Controller unit tests | `AuthControllerTests.cs`, `UsersControllerTests.cs` | HTTP status mapping with mocked services |
+| Service unit tests | `AuthServiceTests.cs`, `UsersServiceTests.cs` | Login and user CRUD / duplicate `loginName` logic |
+| Helpers | `JwtHelperTests.cs`, `NotWhiteSpaceAttributeTests.cs` | JWT claim shape and validation attribute behavior |
+| Integration tests | `ApiIntegrationTests.cs`, `ApiWebApplicationFactory.cs` | End-to-end HTTP against `Startup` with EF Core InMemory (auth, JWT guards, users CRUD) |
+| Documentation sync guards | `DevCredentialsSyncTests.cs`, `HealthLivenessSyncTests.cs` | Fail CI when dev login defaults or `GET /health` liveness strings drift between API code, `scripts/defaults.sh`, and docs — see [glossary.md](glossary.md) and [environment-variables.md](environment-variables.md) |
+
+When you change `AuthService` dev credentials or `HealthLiveness` constants, update the guarded files listed in those sync tests (and run `make test-api` before opening a PR).
 
 ## Namespaces vs project names
 
