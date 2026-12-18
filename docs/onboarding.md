@@ -76,6 +76,8 @@ When your change affects runtime behavior, also run `make verify` (or `make veri
 
 Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.
 
+If you change dev login defaults, `GET /health` liveness strings, or `verify-stack.sh` steps, update every guarded file path — `make test-api` runs **documentation sync guards** that fail CI on drift. See [SECURITY.md — Documentation sync guards (CI)](../SECURITY.md#documentation-sync-guards-ci), [manual-testing.md — Documentation sync guards](manual-testing.md#documentation-sync-guards), and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
+
 In VS Code, **Terminal → Run Task… → ci** (or **test**, **lint-frontend**, **verify**, **verify-api**) runs the same Makefile targets from [`.vscode/tasks.json`](../.vscode/tasks.json). See [vscode-setup.md](vscode-setup.md).
 
 ## Related docs
