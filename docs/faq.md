@@ -102,7 +102,7 @@ docker compose version
 make check-deps
 ```
 
-See [scripts.md — check-deps.sh](scripts.md#check-deps) and [README — Prerequisites](../README.md#prerequisites).
+See [scripts.md — check-deps.sh](scripts.md#check-depssh) and [README — Prerequisites](../README.md#prerequisites).
 
 ### Why does `make migrate` fail with a connection error right after `docker compose up`?
 

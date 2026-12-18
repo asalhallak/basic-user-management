@@ -12,6 +12,8 @@ Also reports whether the optional dotnet-ef global tool is installed.
 
 Exit code 0 when all required tools are present; 1 otherwise.
 
+Also available as: make check-deps
+
 See README.md#prerequisites and docs/README.md for setup guidance.
 EOF
 }
