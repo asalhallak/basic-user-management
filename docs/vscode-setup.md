@@ -72,6 +72,8 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 
 Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell. For database resets and log tailing, use **db-reset** or **db-logs** from the same menu (see [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state)).
 
+When you add or rename a task in [`.vscode/tasks.json`](../.vscode/tasks.json), add a matching row to the table above. `VsCodeTasksSyncTests` in `make test-api` fails CI when a `label` is missing from this file (see [glossary.md — VS Code tasks](glossary.md#local-development)).
+
 ## Test endpoints with REST Client
 
 1. Start the API (`make run-api`, the **run-api** task, or **Launch API** debug configuration).

@@ -68,6 +68,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
 | **`make lint-frontend`** | Run TSLint via `scripts/npm-front-end.sh run lint` (not part of CI; sets `NODE_OPTIONS` on Node 17+ like other Makefile Angular targets). |
+| **`make clean`** | Delete .NET `bin`/`obj` folders and `front-end/dist`. Use before `make ci` when you want a compile from scratch. Same as the **clean** VS Code task. See [vscode-setup.md](vscode-setup.md). |
 | **`make verify`** | Full runtime smoke test via `scripts/verify-stack.sh` (37 ordered checks): database up, API liveness (`GET /health`), JWT guard on list/get-by-id and mutating `/users` routes, login validation, authenticated `GET /users`, `GET /users/99999` → `404` for a missing id, and Angular dev server reachability (skipped when `SKIP_FRONTEND=1`). Fails on the first check that does not pass. Step list: [scripts.md — verify-stack.sh](scripts.md#verify-stacksh). |
 | **`make verify-api`** | Same as `make verify` with `SKIP_FRONTEND=1` — skips the Angular dev server probe. Use when you are changing API, auth, or scripts only and are not running `make run-frontend`. Equivalent to `SKIP_FRONTEND=1 make verify`. See [faq.md](faq.md#when-should-i-use-make-verify-api-instead-of-make-verify). |
 | **`make status`** | Informational report of what appears to be running (`scripts/status.sh`). HTTP probes use `curl --connect-timeout 2 --max-time 10`, so unreachable API or front-end URLs may take up to about 10 seconds each. Never fails (exit `0`). See [faq.md](faq.md#why-can-make-status-take-several-seconds-when-a-service-is-stopped). |
@@ -76,6 +77,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`make token`** | Runs `scripts/get-token.sh`: `GET /health` liveness check, then `POST /api/v1/auth/login` to print a JWT to stdout. |
 | **SA password** | SQL Server system administrator password in `docker-compose.yml`. Must match the API connection string. |
 | **Host port 1434** | SQL Server port on your machine (mapped from container port 1433). |
+| **VS Code tasks** | Makefile-backed commands in [`.vscode/tasks.json`](../.vscode/tasks.json), listed in [vscode-setup.md](vscode-setup.md). Adding or renaming a task label requires updating the task table there; `VsCodeTasksSyncTests` fails CI on drift. |
 
 ## Related docs
 

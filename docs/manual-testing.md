@@ -50,8 +50,9 @@ For faster iterative builds during development, `make build` is fine; run `make 
 | `DevCredentialsSyncTests` | `AuthService.DevUserName` / `DevPassword` vs `scripts/defaults.sh`, README and docs that repeat the dev login pair |
 | `HealthLivenessSyncTests` | `HealthLiveness` response bodies and `Content-Type` vs `scripts/defaults.sh` and related doc tables |
 | `VerifyStackSyncTests` | Step count and descriptions in `scripts/verify-stack.sh` vs README, FAQ, and scripts reference |
+| `VsCodeTasksSyncTests` | Every `label` in `.vscode/tasks.json` vs the task table in `docs/vscode-setup.md` (and glossary sync note) |
 
-When you change credentials, health liveness constants, or smoke-script behavior, update every path listed in the failing test output and in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests). Troubleshooting: [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards).
+When you change credentials, health liveness constants, smoke-script behavior, or VS Code tasks, update every path listed in the failing test output and in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests). Troubleshooting: [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards).
 
 ## 2. Runtime smoke tests
 
@@ -134,7 +135,7 @@ Inspect schema or data with sqlcmd examples in [database.md](database.md).
 
 | Failure | First step |
 |---------|------------|
-| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, or `VerifyStackSyncTests` | Align API code, scripts, and every doc path cited in the test failure; see [Documentation sync guards](#documentation-sync-guards) and [ci-and-builds.md](ci-and-builds.md#documentation-sync-guards) |
+| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, or `VsCodeTasksSyncTests` | Align API code, scripts, tasks, and every doc path cited in the test failure; see [Documentation sync guards](#documentation-sync-guards) and [ci-and-builds.md](ci-and-builds.md#documentation-sync-guards) |
 | `make ci` — OpenSSL / Webpack error | Use Node.js 16 (`.nvmrc`); see [ci-and-builds.md](ci-and-builds.md) |
 | `make migrate` — connection refused or timed out | Ensure `make db-up` ran; `make migrate` polls until the container is **healthy** (see `scripts/wait-for-db.sh`). If it fails, `make db-logs`, wait, and retry |
 | `make verify` — front end check fails | Confirm `make run-frontend` is running, or use `make verify-api` |

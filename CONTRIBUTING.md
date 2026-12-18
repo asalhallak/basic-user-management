@@ -67,7 +67,7 @@ make clean          # Remove .NET bin/obj and front-end dist (before a fresh bui
 
 CI runs `make ci` on every push and pull request to `main` (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)). For what CI covers (and does not), how it differs from `make build` and `make verify`, and common failure fixes, see [`docs/ci-and-builds.md`](docs/ci-and-builds.md).
 
-`dotnet test` (via `make test-api` / `make ci`) also runs **documentation sync guards** — xUnit tests that fail when dev login defaults, `GET /health` liveness strings, or `verify-stack.sh` step counts drift between API code, shell scripts, and docs. If you change `AuthService` credentials, `HealthLiveness`, smoke scripts, or related README tables, update every guarded path listed in [`docs/solution-structure.md — UserManagement.API.Tests`](docs/solution-structure.md#usermanagementapitests) and see [`docs/ci-and-builds.md — Documentation sync guards`](docs/ci-and-builds.md#documentation-sync-guards) for troubleshooting.
+`dotnet test` (via `make test-api` / `make ci`) also runs **documentation sync guards** — xUnit tests that fail when dev login defaults, `GET /health` liveness strings, `verify-stack.sh` step counts, or VS Code task labels drift between API code, shell scripts, editor config, and docs. If you change `AuthService` credentials, `HealthLiveness`, smoke scripts, `.vscode/tasks.json`, or related README tables, update every guarded path listed in [`docs/solution-structure.md — UserManagement.API.Tests`](docs/solution-structure.md#usermanagementapitests) and see [`docs/ci-and-builds.md — Documentation sync guards`](docs/ci-and-builds.md#documentation-sync-guards) for troubleshooting.
 
 ## Making changes
 

@@ -106,7 +106,7 @@ xUnit test project for the API. Run from the repository root with `make test-api
 | Service unit tests | `AuthServiceTests.cs`, `UsersServiceTests.cs` | Login and user CRUD / duplicate `loginName` logic |
 | Helpers | `JwtHelperTests.cs`, `NotWhiteSpaceAttributeTests.cs` | JWT claim shape and validation attribute behavior |
 | Integration tests | `ApiIntegrationTests.cs`, `ApiWebApplicationFactory.cs` | End-to-end HTTP against `Startup` with EF Core InMemory (auth, JWT guards, users CRUD) |
-| Documentation sync guards | `DevCredentialsSyncTests.cs`, `HealthLivenessSyncTests.cs`, `VerifyStackSyncTests.cs` | Fail CI when dev login defaults, `GET /health` liveness strings (including shell-variable rows in [environment-variables.md](environment-variables.md#shell-script-variables)), or `verify-stack.sh` step counts drift between API code, shell scripts, and docs — see [glossary.md](glossary.md) and [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) |
+| Documentation sync guards | `DevCredentialsSyncTests.cs`, `HealthLivenessSyncTests.cs`, `VerifyStackSyncTests.cs`, `VsCodeTasksSyncTests.cs` | Fail CI when dev login defaults, `GET /health` liveness strings (including shell-variable rows in [environment-variables.md](environment-variables.md#shell-script-variables)), `verify-stack.sh` step counts, or VS Code task labels in [`.vscode/tasks.json`](../.vscode/tasks.json) drift between API code, shell scripts, editor config, and docs — see [glossary.md](glossary.md), [vscode-setup.md](vscode-setup.md), and [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) |
 
 When you change `AuthService` dev credentials or `HealthLiveness` constants, update the guarded files listed in those sync tests (and run `make test-api` before opening a PR).
 
