@@ -45,6 +45,18 @@ The sample login (`admin` / `123456789`) is defined in `AuthService.DevUserName`
 
 For production-style auth, replace hardcoded validation entirely—see [docs/improvement-ideas.md](docs/improvement-ideas.md) and [SECURITY.md — Known limitations](#known-limitations-by-design).
 
+## Documentation sync guards (CI)
+
+`dotnet test` runs xUnit **sync guards** that keep sample defaults consistent across the API, shell scripts, and docs. They are not security controls, but they prevent accidental commits that leave smoke checks, REST examples, or the README out of step with runtime behavior (which can hide misconfiguration during local testing).
+
+| Guard | Change that triggers it | What to update |
+|-------|-------------------------|----------------|
+| `DevCredentialsSyncTests` | `AuthService` dev username/password | Paths listed in [docs/solution-structure.md — UserManagement.API.Tests](docs/solution-structure.md#usermanagementapitests) (for example `scripts/defaults.sh`, README [default login](README.md#default-login), and related docs) |
+| `HealthLivenessSyncTests` | `HealthLiveness` response bodies or `Content-Type` | `scripts/defaults.sh` (`HEALTH_LIVENESS_*`), [docs/environment-variables.md](docs/environment-variables.md#shell-script-variables), [docs/glossary.md](docs/glossary.md), and health/smoke script behavior |
+| `VerifyStackSyncTests` | `verify-stack.sh` step count or descriptions | README, [docs/faq.md](docs/faq.md), [docs/scripts.md — verify-stack.sh](docs/scripts.md#verify-stacksh), and the script’s `--help` output |
+
+Run `make test-api` after any of these edits. For troubleshooting, see [docs/ci-and-builds.md — Documentation sync guards](docs/ci-and-builds.md#documentation-sync-guards).
+
 ## Dependency updates
 
 Front-end (`npm`) and back-end (`dotnet`) dependencies are updated through normal pull requests. Run `make ci` after upgrading packages to confirm builds still pass.
