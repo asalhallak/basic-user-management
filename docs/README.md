@@ -35,7 +35,7 @@ Supplementary guides and assets for local development. The main setup guide live
 | [api-users-crud.md](api-users-crud.md) | Per-endpoint Users CRUD walkthrough: controller, service, repository, and quirks |
 | [api-responses.md](api-responses.md) | Example JSON response bodies for every `/api/v1` endpoint |
 | [api-request-flow.md](api-request-flow.md) | HTTP middleware pipeline and layered flow from controller to SQL Server |
-| [ci-and-builds.md](ci-and-builds.md) | GitHub Actions CI scope, `make ci` vs `make build`, documentation sync guards, and common failures |
+| [ci-and-builds.md](ci-and-builds.md) | GitHub Actions CI scope, workflow concurrency (`cancel-in-progress` per ref), `make ci` vs `make build`, documentation sync guards, and common failures |
 | [manual-testing.md](manual-testing.md) | Pre-PR checklist: `make ci`, smoke tests, UI walkthrough, and API spot checks |
 | [faq.md](faq.md) | Short answers: auth vs users, status vs verify, CI vs smoke tests, and common pitfalls |
 | [glossary.md](glossary.md) | Definitions for JWT, loginName vs userName, layers, and local-dev commands |
