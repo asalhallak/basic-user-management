@@ -85,7 +85,7 @@ Documentation-only changes don't require `make verify`; `make ci` is still the m
 
 If you change dev login defaults, `GET /health` liveness strings, or `verify-stack.sh` steps, update every guarded file path — `make test-api` runs **documentation sync guards** that fail CI on drift. See [SECURITY.md — Documentation sync guards (CI)](../SECURITY.md#documentation-sync-guards-ci), [manual-testing.md — Documentation sync guards](manual-testing.md#documentation-sync-guards), [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards), and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
 
-In VS Code, **Terminal → Run Task… → ci** (or **test**, **lint-frontend**, **verify**, **verify-api**, **clean**, **db-logs**, **db-reset**) runs the same Makefile targets from [`.vscode/tasks.json`](../.vscode/tasks.json). See [vscode-setup.md](vscode-setup.md).
+In VS Code, **Terminal → Run Task… → ci** (or **test**, **lint-frontend**, **verify**, **verify-api**, **clean**, **db-down**, **db-logs**, **db-reset**) runs the same Makefile targets from [`.vscode/tasks.json`](../.vscode/tasks.json). See [vscode-setup.md](vscode-setup.md).
 
 ## When something is wrong
 
@@ -111,7 +111,7 @@ flowchart TD
 | `make verify` fails on front end | Confirm `make run-frontend` is running, or use `make verify-api` | [scripts.md](scripts.md) |
 | Login works in curl but not browser | Clear `localStorage` for `http://localhost:4200`; confirm `environment.apiUrl` | [front-end-auth.md](front-end-auth.md) |
 | `401` on `/users` | Re-login; token may have expired (7-day lifetime) | [faq.md](faq.md) |
-| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, or `VerifyStackSyncTests` | Align API code, scripts, and every doc path cited in the test failure | [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards) |
+| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, or `VsCodeTasksSyncTests` | Align API code, scripts, tasks, and every doc path cited in the test failure | [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards) |
 
 Full troubleshooting table: [README — Troubleshooting](../README.md#troubleshooting).
 
