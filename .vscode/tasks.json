@@ -52,6 +52,33 @@
       "problemMatcher": []
     },
     {
+      "label": "db-down",
+      "type": "shell",
+      "command": "make db-down",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "db-logs",
+      "type": "shell",
+      "command": "make db-logs",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "db-reset",
+      "type": "shell",
+      "command": "make db-reset",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "migrate",
       "type": "shell",
       "command": "make migrate",
@@ -167,6 +194,15 @@
       "label": "ci",
       "type": "shell",
       "command": "make ci",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "clean",
+      "type": "shell",
+      "command": "make clean",
       "options": {
         "cwd": "${workspaceFolder}"
       },
