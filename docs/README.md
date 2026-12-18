@@ -44,7 +44,7 @@ Supplementary guides and assets for local development. The main setup guide live
 | [scripts.md](scripts.md) | Shell scripts reference: when to use status vs verify, exit codes, and examples |
 | [api-errors.md](api-errors.md) | Error statuses, database constraint failures, and known API edge cases |
 | [api-examples.http](api-examples.http) | REST Client requests for every `/api/v1` endpoint (login, CRUD, and error cases) |
-| [rest-client-guide.md](rest-client-guide.md) | How to send requests with the REST Client extension and capture the JWT |
+| [rest-client-guide.md](rest-client-guide.md) | REST Client setup, `/health` liveness contract, JWT variables, and sync guards when editing `api-examples.http` |
 | [vscode-setup.md](vscode-setup.md) | VS Code debugging (F5), workspace tasks, extensions, and REST Client workflow |
 | [coding-standards.md](coding-standards.md) | EditorConfig, Git line endings, and formatting expectations for C# and Angular |
 | [technology-stack.md](technology-stack.md) | Pinned .NET, Angular, EF Core, Node.js, and Docker versions with upgrade notes |
