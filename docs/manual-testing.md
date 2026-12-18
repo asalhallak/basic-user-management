@@ -27,6 +27,7 @@ Copy this into your pull request description when you changed runtime behavior:
 - [ ] Manual UI walkthrough completed (when front-end or auth flow changed)
 - [ ] Accessibility spot checks completed (when templates, labels, or loading states changed — see [section 3.1](#31-accessibility-spot-checks-optional))
 - [ ] README, `docs/`, or CONTRIBUTING updated (when setup or workflow changed)
+- [ ] Guarded docs and scripts updated in sync (when dev login defaults, `GET /health` liveness strings, or `verify-stack.sh` steps changed — see [Documentation sync guards](#documentation-sync-guards))
 
 ## 1. Build verification
 
@@ -39,6 +40,18 @@ make ci
 This matches [GitHub Actions CI](../.github/workflows/ci.yml): `dotnet restore`, `dotnet build`, `dotnet test`, then `npm ci`, production Angular build, and headless `npm test`. No database or dev servers required.
 
 For faster iterative builds during development, `make build` is fine; run `make ci` before opening the PR.
+
+### Documentation sync guards
+
+`make ci` and `make test-api` run xUnit tests that fail when documentation, shell scripts, and API constants drift apart:
+
+| Test | Guards |
+|------|--------|
+| `DevCredentialsSyncTests` | `AuthService.DevUserName` / `DevPassword` vs `scripts/defaults.sh`, README and docs that repeat the dev login pair |
+| `HealthLivenessSyncTests` | `HealthLiveness` response bodies and `Content-Type` vs `scripts/defaults.sh` and related doc tables |
+| `VerifyStackSyncTests` | Step count and descriptions in `scripts/verify-stack.sh` vs README, FAQ, and scripts reference |
+
+When you change credentials, health liveness constants, or smoke-script behavior, update every path listed in the failing test output and in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests). Troubleshooting: [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards).
 
 ## 2. Runtime smoke tests
 
@@ -121,6 +134,7 @@ Inspect schema or data with sqlcmd examples in [database.md](database.md).
 
 | Failure | First step |
 |---------|------------|
+| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, or `VerifyStackSyncTests` | Align API code, scripts, and every doc path cited in the test failure; see [Documentation sync guards](#documentation-sync-guards) and [ci-and-builds.md](ci-and-builds.md#documentation-sync-guards) |
 | `make ci` — OpenSSL / Webpack error | Use Node.js 16 (`.nvmrc`); see [ci-and-builds.md](ci-and-builds.md) |
 | `make migrate` — connection refused or timed out | Ensure `make db-up` ran; `make migrate` polls until the container is **healthy** (see `scripts/wait-for-db.sh`). If it fails, `make db-logs`, wait, and retry |
 | `make verify` — front end check fails | Confirm `make run-frontend` is running, or use `make verify-api` |
@@ -132,7 +146,8 @@ Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting)
 
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — pull request workflow
 - [quick-start.md](quick-start.md) — install, run, and everyday commands
-- [ci-and-builds.md](ci-and-builds.md) — what CI runs vs local smoke checks
+- [ci-and-builds.md](ci-and-builds.md) — what CI runs vs local smoke checks (including documentation sync guards)
+- [solution-structure.md](solution-structure.md) — API test project layout and guarded file list
 - [scripts.md](scripts.md) — shell scripts reference and when to use status vs verify
 - [front-end-users.md](front-end-users.md) — Users module list/editor UI walkthrough reference
 - [front-end-shell.md](front-end-shell.md) — navbar and home link accessibility patterns
