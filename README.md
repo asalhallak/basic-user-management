@@ -495,7 +495,7 @@ Additional guides live under [`docs/`](docs/README.md):
 | [docs/api-users-crud.md](docs/api-users-crud.md) | Per-endpoint Users CRUD walkthrough: controller, service, repository, and quirks |
 | [docs/api-responses.md](docs/api-responses.md) | Example JSON response bodies for each API endpoint |
 | [docs/api-request-flow.md](docs/api-request-flow.md) | HTTP middleware pipeline and layered request flow (controller → SQL) |
-| [docs/ci-and-builds.md](docs/ci-and-builds.md) | GitHub Actions CI scope, `make ci` vs local builds, and common failures |
+| [docs/ci-and-builds.md](docs/ci-and-builds.md) | GitHub Actions CI scope, `make ci` vs local builds, documentation sync guards, and common failures |
 | [docs/manual-testing.md](docs/manual-testing.md) | Pre-PR checklist: builds, smoke tests, UI walkthrough, and API spot checks |
 | [docs/faq.md](docs/faq.md) | Short answers to common setup, auth, and API behavior questions |
 | [docs/glossary.md](docs/glossary.md) | Glossary of project terms (JWT, layers, loginName vs userName, Makefile targets) |
