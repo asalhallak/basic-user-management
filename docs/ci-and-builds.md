@@ -15,6 +15,10 @@ On every push and pull request to `main`, [`.github/workflows/ci.yml`](../.githu
 
 The workflow uses **.NET SDK 3.1.x** and **Node.js 16** (matching [`.nvmrc`](../.nvmrc)).
 
+### Workflow concurrency
+
+CI uses a single concurrency group per ref (`${{ github.workflow }}-${{ github.ref }}` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) with `cancel-in-progress: true`. When you push new commits to an open pull request (or to `main`), any still-running build for that ref is cancelled so only the latest commit is verified. This avoids queueing redundant runs during rapid iteration; a cancelled run is not a test failure.
+
 ### Documentation sync guards
 
 `dotnet test` also runs xUnit guards that fail CI when dev login defaults, `GET /health` liveness strings, `verify-stack.sh` step counts, or VS Code task labels drift between API code, shell scripts, editor config, and docs. If you only change README credentials tables, `scripts/defaults.sh`, `HealthLiveness`, smoke-script steps, or [`.vscode/tasks.json`](../.vscode/tasks.json), run `make test-api` and update every guarded file listed in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
