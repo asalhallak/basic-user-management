@@ -76,4 +76,4 @@ For per-script behavior, Makefile equivalents, and when to use `status` vs `veri
 ## Related project docs
 
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — workflow, builds, and pull request expectations
-- [SECURITY.md](../SECURITY.md) — reporting vulnerabilities and known sample-app limitations
+- [SECURITY.md](../SECURITY.md) — reporting vulnerabilities, known sample-app limitations, and CI documentation sync guards when changing dev defaults or smoke scripts
