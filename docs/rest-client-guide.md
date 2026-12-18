@@ -12,7 +12,7 @@ Step-by-step instructions for exercising the API with [`api-examples.http`](api-
 ## Send your first request
 
 1. Open [`api-examples.http`](api-examples.http) in the editor.
-2. (Optional) Send **Health** above the login block — expect `200` with a `Healthy` body when `make run-api` is active.
+2. (Optional) Send **Health** above the login block when `make run-api` is active — expect HTTP `200`, `Content-Type: text/plain`, and a body exactly `Healthy` (same contract as `make health` and [api-responses.md — Health (liveness)](api-responses.md#health-liveness)). A `503` with body `Unhealthy` means a registered health check failed.
 3. Click **Send Request** above the `### Log in` block (or use the shortcut shown in the editor gutter).
 4. Confirm the response is `HTTP/1.1 200` with a JSON body containing `userName` and `token`.
 
@@ -90,9 +90,22 @@ The file also includes negative tests at the bottom:
 | Connection refused | Start the API with `make run-api` |
 | `401` on protected routes after login | Re-send **Log in** to refresh `@token` |
 | `Send Request` link missing | Install the REST Client extension and reload the editor |
-| Wrong host or port | Update `@baseUrl` to match your running API |
+| Wrong host or port | Update `@apiOrigin` / `@baseUrl` to match your running API |
+| Health returns `200` but body is not `Healthy` | Compare the response to [api-responses.md — Health (liveness)](api-responses.md#health-liveness); local smoke scripts require the exact plain-text contract |
+| Health returns `503` with `Unhealthy` | The host is up but a registered health check failed — see [faq.md](faq.md) and [README — Troubleshooting](../README.md#troubleshooting) |
 
 For stack-wide checks, run `make status` (quick report) or `make verify-api` (automated smoke tests).
+
+## Editing `api-examples.http`
+
+Keep file variables aligned with the running API and shell scripts:
+
+| What you change | Also update |
+|-----------------|-------------|
+| `@userName` / `@password` at the top of the file | `AuthService` dev credentials, `scripts/defaults.sh` `AUTH_*` values, and every doc path listed in `DevCredentialsSyncTests` |
+| Comments or examples that describe `GET /health` | `HealthLiveness` in `UserManagement.API/Helpers/HealthLiveness.cs`, `scripts/defaults.sh` `HEALTH_LIVENESS_*` variables, and paths guarded by `HealthLivenessSyncTests` |
+
+Run `make test-api` (or `make ci`) before opening a PR — sync guard failures print the files that drifted. Overview: [manual-testing.md — Documentation sync guards](manual-testing.md#documentation-sync-guards) and [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards).
 
 ## Related docs
 
