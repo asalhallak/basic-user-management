@@ -54,6 +54,9 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `install` | `make install` | `npm install`, `dotnet restore`, and ensure `dotnet-ef` is installed (run once per clone or after dependency changes) |
 | `setup` | `make setup` | Start SQL Server and apply migrations |
 | `db-up` | `make db-up` | Start the SQL Server container only (no migrations) |
+| `db-down` | `make db-down` | Stop the SQL Server container (`docker compose down`) |
+| `db-logs` | `make db-logs` | Follow SQL Server container logs until you cancel the task (migration troubleshooting) |
+| `db-reset` | `make db-reset` | Remove the database volume and run `make setup` (wipe data) |
 | `migrate` | `make migrate` | Wait for SQL Server health, then apply EF Core migrations |
 | `run-api` | `make run-api` | Background task; API listens on port 5000 |
 | `run-frontend` | `make run-frontend` | Background task; Angular dev server on port 4200 |
@@ -65,8 +68,9 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
 | `test` | `make test` | Run API and front-end unit tests (`test-api` then `test-frontend`; no database required) |
 | `ci` | `make ci` | Same build and test steps as GitHub Actions CI (no database required; recommended before opening a PR) |
+| `clean` | `make clean` | Delete .NET `bin`/`obj` and `front-end/dist` (use before `ci` for a clean compile) |
 
-Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell.
+Start `run-api` and `run-frontend` in separate task terminals when you prefer tasks over `make` in a shell. For database resets and log tailing, use **db-reset** or **db-logs** from the same menu (see [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state)).
 
 ## Test endpoints with REST Client
 
