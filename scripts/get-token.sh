@@ -21,6 +21,8 @@ so unreachable hosts fail before POST /api/v1/auth/login.
 
 Exit code 0 with JWT on stdout; 1 if liveness fails, the API is unreachable,
 login fails, or the response does not contain a token.
+
+Also available as: make token
 EOF
 }
 
