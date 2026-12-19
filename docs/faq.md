@@ -73,6 +73,19 @@ Use **`make db-reset`** when you need a **fresh SQL Server database** on the sam
 
 Stop the API (and any open DB clients) before resetting so nothing holds connections to the old volume. Details: [database.md — Reset the database](database.md#reset-the-database), [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), and [glossary.md](glossary.md).
 
+### What is the difference between `make setup`, `make db-up`, and `make migrate`?
+
+These three targets overlap but serve different steps. **`make setup`** is the usual first-time bootstrap: it runs **`make db-up`** (start the SQL Server container) then **`make migrate`** (wait for the database, then apply EF Core migrations). Neither `db-up` nor `migrate` removes existing data in the Docker volume.
+
+| Goal | Command |
+|------|---------|
+| First clone or you need both container and schema | `make setup` |
+| Container was stopped but the volume should stay | `make db-up` only |
+| You pulled new migrations and the container is already running | `make migrate` only |
+| You need an empty database | `make db-reset` (wipes the volume, then `make setup`) |
+
+`make migrate` does not start Docker — if the `db` service is down, run `make db-up` or `make setup` first. VS Code: **setup**, **db-up**, or run migrations via **setup** after **db-up**. See [database.md](database.md), [quick-start.md](quick-start.md), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:

@@ -28,7 +28,7 @@ make status     # confirm the db container is running
 
 `docker-compose.yml` defines a **health check** that runs `sqlcmd` inside the container (same tooling as [Inspect data with sqlcmd](#inspect-data-with-sqlcmd)). `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core applies migrations only after the container is **healthy** (or running without a health check). The Makefile then runs `dotnet ef database update` with up to **three** attempts, sleeping **5 seconds** between failures when SQL Server accepts the health probe but the first EF connection still fails.
 
-First-time setup applies migrations automatically:
+First-time setup applies migrations automatically (`make db-up` then `make migrate`). When the container is already running after `git pull`, `make migrate` alone is enough — see [faq.md — setup vs db-up vs migrate](faq.md#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate).
 
 ```bash
 make setup      # db-up + migrate
