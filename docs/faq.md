@@ -60,6 +60,19 @@ Run **`make install`** once after cloning the repository, on a new machine, or w
 
 VS Code: **Terminal → Run Task… → install** or **install-ef**. See [quick-start.md](quick-start.md), [glossary.md](glossary.md), and [vscode-setup.md](vscode-setup.md).
 
+### When should I run `make db-reset`?
+
+Use **`make db-reset`** when you need a **fresh SQL Server database** on the same machine — it deletes the Docker volume, then runs `make setup` (`db-up` + `make migrate`). All `Users` and `Address` rows are gone afterward; the dev login (`admin` / `123456789`) is unchanged because it is hardcoded in `AuthService`, not stored in the database.
+
+| Situation | Prefer |
+|-----------|--------|
+| Corrupt or experimental schema/data you want to discard | `make db-reset` |
+| Migrations failed partway and you want a clean volume | `make db-reset` (or `make db-logs` first to read SQL Server startup errors) |
+| Normal schema update after `git pull` | `make migrate` only — keeps existing user rows |
+| Container stopped but data should stay | `make db-up` — does not remove the volume |
+
+Stop the API (and any open DB clients) before resetting so nothing holds connections to the old volume. Details: [database.md — Reset the database](database.md#reset-the-database), [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
