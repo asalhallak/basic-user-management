@@ -16,6 +16,12 @@ Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](.
 
 Details: [ci-and-builds.md](ci-and-builds.md) and [scripts.md — npm-front-end.sh](scripts.md#npm-front-endsh).
 
+### Why did GitHub Actions cancel my CI run?
+
+The workflow uses **cancel-in-progress** concurrency: when you push new commits to an open pull request (or to `main`) while a build for that ref is still running, GitHub cancels the older run and starts a fresh one for the latest commit. That avoids queueing redundant builds during rapid iteration.
+
+A run with status **cancelled** is normal in that situation — it is not a test failure. Wait for the newest run to finish, or open the latest workflow run on the PR checks tab. Details: [ci-and-builds.md — Workflow concurrency](ci-and-builds.md#workflow-concurrency).
+
 ### Why does `make check-deps` print warnings but still exit 0?
 
 `check-deps` **fails** (exit `1`) only when a required tool is missing: Docker with the Compose V2 plugin, .NET SDK, Node.js, npm, or curl. It **warns** (exit `0`) when optional tooling is missing or when versions are misaligned with this repo:

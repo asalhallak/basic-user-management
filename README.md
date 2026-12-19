@@ -755,9 +755,7 @@ GitHub Actions runs on every push and pull request to `main`:
 |-----|------------------|
 | `build` | `dotnet build` and `dotnet test` for the API solution, `npm run build` and headless Karma unit tests for the Angular app |
 
-Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml). The front-end job uses Node.js 16 to stay compatible with Angular 11 (newer Node versions may require `NODE_OPTIONS=--openssl-legacy-provider` for local builds).
-
-CI uses one concurrency group per branch or pull request (`cancel-in-progress: true`), so pushing again cancels an in-flight run for the same ref and only the latest commit is verified. A **cancelled** workflow is not a test failure. See [docs/ci-and-builds.md — Workflow concurrency](docs/ci-and-builds.md#workflow-concurrency).
+Workflow file: [`.github/workflows/ci.yml`](.github/workflows/ci.yml). CI uses one concurrency group per branch or pull request (`cancel-in-progress: true`), so pushing again cancels an in-flight run for the same ref and only the latest commit is verified. A **cancelled** workflow is not a test failure — see [docs/ci-and-builds.md — Workflow concurrency](docs/ci-and-builds.md#workflow-concurrency) and [docs/faq.md — cancelled CI runs](docs/faq.md#why-did-github-actions-cancel-my-ci-run). The front-end job uses Node.js 16 to stay compatible with Angular 11 (newer Node versions may require `NODE_OPTIONS=--openssl-legacy-provider` for local builds).
 
 Run the same steps locally before opening a pull request:
 
