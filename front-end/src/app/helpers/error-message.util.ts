@@ -3,6 +3,9 @@ import { HttpErrorResponse } from '@angular/common/http';
 /**
  * Map ASP.NET Core error bodies to a user-facing string for toast display.
  * Handles plain text, `{ message }`, validation `{ errors }`, `{ detail }`, and `{ title }` shapes.
+ *
+ * @param err Failed HTTP response from Angular `HttpClient` (typically from `ErrorInterceptor`).
+ * @returns A non-empty message suitable for `AlertService` toasts; falls back to `statusText` or `"Unknown error"`.
  */
 export function extractHttpErrorMessage(err: HttpErrorResponse): string {
     const body = err.error;
