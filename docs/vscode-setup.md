@@ -50,6 +50,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | Task | Equivalent | Notes |
 |------|------------|-------|
 | `build-api` | `make build-api` | Default build task (Ctrl+Shift+B / Cmd+Shift+B) |
+| `build-frontend` | `make build-frontend` | Production Angular build (`ng build` via `scripts/npm-front-end.sh`; sets `NODE_OPTIONS` on Node 17+) |
 | `check-deps` | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl (warnings only for version drift; missing tools fail the task) |
 | `help` | `make help` | List every Makefile target and short description in the task terminal (same as `make help` from the shell) |
 | `install` | `make install` | `npm install`, `dotnet restore`, and ensure `dotnet-ef` is installed (run once per clone or after dependency changes) |
@@ -68,6 +69,8 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 | `verify` | `make verify` | Full stack smoke test via `verify-stack.sh` (requires Docker, a running API, and the Angular dev server on port 4200) |
 | `token` | `make token` | `GET /health`, then print a JWT to the task terminal (API must be running; same as `scripts/get-token.sh`) |
 | `lint-frontend` | `make lint-frontend` | TSLint on the Angular app (not part of CI; run before PRs that touch `front-end/`) |
+| `test-api` | `make test-api` | .NET unit and integration tests only (includes documentation sync guards; no database required) |
+| `test-frontend` | `make test-frontend` | Headless Karma unit tests for the Angular app (matches CI; no database required) |
 | `test` | `make test` | Run API and front-end unit tests (`test-api` then `test-frontend`; no database required) |
 | `ci` | `make ci` | Same build and test steps as GitHub Actions CI (no database required; recommended before opening a PR) |
 | `clean` | `make clean` | Delete .NET `bin`/`obj` and `front-end/dist` (use before `ci` for a clean compile) |
