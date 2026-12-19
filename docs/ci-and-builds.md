@@ -9,7 +9,7 @@ On every push and pull request to `main`, [`.github/workflows/ci.yml`](../.githu
 | Step | Command | Purpose |
 |------|---------|---------|
 | Build API | `dotnet restore` + `dotnet build --no-restore` | Compile the .NET solution |
-| Test API | `dotnet test --no-build` | xUnit: controllers, services, `JwtHelper`, `NotWhiteSpaceAttribute`, HTTP integration tests with in-memory EF Core, plus documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`) |
+| Test API | `dotnet test --no-build` | xUnit: controllers, services, `JwtHelper`, `NotWhiteSpaceAttribute`, HTTP integration tests with in-memory EF Core, plus documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, `MakefileSyncTests`) |
 | Build front end | `npm ci` + `npm run build` | Production Angular build |
 | Test front end | `npm test -- --watch=false --browsers=ChromeHeadless` | Run Karma/Jasmine unit tests (`extractHttpErrorMessage`, `JwtInterceptor`, `ErrorInterceptor`, `AuthGuard`, `AppComponent`, auth and users `LayoutComponent`, `HomeComponent`, `LoginComponent`, `RegisterComponent`, `AddEditComponent`, `ListComponent`, `AlertComponent`, `AlertService`, `AccountService.isLoggedIn`, `AccountService.login`, `AccountService.logout`, `AccountService.register`, `AccountService.update`, `AccountService.getById`, `AccountService.getAll`, and `AccountService.delete`) |
 
@@ -21,7 +21,7 @@ CI uses a single concurrency group per ref (`${{ github.workflow }}-${{ github.r
 
 ### Documentation sync guards
 
-`dotnet test` also runs xUnit guards that fail CI when dev login defaults, `GET /health` liveness strings, `verify-stack.sh` step counts, or VS Code task labels drift between API code, shell scripts, editor config, and docs. If you only change README credentials tables, `scripts/defaults.sh`, `HealthLiveness`, smoke-script steps, or [`.vscode/tasks.json`](../.vscode/tasks.json), run `make test-api` and update every guarded file listed in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
+`dotnet test` also runs xUnit guards that fail CI when dev login defaults, `GET /health` liveness strings, `verify-stack.sh` step counts, VS Code task labels, or Makefile targets drift between API code, shell scripts, editor config, and docs. If you only change README credentials or Makefile shortcut tables, `scripts/defaults.sh`, `HealthLiveness`, smoke-script steps, or [`.vscode/tasks.json`](../.vscode/tasks.json), run `make test-api` and update every guarded file listed in [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests).
 
 ### GitHub Actions runner image
 
@@ -100,7 +100,7 @@ If CI passes locally with `make ci` but `make build` fails, run `npm ci` in `fro
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
 | `dotnet build` errors | API compile or package issues | Run `make build-api` locally and fix reported errors |
-| `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, or `VsCodeTasksSyncTests` fails | Doc, script, or task text out of sync with `AuthService`, `HealthLiveness`, `verify-stack.sh`, or `.vscode/tasks.json` | Update all guarded paths cited in the test failure and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests) |
+| `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, or `MakefileSyncTests` fails | Doc, script, task, or Makefile text out of sync with `AuthService`, `HealthLiveness`, `verify-stack.sh`, `.vscode/tasks.json`, or the README Makefile shortcuts table | Update all guarded paths cited in the test failure and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests) |
 | `dotnet test` fails with `libssl.so.1.1` / OpenSSL errors on Ubuntu 22.04+ | .NET Core 3.1 test host needs libssl1.1 | Install libssl1.1 as in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), or run tests on a machine with the library available |
 | `npm ci` fails | `package-lock.json` out of sync with `package.json` | Run `npm install` in `front-end/` and commit the updated lockfile |
 | `npm run build` fails with OpenSSL / `ERR_OSSL_EVP_UNSUPPORTED` | Node.js 17+ locally | Use Node 16 (`nvm use`), or `make build-frontend` / `make ci` (they call [`npm-front-end.sh`](../scripts/npm-front-end.sh)), or `NODE_OPTIONS=--openssl-legacy-provider npm run build` in `front-end/` |

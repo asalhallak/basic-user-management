@@ -111,7 +111,7 @@ flowchart TD
 | `make verify` fails on front end | Confirm `make run-frontend` is running, or use `make verify-api` | [scripts.md](scripts.md) |
 | Login works in curl but not browser | Clear `localStorage` for `http://localhost:4200`; confirm `environment.apiUrl` | [front-end-auth.md](front-end-auth.md) |
 | `401` on `/users` | Re-login; token may have expired (7-day lifetime) | [faq.md](faq.md) |
-| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, or `VsCodeTasksSyncTests` | Align API code, scripts, tasks, and every doc path cited in the test failure | [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards) |
+| `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, or `MakefileSyncTests` | Align API code, scripts, tasks, Makefile, and every doc path cited in the test failure | [ci-and-builds.md — Documentation sync guards](ci-and-builds.md#documentation-sync-guards) |
 
 Full troubleshooting table: [README — Troubleshooting](../README.md#troubleshooting).
 

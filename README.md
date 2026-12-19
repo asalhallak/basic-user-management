@@ -733,7 +733,7 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 
 | Command | Location | Status |
 |---------|----------|--------|
-| `dotnet test` | `UserManagementAPI/` | xUnit; includes `AuthController.Login`, `UsersController` CRUD/not-found/conflict mapping, `AuthService.Login`, `JwtHelper.GenerateToken`, `NotWhiteSpaceAttribute`, `UsersService` CRUD/duplicate-login tests, HTTP integration tests (`ApiIntegrationTests`), and documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`) |
+| `dotnet test` | `UserManagementAPI/` | xUnit; includes `AuthController.Login`, `UsersController` CRUD/not-found/conflict mapping, `AuthService.Login`, `JwtHelper.GenerateToken`, `NotWhiteSpaceAttribute`, `UsersService` CRUD/duplicate-login tests, HTTP integration tests (`ApiIntegrationTests`), and documentation sync guards (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, `MakefileSyncTests`) |
 | `make test-api` | repository root | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) |
 | `make test-frontend` | repository root | Same headless Karma run as CI |
 | `make test` | repository root | Runs `test-api` then `test-frontend` (run after `make build`) |
@@ -744,7 +744,7 @@ Automated coverage is limited but growing: CI and `make ci` run headless Karma/J
 
 **Smoke testing:** Use `./scripts/verify-stack.sh` or the [Verify the stack](#verify-the-stack) checklist after starting Docker, the API, and the front end.
 
-**Documentation sync guards:** `make test-api` also runs xUnit tests that fail CI when dev login defaults (`DevCredentialsSyncTests`), `GET /health` liveness strings (`HealthLivenessSyncTests`), `verify-stack.sh` step counts (`VerifyStackSyncTests`), or VS Code task labels (`VsCodeTasksSyncTests`) drift between API code, shell scripts, editor config, and docs. Update the guarded files listed in [docs/solution-structure.md](docs/solution-structure.md#usermanagementapitests) when you change `AuthService` credentials, `HealthLiveness` constants, smoke scripts, or `.vscode/tasks.json`.
+**Documentation sync guards:** `make test-api` also runs xUnit tests that fail CI when dev login defaults (`DevCredentialsSyncTests`), `GET /health` liveness strings (`HealthLivenessSyncTests`), `verify-stack.sh` step counts (`VerifyStackSyncTests`), VS Code task labels (`VsCodeTasksSyncTests`), or Makefile targets (`MakefileSyncTests`) drift between API code, shell scripts, editor config, and docs. Update the guarded files listed in [docs/solution-structure.md](docs/solution-structure.md#usermanagementapitests) when you change `AuthService` credentials, `HealthLiveness` constants, smoke scripts, `.vscode/tasks.json`, or the README [Makefile shortcuts](#makefile-shortcuts) table.
 
 **What to add next:** Core API controllers, services, integration tests, and Angular helpers/components listed above already have unit or integration specs under `UserManagementAPI/UserManagement.API.Tests/` and `front-end/src/app/**/*.spec.ts`. For suggested follow-up work (for example E2E smoke flows), see the **Testing** section in [docs/improvement-ideas.md](docs/improvement-ideas.md).
 
