@@ -85,7 +85,7 @@ The solution follows a classic layered layout:
 
 ## Prerequisites
 
-- [.NET SDK 3.1+](https://dotnet.microsoft.com/download)
+- [.NET SDK 3.1+](https://dotnet.microsoft.com/download) (the solution pins **3.1.x** via [`UserManagementAPI/global.json`](UserManagementAPI/global.json); install any 3.1 SDK ≥ 3.1.100 or let `rollForward` pick the latest 3.1 patch you have installed)
 - [Node.js 16](https://nodejs.org/) and npm (see `.nvmrc`; Node 17+ may require `NODE_OPTIONS=--openssl-legacy-provider` — see [Troubleshooting](#troubleshooting))
 - [Docker](https://www.docker.com/) with the Compose V2 plugin (`docker compose`; used by `make db-up` and the smoke scripts)
 - [curl](https://curl.se/) (for smoke checks and API examples)
@@ -712,6 +712,7 @@ curl -s -X DELETE http://localhost:5000/api/v1/users/{id} \
 │       ├── users/              # User list & editor
 │       └── services/           # API client & alerts
 └── UserManagementAPI/
+    ├── global.json                   # Pins .NET SDK 3.1.x for local builds (see docs/technology-stack.md)
     ├── UserManagement.API/           # Web API entry point
     ├── UserManagement.API.Tests/     # xUnit tests (AuthController, UsersController, AuthService, JwtHelper, UsersService, ApiIntegrationTests)
     ├── UserManagement.Domain/        # Entities & interfaces
