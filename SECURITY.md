@@ -55,6 +55,7 @@ For production-style auth, replace hardcoded validation entirely—see [docs/imp
 | `HealthLivenessSyncTests` | `HealthLiveness` response bodies or `Content-Type` | `scripts/defaults.sh` (`HEALTH_LIVENESS_*`), [docs/environment-variables.md](docs/environment-variables.md#shell-script-variables), [docs/glossary.md](docs/glossary.md), and health/smoke script behavior |
 | `VerifyStackSyncTests` | `verify-stack.sh` step count or descriptions | README, [docs/faq.md](docs/faq.md), [docs/scripts.md — verify-stack.sh](docs/scripts.md#verify-stacksh), and the script’s `--help` output |
 | `VsCodeTasksSyncTests` | Task `label` added or renamed in `.vscode/tasks.json` | Task table in [docs/vscode-setup.md](docs/vscode-setup.md) and [docs/glossary.md — VS Code tasks](docs/glossary.md#local-development) |
+| `MakefileSyncTests` | `##`-documented target added or renamed in the root `Makefile` | Row in README [Makefile shortcuts](README.md#makefile-shortcuts) and [docs/glossary.md — Makefile shortcuts (README)](docs/glossary.md#local-development) |
 
 Run `make test-api` after any of these edits. For troubleshooting, see [docs/ci-and-builds.md — Documentation sync guards](docs/ci-and-builds.md#documentation-sync-guards).
 
