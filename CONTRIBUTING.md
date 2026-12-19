@@ -6,7 +6,7 @@ Formatting and line-ending rules are documented in [docs/coding-standards.md](do
 
 ## Before you start
 
-1. Read the [README](README.md) for architecture, prerequisites, and local setup. New contributors: follow [docs/onboarding.md](docs/onboarding.md) for setup, reading order, and first tasks (or the shorter [docs/quick-start.md](docs/quick-start.md) checklist).
+1. Read the [README](README.md) for architecture, prerequisites, and local setup. New contributors: follow [docs/onboarding.md](docs/onboarding.md) for setup, reading order, and first tasks (or the shorter [docs/quick-start.md](docs/quick-start.md) checklist). Automated and AI-assisted contributors should also read [AGENTS.md](AGENTS.md).
 2. Skimming [docs/code-map.md](docs/code-map.md) helps you find the right files when changing API, auth, or UI behavior.
 3. Verify your machine has the required tools:
 
