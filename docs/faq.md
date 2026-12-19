@@ -28,7 +28,7 @@ A run with status **cancelled** is normal in that situation — it is not a test
 
 | Warning | Meaning |
 |---------|---------|
-| `dotnet-ef` not installed | Run `make install-ef` before `make migrate` |
+| `dotnet-ef` not installed | Run `make install-ef` before `make migrate`, or **Terminal → Run Task… → install-ef** in VS Code |
 | .NET SDK below 3.1 | This solution targets ASP.NET Core 3.1 — install a 3.1+ SDK |
 | Node.js major version not 16 | Prefer Node 16; otherwise use `make build-frontend` / `make ci` (they call `npm-front-end.sh`) or set `NODE_OPTIONS=--openssl-legacy-provider` before raw `npm` in `front-end/` |
 

@@ -43,6 +43,15 @@
       "problemMatcher": []
     },
     {
+      "label": "install-ef",
+      "type": "shell",
+      "command": "make install-ef",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "setup",
       "type": "shell",
       "command": "make setup",
