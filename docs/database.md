@@ -92,6 +92,8 @@ make db-reset
 
 This runs `docker compose down -v`, then `make setup`. All user and address rows are deleted.
 
+When a reset is appropriate versus re-running `make migrate` on an existing volume, see [faq.md — When should I run `make db-reset`?](faq.md#when-should-i-run-make-db-reset).
+
 ## Common issues
 
 | Symptom | Likely cause | Fix |
@@ -106,6 +108,7 @@ Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting)
 
 ## Related docs
 
+- [faq.md](faq.md#when-should-i-run-make-db-reset) — when to run `make db-reset` vs `make migrate`
 - [code-map.md](code-map.md) — entity and repository file locations
 - [api-errors.md](api-errors.md) — duplicate `loginName` and constraint errors
 - [quick-start.md](quick-start.md) — first-time `make setup` workflow
