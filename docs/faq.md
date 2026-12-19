@@ -73,6 +73,31 @@ Use **`make db-reset`** when you need a **fresh SQL Server database** on the sam
 
 Stop the API (and any open DB clients) before resetting so nothing holds connections to the old volume. Details: [database.md — Reset the database](database.md#reset-the-database), [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), and [glossary.md](glossary.md).
 
+### When should I run `make clean`?
+
+**`make clean`** deletes .NET `bin`/`obj` folders and `front-end/dist`. It does **not** remove `front-end/node_modules`, Docker volumes, or the SQL Server database.
+
+| Situation | Prefer |
+|-----------|--------|
+| Strange compile or test errors after switching branches | `make clean` then `make build` or `make ci` |
+| You want a from-scratch compile matching a clean CI agent | `make clean && make ci` |
+| Normal day-to-day iteration | `make build` — no clean needed |
+| You need a fresh database | `make db-reset` — not `make clean` |
+
+VS Code: **Terminal → Run Task… → clean**. See [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
+
+### What is the difference between `make test`, `make test-api`, and `make test-frontend`?
+
+All three run unit tests **without** Docker, dev servers, or `npm ci`. Run **`make build`** (or the matching `build-api` / `build-frontend` target) first so binaries and `node_modules` exist.
+
+| Command | Scope | Typical use |
+|---------|-------|-------------|
+| `make test-api` | .NET xUnit only (includes documentation sync guards) | API, scripts, or docs changes |
+| `make test-frontend` | Angular Karma once (ChromeHeadless) | Front-end TypeScript or template changes |
+| `make test` | `test-api` then `test-frontend` | You touched both stacks and already built |
+
+For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
+
 ### What is the difference between `make setup`, `make db-up`, and `make migrate`?
 
 These three targets overlap but serve different steps. **`make setup`** is the usual first-time bootstrap: it runs **`make db-up`** (start the SQL Server container) then **`make migrate`** (wait for the database, then apply EF Core migrations). Neither `db-up` nor `migrate` removes existing data in the Docker volume.

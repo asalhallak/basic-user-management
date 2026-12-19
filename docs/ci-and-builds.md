@@ -64,11 +64,11 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Quick local build | `make build` | Uses existing `node_modules`; faster for iterative work |
 | API compile only | `make build-api` | .NET solution only |
 | Front-end production build | `make build-frontend` | Angular `dist/` output |
-| All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) |
+| All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) — see [faq.md](faq.md#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
 | API unit tests | `make test-api` | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) |
 | Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI |
 | Front-end lint | `make lint-frontend` | TSLint via `scripts/npm-front-end.sh run lint`; not run in CI—use before PRs that touch `front-end/` |
-| Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` |
+| Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` — see [faq.md](faq.md#when-should-i-run-make-clean) |
 | Full runtime smoke check | `make verify` | `verify-stack.sh` (37 checks through JWT, login, authenticated users, missing-id `404`; requires Docker, running API, and Angular dev server). Step list: [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) |
 | API-only smoke check | `make verify-api` | Same script with `SKIP_FRONTEND=1` (skips port `4200`). See [faq.md](faq.md#when-should-i-use-make-verify-api-instead-of-make-verify) |
 
