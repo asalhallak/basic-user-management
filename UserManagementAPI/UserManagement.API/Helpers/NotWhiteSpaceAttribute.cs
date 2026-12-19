@@ -15,6 +15,11 @@ namespace UserManagementAPI.Helpers
             ErrorMessage = "The {0} field cannot be empty or whitespace.";
         }
 
+        /// <inheritdoc />
+        /// <remarks>
+        /// Returns <see langword="true"/> for <see langword="null"/> so <see cref="RequiredAttribute"/> owns null checks.
+        /// Non-string values fail validation.
+        /// </remarks>
         public override bool IsValid(object value)
         {
             if (value == null)
