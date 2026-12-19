@@ -38,6 +38,15 @@ Treat warnings as setup hints, not blockers. See [scripts.md — check-deps.sh](
 
 Yes. `scripts/defaults.sh` strips trailing slashes from both variables before building paths such as `${API_URL}/health` or `${API_URL}/api/v1/users`, so `http://localhost:5000/` and `http://localhost:5000` behave the same in `make health`, `make token`, `make status`, and `verify-stack.sh`. The Angular app uses `apiUrl` in `environment.ts` separately — normalize that value yourself if you change it. See [environment-variables.md — Shell script variables](environment-variables.md#shell-script-variables).
 
+### What is the difference between `make build` and `make ci`?
+
+| Command | npm install | Tests | Matches GitHub Actions? |
+|---------|-------------|-------|-------------------------|
+| `make build` | Assumes `front-end/node_modules` already exists | No — compile only | No |
+| `make ci` | `npm ci` (strict lockfile) in `front-end/` | Yes — `dotnet test` and headless Karma | Yes |
+
+Use **`make build`** (or `make build-api` / `make build-frontend`) while iterating locally. Run **`make test`** after `make build` when you want unit tests without reinstalling npm packages. Run **`make ci`** before opening a pull request so your branch matches CI. Neither target starts Docker or dev servers — use `make verify` when you need a runtime smoke check. Details: [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences) and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
