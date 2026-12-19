@@ -66,7 +66,7 @@ Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md
 | Goal | Command | Notes |
 |------|---------|-------|
 | Stop services | `make db-down` | Stops SQL Server container; API and front end stop when you close their terminals |
-| Wipe database data | `make db-reset` | Removes the Docker volume and re-applies migrations |
+| Wipe database data | `make db-reset` | Removes the Docker volume and re-applies migrations — see [faq.md](faq.md#when-should-i-run-make-db-reset) |
 | Clean build artifacts | `make clean` | Deletes .NET `bin`/`obj` and `front-end/dist` |
 | Clear browser auth state | DevTools → Application → Local Storage → clear site data | Fixes stale JWT or fake-backend confusion |
 | Full fresh compile | `make clean && make ci` | Matches a clean CI build locally |

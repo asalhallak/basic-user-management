@@ -787,6 +787,8 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 
 **Reset the database completely:**
 
+Use `make db-reset` when you need an empty Docker volume (corrupt data, failed migrations, or experimental schema). For when to prefer `make migrate` alone, see [docs/faq.md — When should I run `make db-reset`?](docs/faq.md#when-should-i-run-make-db-reset).
+
 ```bash
 make db-reset
 ```
