@@ -16,6 +16,15 @@
       "problemMatcher": "$msCompile"
     },
     {
+      "label": "build-frontend",
+      "type": "shell",
+      "command": "make build-frontend",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "check-deps",
       "type": "shell",
       "command": "make check-deps",
@@ -194,6 +203,24 @@
       "label": "lint-frontend",
       "type": "shell",
       "command": "make lint-frontend",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "test-api",
+      "type": "shell",
+      "command": "make test-api",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test-frontend",
+      "type": "shell",
+      "command": "make test-frontend",
       "options": {
         "cwd": "${workspaceFolder}"
       },
