@@ -60,6 +60,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Goal | Command | Notes |
 |------|---------|-------|
 | Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) |
+| Install dependencies | `make install` | `npm install`, `dotnet restore`, and `install-ef` after clone or lockfile changes — see [faq.md](faq.md#when-should-i-run-make-install) |
 | Quick local build | `make build` | Uses existing `node_modules`; faster for iterative work |
 | API compile only | `make build-api` | .NET solution only |
 | Front-end production build | `make build-frontend` | Angular `dist/` output |

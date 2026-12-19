@@ -47,6 +47,19 @@ Yes. `scripts/defaults.sh` strips trailing slashes from both variables before bu
 
 Use **`make build`** (or `make build-api` / `make build-frontend`) while iterating locally. Run **`make test`** after `make build` when you want unit tests without reinstalling npm packages. Run **`make ci`** before opening a pull request so your branch matches CI. Neither target starts Docker or dev servers — use `make verify` when you need a runtime smoke check. Details: [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences) and [glossary.md](glossary.md).
 
+### When should I run `make install`?
+
+Run **`make install`** once after cloning the repository, on a new machine, or whenever `package-lock.json` or a `.csproj` / `packages.config` dependency changes. It runs `npm install` in `front-end/`, `dotnet restore` in `UserManagementAPI/`, and **`make install-ef`** so the global `dotnet-ef` tool is available for `make migrate`.
+
+| Situation | Command |
+|-----------|---------|
+| First clone or fresh checkout | `make check-deps` then `make install` |
+| Someone updated `package-lock.json` on `main` | `git pull` then `make install` (or `cd front-end && npm ci` when you want a lockfile-exact tree like CI) |
+| Day-to-day compile after dependencies are installed | `make build` or `make ci` — neither re-runs `npm install` for you |
+| You need EF migrations but `check-deps` warned about `dotnet-ef` | `make install-ef` (included in `make install`) |
+
+VS Code: **Terminal → Run Task… → install** or **install-ef**. See [quick-start.md](quick-start.md), [glossary.md](glossary.md), and [vscode-setup.md](vscode-setup.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:

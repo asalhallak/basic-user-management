@@ -66,6 +66,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | Term | Meaning in this project |
 |------|-------------------------|
 | **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
+| **`make install`** | Install dependencies after clone or lockfile changes: `npm install` in `front-end/`, `dotnet restore` in `UserManagementAPI/`, and **`install-ef`** for the global `dotnet-ef` tool. Not part of `make build` or `make ci`. See [faq.md](faq.md#when-should-i-run-make-install). |
 | **`make build`** | Compile the API and front-end production bundle using existing `node_modules` (no `npm ci`, no unit tests). Faster for day-to-day iteration; run **`make ci`** before opening a PR to match GitHub Actions. See [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences). |
 | **CI concurrency** | GitHub Actions setting in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) (`cancel-in-progress: true` per ref). Rapid pushes to a PR or `main` cancel superseded runs so only the latest commit is built. A **cancelled** workflow is expected during iteration, not a failed test. See [ci-and-builds.md — Workflow concurrency](ci-and-builds.md#workflow-concurrency) and [faq.md](faq.md#why-did-github-actions-cancel-my-ci-run). |
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
