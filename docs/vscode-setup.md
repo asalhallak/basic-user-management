@@ -51,6 +51,7 @@ To attach to an API process started elsewhere (for example `make run-api`), choo
 |------|------------|-------|
 | `build-api` | `make build-api` | Default build task (Ctrl+Shift+B / Cmd+Shift+B) |
 | `check-deps` | `make check-deps` | Verify Docker, .NET, Node.js, npm, and curl (warnings only for version drift; missing tools fail the task) |
+| `help` | `make help` | List every Makefile target and short description in the task terminal (same as `make help` from the shell) |
 | `install` | `make install` | `npm install`, `dotnet restore`, and ensure `dotnet-ef` is installed (run once per clone or after dependency changes) |
 | `setup` | `make setup` | Start SQL Server and apply migrations |
 | `db-up` | `make db-up` | Start the SQL Server container only (no migrations) |
