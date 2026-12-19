@@ -66,6 +66,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | Term | Meaning in this project |
 |------|-------------------------|
 | **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
+| **CI concurrency** | GitHub Actions setting in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml) (`cancel-in-progress: true` per ref). Rapid pushes to a PR or `main` cancel superseded runs so only the latest commit is built. A **cancelled** workflow is expected during iteration, not a failed test. See [ci-and-builds.md — Workflow concurrency](ci-and-builds.md#workflow-concurrency) and [faq.md](faq.md#why-did-github-actions-cancel-my-ci-run). |
 | **`make test`** | Run all unit tests (`test-api` then `test-frontend`). Faster than `make ci` when you only need tests after a build. |
 | **`make lint-frontend`** | Run TSLint via `scripts/npm-front-end.sh run lint` (not part of CI; sets `NODE_OPTIONS` on Node 17+ like other Makefile Angular targets). |
 | **`make clean`** | Delete .NET `bin`/`obj` folders and `front-end/dist`. Use before `make ci` when you want a compile from scratch. Same as the **clean** VS Code task. See [vscode-setup.md](vscode-setup.md). |
