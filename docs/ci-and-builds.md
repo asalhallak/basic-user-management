@@ -63,6 +63,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Verify prerequisites | `make check-deps` | Docker (Compose V2), .NET, Node.js, npm, curl — see [faq.md](faq.md#when-should-i-run-make-check-deps) |
 | Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) |
 | Install dependencies | `make install` | `npm install`, `dotnet restore`, and `install-ef` after clone or lockfile changes — see [faq.md](faq.md#when-should-i-run-make-install) |
+| EF global tool only | `make install-ef` | When `check-deps` warns `dotnet-ef` is missing or `make migrate` cannot find `dotnet ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
 | Quick local build | `make build` | Uses existing `node_modules`; faster for iterative work |
 | API compile only | `make build-api` | .NET solution only |
 | Front-end production build | `make build-frontend` | Angular `dist/` output |
