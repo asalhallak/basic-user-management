@@ -270,6 +270,20 @@ Both run [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) and fail on the
 
 When the API and front end are both down, the script may wait up to about **10 seconds per probe** (often less when nothing is listening). The command always exits `0` — it is informational only. For a single API liveness check that fails fast with a non-zero exit, use `make health` instead. See [scripts.md — status.sh](scripts.md#statussh).
 
+### When should I run `make token`?
+
+**`make token`** runs [`scripts/get-token.sh`](../scripts/get-token.sh): the same `GET /health` liveness check as `make health`, then **`POST /api/v1/auth/login`** with the dev credentials from `scripts/defaults.sh` (overridable via `AUTH_USER` and `AUTH_PASSWORD`). On success it prints a JWT to **stdout** for curl, REST Client files, or shell variables such as `TOKEN=$(make token)`.
+
+| Situation | Prefer |
+|-----------|--------|
+| You are calling protected `/api/v1/users` routes with curl or [`api-examples.http`](api-examples.http) | `make token` after `make run-api` |
+| `make verify` or `make verify-api` fails on login | `make health` first, then `make token` to isolate auth |
+| You need a fresh JWT after editing `JwtSecret` or waiting past token expiry | `make token` — default lifetime is seven days |
+| You only need to know whether the API process is up | `make health` — no login |
+| You need the full smoke script | `make verify` or `make verify-api` — not `make token` alone |
+
+Requires a running API (`make run-api`). It does **not** need Docker, SQL Server, or the Angular dev server for login itself, but user CRUD smoke tests still need the database. Override the base URL with `API_URL` (trailing slashes are normalized in `defaults.sh`). VS Code: **Terminal → Run Task… → token**. For failures, see [Why does `make token` or `get-token.sh` fail?](#why-does-make-token-or-get-tokensh-fail). See [scripts.md — get-token.sh](scripts.md#get-tokensh), [manual-testing.md](manual-testing.md), and [glossary.md](glossary.md).
+
 ### Why does `make token` or `get-token.sh` fail?
 
 `make token` runs [`scripts/get-token.sh`](../scripts/get-token.sh), which checks API liveness (`GET /health` with the plain-text `Healthy` contract) before `POST /api/v1/auth/login`. Common failures:
