@@ -64,6 +64,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) — see [faq.md](faq.md#when-should-i-run-make-ci) |
 | Install dependencies | `make install` | `npm install`, `dotnet restore`, and `install-ef` after clone or lockfile changes — see [faq.md](faq.md#when-should-i-run-make-install) |
 | EF global tool only | `make install-ef` | When `check-deps` warns `dotnet-ef` is missing or `make migrate` cannot find `dotnet ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
+| Apply EF Core migrations | `make migrate` | After `git pull` when `Migrations/` changed; `db` must be up — see [faq.md](faq.md#when-should-i-run-make-migrate) |
 | Running services snapshot | `make status` | Informational Docker/API/front-end report (always exit `0`) — see [faq.md](faq.md#when-should-i-run-make-status) |
 | API liveness only | `make health` | Strict `GET /health` contract; fails fast with non-zero exit — see [faq.md](faq.md#when-should-i-run-make-health) |
 | JWT for curl or REST Client | `make token` | Health check then dev login; prints token on stdout — see [faq.md](faq.md#when-should-i-run-make-token) |
