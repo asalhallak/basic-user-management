@@ -86,7 +86,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | **`make db-reset`** | `docker compose down -v` then `make setup` — deletes the database volume and re-applies migrations. See [faq.md](faq.md#when-should-i-run-make-db-reset) and [database.md](database.md#reset-the-database). |
 | **`make migrate`** | Runs `wait-for-db.sh`, then applies EF Core migrations. The Makefile retries `dotnet ef database update` up to **three** times with **5 s** between failures after the container is healthy. See [database.md](database.md#migrations) and [scripts.md — wait-for-db.sh](scripts.md#wait-for-dbsh). |
 | **`make health`** | Calls `GET /health` on the running API via `scripts/health.sh`; fails with non-zero exit unless HTTP `200`, plain-text `Content-Type`, and body exactly `Healthy`. See [faq.md](faq.md#when-should-i-run-make-health). |
-| **`make token`** | Runs `scripts/get-token.sh`: `GET /health` liveness check, then `POST /api/v1/auth/login` to print a JWT to stdout. |
+| **`make token`** | Runs `scripts/get-token.sh`: `GET /health` liveness check, then `POST /api/v1/auth/login` to print a JWT to stdout. See [faq.md](faq.md#when-should-i-run-make-token). |
 | **`make help`** | List every Makefile target and its short `##` description (same output as the **help** VS Code task). See [faq.md](faq.md#when-should-i-run-make-help). |
 | **Makefile shortcuts (README)** | Table in [README.md — Makefile shortcuts](../README.md#makefile-shortcuts) with a row for each `##`-documented Makefile target. `MakefileSyncTests` fails CI when a target is missing from that table. |
 | **SA password** | SQL Server system administrator password in `docker-compose.yml`. Must match the API connection string. |
