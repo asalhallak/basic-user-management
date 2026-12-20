@@ -16,6 +16,19 @@ Use **Node.js 16** (see `.nvmrc`, `front-end/package.json` `engines`, and [CI](.
 
 Details: [ci-and-builds.md](ci-and-builds.md) and [scripts.md — npm-front-end.sh](scripts.md#npm-front-endsh).
 
+### When should I run `make check-deps`?
+
+**`make check-deps`** runs [`scripts/check-deps.sh`](../scripts/check-deps.sh). It exits **`1`** when a required tool is missing (Docker with the Compose V2 plugin, .NET SDK, Node.js, npm, or curl) and **`0`** when everything required is on `PATH`, even if optional tooling or version alignment produces warnings.
+
+| Situation | Prefer |
+|-----------|--------|
+| First clone on a new machine | `make check-deps` before `make install` |
+| `make setup`, `docker compose`, or `make migrate` fails with “command not found” | `make check-deps` to see which prerequisite is missing |
+| You upgraded Node, .NET, or Docker | Re-run `make check-deps` — version warnings point at `.nvmrc` and CI expectations |
+| Day-to-day compile and test after setup | Usually skip — `make ci` assumes tools are already installed |
+
+VS Code: **Terminal → Run Task… → check-deps**. For warning meanings (for example missing `dotnet-ef`), see [Why does `make check-deps` print warnings but still exit 0?](#why-does-make-check-deps-print-warnings-but-still-exit-0). See [quick-start.md — Prerequisites](quick-start.md#prerequisites), [scripts.md — check-deps.sh](scripts.md#check-depssh), and [glossary.md](glossary.md).
+
 ### Why did GitHub Actions cancel my CI run?
 
 The workflow uses **cancel-in-progress** concurrency: when you push new commits to an open pull request (or to `main`) while a build for that ref is still running, GitHub cancels the older run and starts a fresh one for the latest commit. That avoids queueing redundant builds during rapid iteration.
