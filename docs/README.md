@@ -37,7 +37,7 @@ Supplementary guides and assets for local development. The main setup guide live
 | [api-request-flow.md](api-request-flow.md) | HTTP middleware pipeline and layered flow from controller to SQL Server |
 | [ci-and-builds.md](ci-and-builds.md) | GitHub Actions CI scope, workflow concurrency (`cancel-in-progress` per ref), `make ci` vs `make build`, documentation sync guards, and common failures |
 | [manual-testing.md](manual-testing.md) | Pre-PR checklist: `make ci`, smoke tests, UI walkthrough, and API spot checks |
-| [faq.md](faq.md) | Short answers: auth vs users, status vs verify, when to run `make help`, `make check-deps`, `make install`, `make install-ef`, `make clean`, `make lint-frontend`, `make test*` vs `make ci`, `make setup` / `db-up` / `db-down` / `db-logs` / `migrate`, or `make db-reset`, CI vs smoke tests, cancelled workflow runs, and common pitfalls |
+| [faq.md](faq.md) | Short answers: auth vs users, status vs verify, when to run `make help`, `make check-deps`, `make install`, `make install-ef`, `make clean`, `make lint-frontend`, `make status`, `make test*` vs `make ci`, `make setup` / `db-up` / `db-down` / `db-logs` / `migrate`, or `make db-reset`, CI vs smoke tests, cancelled workflow runs, and common pitfalls |
 | [glossary.md](glossary.md) | Definitions for JWT, loginName vs userName, layers, and local-dev commands |
 | [improvement-ideas.md](improvement-ideas.md) | Known gaps, intentional simplifications, and good first contribution ideas |
 | [environment-variables.md](environment-variables.md) | Consolidated reference for Docker, API, Angular, script, and CI settings |
