@@ -46,6 +46,7 @@ make ci               # compile check before you start coding
 | Unsure which dev servers or Docker are running | `make status` — see [faq.md](faq.md#when-should-i-run-make-status) |
 | API is running but smoke tests fail immediately | `make health` — see [faq.md](faq.md#when-should-i-run-make-health) |
 | You need a JWT for curl or `api-examples.http` | `make token` — see [faq.md](faq.md#when-should-i-run-make-token) |
+| Runtime behavior changed and you need full-stack smoke checks | `make verify` (or `make verify-api` API-only) — see [faq.md](faq.md#when-should-i-run-make-verify) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
 | `Migrations/` | `make migrate` (database container must be up) |
