@@ -29,6 +29,18 @@ Details: [ci-and-builds.md](ci-and-builds.md) and [scripts.md — npm-front-end.
 
 VS Code: **Terminal → Run Task… → check-deps**. For warning meanings (for example missing `dotnet-ef`), see [Why does `make check-deps` print warnings but still exit 0?](#why-does-make-check-deps-print-warnings-but-still-exit-0). See [quick-start.md — Prerequisites](quick-start.md#prerequisites), [scripts.md — check-deps.sh](scripts.md#check-depssh), and [glossary.md](glossary.md).
 
+### When should I run `make help`?
+
+**`make help`** prints every root Makefile target and the one-line description from its `##` comment — the same output as **Terminal → Run Task… → help** in VS Code. It does not install packages, start Docker, or run tests.
+
+| Situation | Prefer |
+|-----------|--------|
+| You forgot which Makefile shortcut exists | `make help` before grepping the Makefile |
+| A doc mentions `make verify-api` but you are unsure of related targets | `make help` — then see [Makefile shortcuts](../README.md#makefile-shortcuts) for the full table |
+| You are writing docs or CONTRIBUTING steps | Confirm the exact target name matches `help` output (and README when the target is `##`-documented) |
+
+After `make help`, open [glossary.md](glossary.md) or [faq.md](faq.md) for when to run specific commands. See [quick-start.md](quick-start.md), [scripts.md](scripts.md), and [vscode-setup.md — Run tasks from the editor](vscode-setup.md#run-tasks-from-the-editor).
+
 ### Why did GitHub Actions cancel my CI run?
 
 The workflow uses **cancel-in-progress** concurrency: when you push new commits to an open pull request (or to `main`) while a build for that ref is still running, GitHub cancels the older run and starts a fresh one for the latest commit. That avoids queueing redundant builds during rapid iteration.
