@@ -78,7 +78,7 @@ Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md
 make ci
 ```
 
-When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [faq.md — When should I run `make lint-frontend`?](faq.md#when-should-i-run-make-lint-frontend) and [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
 
 When your change affects runtime behavior (API, auth, database, scripts, or front-end API calls), also run `make verify` or `make verify-api` and follow [manual-testing.md](manual-testing.md).
 
