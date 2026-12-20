@@ -230,6 +230,33 @@ Stop **`make run-api`** (or any tool with an open SQL connection) before `db-dow
 
 The `db` service must already be running (`make db-up` or `make setup`). If logs show unrecoverable corruption, use [`make db-reset`](#when-should-i-run-make-db-reset) instead of guessing. VS Code: **Terminal → Run Task… → db-logs**. See [database.md — Start and stop](database.md#start-and-stop), [README — Troubleshooting](../README.md#troubleshooting), and [glossary.md](glossary.md).
 
+### When should I run `make run-api`?
+
+**`make run-api`** starts the ASP.NET Core API with `dotnet run` in `UserManagementAPI/` and keeps the process in the **foreground** on **`http://localhost:5000`**. It does **not** start Docker, apply migrations, or open the Angular dev server.
+
+| Situation | Prefer |
+|-----------|--------|
+| Day-to-day full-stack development | `make db-up` (or `make setup` when the schema may have changed), then `make run-api` in one terminal |
+| Manual UI testing in the browser | `make run-api` before `make run-frontend` |
+| `make health`, `make token`, `make verify`, or `make verify-api` | Running API (and usually SQL Server via `make setup` or `make db-up`) |
+| You only need compile and unit tests | `make ci` or `make test-api` — no `run-api` |
+| API-only back-end work | `make run-api` alone; pair with `make verify-api` or REST Client — see [day-2-workflows.md — API-only workflow](day-2-workflows.md#api-only-workflow) |
+
+User CRUD and login hit SQL Server — ensure **`make migrate`** (or **`make setup`**) has run. Stop the process with **Ctrl+C** before `make db-down` when possible. Override the listen URL only when you change API configuration; shell scripts default to `http://localhost:5000` via `API_URL`. VS Code: **Terminal → Run Task… → run-api**, **Launch API** (F5), or attach with **Attach to API**. See [quick-start.md](quick-start.md), [vscode-setup.md](vscode-setup.md), and [glossary.md](glossary.md).
+
+### When should I run `make run-frontend`?
+
+**`make run-frontend`** starts the Angular 11 dev server via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh) (`ng serve`) and keeps it in the **foreground** on **`http://localhost:4200`**. On Node 17+, the Makefile sets `NODE_OPTIONS=--openssl-legacy-provider` the same way as `make build-frontend` and `make lint-frontend`.
+
+| Situation | Prefer |
+|-----------|--------|
+| You are changing UI, routing, or browser-side auth | `make run-frontend` after `make run-api` (API must be reachable at `environment.ts` `apiUrl`) |
+| Full-stack `make verify` (default, not `verify-api`) | `make run-frontend` plus a running API |
+| API-only or script changes | Skip — use `make verify-api` or `make token` without port `4200` |
+| You only need front-end unit tests or lint | `make test-frontend` or `make lint-frontend` — no dev server |
+
+The dev server proxies API calls to the back end you configured — mismatched ports or CORS usually mean the API is down or `apiUrl` is wrong. Sign in with the dev credentials (`admin` / `123456789`). Stop with **Ctrl+C**. VS Code: **Terminal → Run Task… → run-frontend**. See [manual-testing.md](manual-testing.md), [cors-configuration.md](cors-configuration.md), and [glossary.md](glossary.md).
+
 ### When should I run `make status`?
 
 **`make status`** runs [`scripts/status.sh`](../scripts/status.sh) and prints a short report for the SQL Server container, API (`GET /health` liveness when possible), and Angular dev server. It **always exits `0`** — use it to see what appears to be up, not as a pass/fail gate before a pull request.
