@@ -40,6 +40,7 @@ make ci               # compile check before you start coding
 
 | What changed upstream | What to run |
 |-----------------------|-------------|
+| You are not sure which `make` target to use | `make help` — see [faq.md](faq.md#when-should-i-run-make-help) |
 | New machine or missing CLI on `PATH` | `make check-deps` — see [faq.md](faq.md#when-should-i-run-make-check-deps) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
