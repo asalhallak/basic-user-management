@@ -61,7 +61,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 |------|---------|-------|
 | List Makefile targets | `make help` | Prints each `##`-documented target — see [faq.md](faq.md#when-should-i-run-make-help) |
 | Verify prerequisites | `make check-deps` | Docker (Compose V2), .NET, Node.js, npm, curl — see [faq.md](faq.md#when-should-i-run-make-check-deps) |
-| Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) |
+| Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) — see [faq.md](faq.md#when-should-i-run-make-ci) |
 | Install dependencies | `make install` | `npm install`, `dotnet restore`, and `install-ef` after clone or lockfile changes — see [faq.md](faq.md#when-should-i-run-make-install) |
 | EF global tool only | `make install-ef` | When `check-deps` warns `dotnet-ef` is missing or `make migrate` cannot find `dotnet ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
 | Running services snapshot | `make status` | Informational Docker/API/front-end report (always exit `0`) — see [faq.md](faq.md#when-should-i-run-make-status) |
