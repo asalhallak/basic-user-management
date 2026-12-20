@@ -124,6 +124,19 @@ These three targets overlap but serve different steps. **`make setup`** is the u
 
 Stop **`make run-api`** (or any tool with an open SQL connection) before `db-down` when possible; otherwise the API may log connection errors until you run `make db-up` again and restart the API. VS Code: **Terminal → Run Task… → db-down**. See [database.md — Start and stop](database.md#start-and-stop), [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), and [glossary.md](glossary.md).
 
+### When should I run `make db-logs`?
+
+**`make db-logs`** runs `docker compose logs -f db` and streams SQL Server output until you press **Ctrl+C**. It does **not** stop the container or delete data.
+
+| Situation | Prefer |
+|-----------|---------|
+| `make migrate` fails with connection, login, or timeout errors | `make db-logs` in a second terminal while `db` is up |
+| `make status` shows the `db` service **starting** or unhealthy for a long time | `make db-logs` to watch startup and health-check messages |
+| You changed `SA_PASSWORD` or ports in `docker-compose.yml` | `make db-logs` — confirm SQL Server started; align `appsettings.json` |
+| You are done reading logs | **Ctrl+C** only — the container keeps running |
+
+The `db` service must already be running (`make db-up` or `make setup`). If logs show unrecoverable corruption, use [`make db-reset`](#when-should-i-run-make-db-reset) instead of guessing. VS Code: **Terminal → Run Task… → db-logs**. See [database.md — Start and stop](database.md#start-and-stop), [README — Troubleshooting](../README.md#troubleshooting), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
