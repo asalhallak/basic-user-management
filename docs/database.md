@@ -26,7 +26,7 @@ make db-logs    # follow container logs when migrations fail
 make status     # confirm the db container is running
 ```
 
-When to stop the container versus wiping data: [faq.md — When should I run `make db-down`?](faq.md#when-should-i-run-make-db-down) and [faq.md — When should I run `make db-reset`?](faq.md#when-should-i-run-make-db-reset).
+When to stop the container, follow logs, or wipe data: [faq.md — When should I run `make db-down`?](faq.md#when-should-i-run-make-db-down), [faq.md — When should I run `make db-logs`?](faq.md#when-should-i-run-make-db-logs), and [faq.md — When should I run `make db-reset`?](faq.md#when-should-i-run-make-db-reset).
 
 `docker-compose.yml` defines a **health check** that runs `sqlcmd` inside the container (same tooling as [Inspect data with sqlcmd](#inspect-data-with-sqlcmd)). `make migrate` runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) first so EF Core applies migrations only after the container is **healthy** (or running without a health check). The Makefile then runs `dotnet ef database update` with up to **three** attempts, sleeping **5 seconds** between failures when SQL Server accepts the health probe but the first EF connection still fails.
 
@@ -111,6 +111,7 @@ Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting)
 ## Related docs
 
 - [faq.md](faq.md#when-should-i-run-make-db-reset) — when to run `make db-reset` vs `make migrate`
+- [faq.md](faq.md#when-should-i-run-make-db-logs) — when to stream SQL Server container logs
 - [code-map.md](code-map.md) — entity and repository file locations
 - [api-errors.md](api-errors.md) — duplicate `loginName` and constraint errors
 - [quick-start.md](quick-start.md) — first-time `make setup` workflow
