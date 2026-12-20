@@ -253,6 +253,20 @@ Use `make health` when you only need to confirm the API process is listening (fo
 
 `make token` also calls `GET /health` before login, so a failing `make health` usually means `make token` will fail with the same connectivity message.
 
+### When should I run `make verify`?
+
+**`make verify`** runs [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) — **37 ordered runtime checks** across the SQL Server container, API liveness (`GET /health`), JWT guards on user routes, login validation, authenticated `GET /users`, a missing-id `404`, and Angular dev server reachability. The script **fails on the first check** that does not pass and exits non-zero.
+
+| Situation | Prefer |
+|-----------|--------|
+| Before opening a PR when API routes, auth, database, scripts, or front-end API calls changed | `make setup`, `make run-api`, `make run-frontend`, then `make verify` |
+| `make ci` is green but you touched runtime behavior | `make verify` — CI does not start Docker or dev servers |
+| API, auth, or scripts only (no UI or port `4200`) | `make verify-api` — see [When should I use `make verify-api` instead of `make verify`?](#when-should-i-use-make-verify-api-instead-of-make-verify) |
+| Documentation-only or compile-only changes | `make ci` — skip verify |
+| You only need API liveness before `make token` | `make health` — not the full smoke script |
+
+Requires Docker (`make setup` or `make db-up`), a running API (`make run-api`), and **`make run-frontend`** for the default target (or use **`make verify-api`** with `SKIP_FRONTEND=1`). VS Code: **Terminal → Run Task… → verify**. When verify fails after a green CI run, see [`make ci` passes but `make verify` fails — why?](#make-ci-passes-but-make-verify-fails--why). See [manual-testing.md](manual-testing.md), [scripts.md — verify-stack.sh](scripts.md#verify-stacksh), and [glossary.md](glossary.md).
+
 ### When should I use `make verify-api` instead of `make verify`?
 
 Both run [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) and fail on the first problem. **`make verify-api`** sets `SKIP_FRONTEND=1`, so the script does **not** require `make run-frontend` or a reachable `http://localhost:4200`.
