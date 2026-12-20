@@ -85,6 +85,19 @@ Run **`make install`** once after cloning the repository, on a new machine, or w
 
 VS Code: **Terminal → Run Task… → install** or **install-ef**. See [quick-start.md](quick-start.md), [glossary.md](glossary.md), and [vscode-setup.md](vscode-setup.md).
 
+### When should I run `make install-ef`?
+
+**`make install-ef`** installs the global **`dotnet-ef`** tool when it is not already on your `PATH`. `make migrate` and `dotnet ef database update` need that tool; **`make install`** runs **`install-ef`** automatically, so you usually only call it alone when `dotnet-ef` is missing but npm/dotnet dependencies are already restored.
+
+| Situation | Prefer |
+|-----------|--------|
+| `make check-deps` warns that `dotnet-ef` is not installed | `make install-ef` (or full `make install`) |
+| `make migrate` fails with `dotnet ef` / `dotnet-ef` not found | `make install-ef`, then retry `make migrate` |
+| Fresh clone before first `make setup` | `make install` — covers `install-ef` plus npm and .NET restore |
+| You already ran `make install` successfully | Skip — `install-ef` is idempotent but redundant |
+
+The target prints **OK: dotnet-ef already installed** when the global tool is present. After install, ensure your shell `PATH` includes the .NET tools directory (often `~/.dotnet/tools`). VS Code: **Terminal → Run Task… → install-ef**. See [database.md — Migrations](database.md#migrations), [scripts.md — check-deps.sh](scripts.md#check-depssh), and [glossary.md](glossary.md).
+
 ### When should I run `make db-reset`?
 
 Use **`make db-reset`** when you need a **fresh SQL Server database** on the same machine — it deletes the Docker volume, then runs `make setup` (`db-up` + `make migrate`). All `Users` and `Address` rows are gone afterward; the dev login (`admin` / `123456789`) is unchanged because it is hardcoded in `AuthService`, not stored in the database.
