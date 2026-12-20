@@ -98,6 +98,18 @@ All three run unit tests **without** Docker, dev servers, or `npm ci`. Run **`ma
 
 For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
 
+### When should I run `make lint-frontend`?
+
+**`make lint-frontend`** runs TSLint on the Angular project via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh). GitHub Actions **`make ci`** does **not** run lint — only compile, unit tests, and a production build — so lint failures will not block CI unless you run them locally.
+
+| Situation | Prefer |
+|-----------|--------|
+| You changed TypeScript, HTML templates, or styles under `front-end/src/` | `make lint-frontend` before opening a PR |
+| You only changed API, docs, or scripts | Skip — no Angular sources touched |
+| You already ran `make ci` but did not lint | Run **`make lint-frontend`** when front-end files changed; `make test-frontend` does not replace lint |
+
+Requires `npm install` in `front-end/` (or `make install`). On Node 17+, the Makefile sets `NODE_OPTIONS=--openssl-legacy-provider` the same way as `make build-frontend` and `make test-frontend`. VS Code: **Terminal → Run Task… → lint-frontend**. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests), and [glossary.md](glossary.md).
+
 ### What is the difference between `make setup`, `make db-up`, and `make migrate`?
 
 These three targets overlap but serve different steps. **`make setup`** is the usual first-time bootstrap: it runs **`make db-up`** (start the SQL Server container) then **`make migrate`** (wait for the database, then apply EF Core migrations). Neither `db-up` nor `migrate` removes existing data in the Docker volume.
