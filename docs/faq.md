@@ -215,6 +215,19 @@ The `db` service must already be running (`make db-up` or `make setup`). If logs
 
 Unreachable HTTP endpoints can take up to about **10 seconds per probe** — see [Why can `make status` take several seconds when a service is stopped?](#why-can-make-status-take-several-seconds-when-a-service-is-stopped). Override URLs with `API_URL` and `FRONTEND_URL` (trailing slashes are normalized in `scripts/defaults.sh`). VS Code: **Terminal → Run Task… → status**. See [scripts.md — status.sh](scripts.md#statussh), [manual-testing.md](manual-testing.md), and [glossary.md](glossary.md).
 
+### When should I run `make health`?
+
+**`make health`** runs [`scripts/health.sh`](../scripts/health.sh) and enforces the same liveness contract as smoke scripts (`check_api_liveness` in `scripts/defaults.sh`): `GET /health` must return HTTP **`200`**, `Content-Type` starting with **`text/plain`**, and a body of exactly **`Healthy`**. It exits **non-zero** when any check fails. It does **not** require JWT, Docker, SQL Server, or the Angular dev server — only a reachable API process.
+
+| Situation | Prefer |
+|-----------|--------|
+| You just started `make run-api` and want a fast pass/fail before longer smoke tests | `make health` |
+| `make token` or `make verify` fails before login or protected-route checks | `make health` first — the same liveness rules apply |
+| You only need to know whether the database container or front end is up | `make status` — informational, always exit `0` |
+| You need JWT, login, users routes, or UI port checks | `make verify` or `make verify-api` after `make setup` |
+
+Override the probe URL with `API_URL` (trailing slashes are stripped in `defaults.sh`). VS Code: **Terminal → Run Task… → health**. For degraded hosts that return HTTP `503` with body `Unhealthy`, see [api-responses.md — Health](api-responses.md#health-liveness). See [manual-testing.md](manual-testing.md), [scripts.md — health.sh](scripts.md#healthsh), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
