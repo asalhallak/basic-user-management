@@ -111,6 +111,19 @@ These three targets overlap but serve different steps. **`make setup`** is the u
 
 `make migrate` does not start Docker — if the `db` service is down, run `make db-up` or `make setup` first. VS Code: **setup**, **db-up**, or run migrations via **setup** after **db-up**. See [database.md](database.md), [quick-start.md](quick-start.md), and [glossary.md](glossary.md).
 
+### When should I run `make db-down`?
+
+**`make db-down`** runs `docker compose down` — it stops the SQL Server container but **keeps** the Docker volume, so `Users` and `Address` rows remain on disk until you run **`make db-reset`**.
+
+| Situation | Prefer |
+|-----------|---------|
+| You are done developing for the day and want to free Docker CPU/RAM | `make db-down` |
+| Container was stopped and you need the same data back | `make db-up` (does not re-run migrations unless schema changed — then `make migrate`) |
+| You need an empty database or a fresh volume | `make db-reset` — not `db-down` alone |
+| You only need to stop the API or front end | Close their terminals — `db-down` is optional |
+
+Stop **`make run-api`** (or any tool with an open SQL connection) before `db-down` when possible; otherwise the API may log connection errors until you run `make db-up` again and restart the API. VS Code: **Terminal → Run Task… → db-down**. See [database.md — Start and stop](database.md#start-and-stop), [day-2-workflows.md — Reset local state](day-2-workflows.md#reset-local-state), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
