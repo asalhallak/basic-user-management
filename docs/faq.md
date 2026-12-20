@@ -136,6 +136,21 @@ All three run unit tests **without** Docker, dev servers, or `npm ci`. Run **`ma
 
 For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
 
+### When should I run `make ci`?
+
+Run **`make ci`** when you want the **same compile and unit-test steps as GitHub Actions** on your machine. It does **not** start Docker, SQL Server, or dev servers — a green `make ci` means the solution builds and unit tests pass, not that the stack runs end-to-end.
+
+| Situation | Prefer |
+|-----------|--------|
+| Before opening or updating a pull request | `make ci` |
+| After `git pull` when you want a quick compile check | `make ci` (see also `make migrate` when `Migrations/` changed) |
+| Faster iteration after you already ran `make install` | `make build` or targeted `make test-api` / `make test-frontend` |
+| You changed Angular TypeScript or templates | Also run **`make lint-frontend`** — CI does not run TSLint |
+| You changed API routes, auth, database wiring, or front-end API calls | `make verify` or `make verify-api` after `make setup` and `make run-api` |
+| Strange build errors after switching branches | `make clean && make ci` |
+
+`make ci` uses **`npm ci`** in `front-end/` (clean install from `package-lock.json`), while day-to-day **`make build`** reuses existing `node_modules`. On Node 17+, front-end steps set `NODE_OPTIONS=--openssl-legacy-provider` via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh); GitHub Actions uses Node 16 per [`.nvmrc`](../.nvmrc). VS Code: **Terminal → Run Task… → ci**. See [ci-and-builds.md — What CI runs](ci-and-builds.md#what-ci-runs), [manual-testing.md](manual-testing.md), and [glossary.md](glossary.md).
+
 ### When should I run `make lint-frontend`?
 
 **`make lint-frontend`** runs TSLint on the Angular project via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh). GitHub Actions **`make ci`** does **not** run lint — only compile, unit tests, and a production build — so lint failures will not block CI unless you run them locally.

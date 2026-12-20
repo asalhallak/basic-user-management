@@ -66,7 +66,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 | Term | Meaning in this project |
 |------|-------------------------|
 | **`make check-deps`** | Verify Docker (Compose V2), .NET SDK, Node.js, npm, and curl are on `PATH` via `scripts/check-deps.sh`. Fails when a required tool is missing; warns on optional `dotnet-ef` or version skew. See [faq.md](faq.md#when-should-i-run-make-check-deps). |
-| **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. |
+| **`make ci`** | Compile and unit-test check matching GitHub Actions. Does not start Docker or dev servers. See [faq.md](faq.md#when-should-i-run-make-ci). |
 | **`make install`** | Install dependencies after clone or lockfile changes: `npm install` in `front-end/`, `dotnet restore` in `UserManagementAPI/`, and **`install-ef`** for the global `dotnet-ef` tool. Not part of `make build` or `make ci`. See [faq.md](faq.md#when-should-i-run-make-install). |
 | **`make install-ef`** | Install the global `dotnet-ef` CLI when missing (idempotent). Required for `make migrate`; included in `make install`. See [faq.md](faq.md#when-should-i-run-make-install-ef). |
 | **`make build`** | Compile the API and front-end production bundle using existing `node_modules` (no `npm ci`, no unit tests). Faster for day-to-day iteration; run **`make ci`** before opening a PR to match GitHub Actions. See [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences). |
