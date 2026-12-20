@@ -40,6 +40,7 @@ make ci               # compile check before you start coding
 
 | What changed upstream | What to run |
 |-----------------------|-------------|
+| New machine or missing CLI on `PATH` | `make check-deps` — see [faq.md](faq.md#when-should-i-run-make-check-deps) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
 | `Migrations/` | `make migrate` (database container must be up) |
