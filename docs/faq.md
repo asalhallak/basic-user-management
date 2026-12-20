@@ -176,6 +176,21 @@ These three targets overlap but serve different steps. **`make setup`** is the u
 
 `make migrate` does not start Docker — if the `db` service is down, run `make db-up` or `make setup` first. VS Code: **setup**, **db-up**, or run migrations via **setup** after **db-up**. See [database.md](database.md), [quick-start.md](quick-start.md), and [glossary.md](glossary.md).
 
+### When should I run `make migrate`?
+
+**`make migrate`** runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) until the SQL Server container is ready, then applies pending EF Core migrations with `dotnet ef database update`. The Makefile retries the EF step up to **three** times with **5 seconds** between failures when the container is healthy but the first connection still fails. It does **not** start Docker or wipe the volume — existing `Users` and `Address` rows stay on disk.
+
+| Situation | Prefer |
+|-----------|--------|
+| You pulled commits that added files under `Migrations/` | `make migrate` after `make db-up` or when `db` is already running |
+| You added a local migration after editing entities | `make migrate` — same as above |
+| First clone and empty database | `make setup` — runs `db-up` then `migrate` |
+| `db` container is stopped | `make db-up` first, or `make setup` for bootstrap |
+| Corrupt data or you need an empty volume | `make db-reset` — not `migrate` alone |
+| `dotnet ef` / `dotnet-ef` not found | `make install-ef`, then retry |
+
+Tune polling with `WAIT_FOR_DB_ATTEMPTS` and `WAIT_FOR_DB_INTERVAL` (see [environment-variables.md](environment-variables.md)). On failure, run **`make db-logs`** in a second terminal. VS Code: run migrations through the **setup** task or a terminal after **db-up**. See [database.md — Migrations](database.md#migrations), [day-2-workflows.md — After pulling latest changes](day-2-workflows.md#after-pulling-latest-changes), and [glossary.md](glossary.md).
+
 ### When should I run `make db-down`?
 
 **`make db-down`** runs `docker compose down` — it stops the SQL Server container but **keeps** the Docker volume, so `Users` and `Address` rows remain on disk until you run **`make db-reset`**.

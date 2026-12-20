@@ -49,7 +49,7 @@ make ci               # compile check before you start coding
 | Runtime behavior changed and you need full-stack smoke checks | `make verify` (or `make verify-api` API-only) — see [faq.md](faq.md#when-should-i-run-make-verify) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
-| `Migrations/` | `make migrate` (database container must be up) |
+| `Migrations/` | `make migrate` (database container must be up) — see [faq.md](faq.md#when-should-i-run-make-migrate) |
 | `docker-compose.yml` | Review connection string alignment; `make db-down && make setup` if ports or passwords changed |
 | Docs only | No runtime steps required |
 
