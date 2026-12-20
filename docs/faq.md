@@ -191,6 +191,19 @@ These three targets overlap but serve different steps. **`make setup`** is the u
 
 Tune polling with `WAIT_FOR_DB_ATTEMPTS` and `WAIT_FOR_DB_INTERVAL` (see [environment-variables.md](environment-variables.md)). On failure, run **`make db-logs`** in a second terminal. VS Code: run migrations through the **setup** task or a terminal after **db-up**. See [database.md — Migrations](database.md#migrations), [day-2-workflows.md — After pulling latest changes](day-2-workflows.md#after-pulling-latest-changes), and [glossary.md](glossary.md).
 
+### When should I run `make db-up`?
+
+**`make db-up`** runs `docker compose up -d` for the SQL Server **`db`** service. It starts the container in the background and **does not** remove the Docker volume, so existing `Users` and `Address` rows stay on disk. It does **not** apply EF Core migrations — use **`make migrate`** or **`make setup`** when the schema may have changed.
+
+| Situation | Prefer |
+|-----------|--------|
+| Daily development and the database was stopped with `make db-down` | `make db-up` — then `make run-api` |
+| `make migrate` fails because the `db` service is not running | `make db-up` first, then `make migrate` |
+| First clone and you need container plus schema | `make setup` (`db-up` + `migrate`) — not `db-up` alone on an empty volume |
+| You need a fresh empty database | `make db-reset` — wipes the volume, then `make setup` |
+
+After `make db-up`, wait for SQL Server to accept connections before `make migrate` or starting the API — `make migrate` polls via `wait-for-db.sh`; if startup is slow, run **`make db-logs`** in a second terminal. VS Code: **Terminal → Run Task… → db-up**. See [database.md — Start and stop](database.md#start-and-stop), [day-2-workflows.md — Daily development loop](day-2-workflows.md#daily-development-loop), [faq.md — setup vs db-up vs migrate](#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate), and [glossary.md](glossary.md).
+
 ### When should I run `make db-down`?
 
 **`make db-down`** runs `docker compose down` — it stops the SQL Server container but **keeps** the Docker volume, so `Users` and `Address` rows remain on disk until you run **`make db-reset`**.
