@@ -25,7 +25,7 @@ make status    # informational snapshot; never fails
 make token     # JWT for curl or REST Client (API must be running; calls health first)
 ```
 
-See [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify) when you are unsure which command to run.
+See [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify) when you are unsure which command to run. When to start the dev servers: [faq.md — `make run-api`](faq.md#when-should-i-run-make-run-api) and [faq.md — `make run-frontend`](faq.md#when-should-i-run-make-run-frontend).
 
 Sign in at `http://localhost:4200` with `admin` / `123456789`.
 

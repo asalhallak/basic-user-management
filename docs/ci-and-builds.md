@@ -66,6 +66,8 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | EF global tool only | `make install-ef` | When `check-deps` warns `dotnet-ef` is missing or `make migrate` cannot find `dotnet ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
 | Start SQL Server container | `make db-up` | `docker compose up -d` for `db`; does not run migrations — see [faq.md](faq.md#when-should-i-run-make-db-up) |
 | Apply EF Core migrations | `make migrate` | After `git pull` when `Migrations/` changed; `db` must be up — see [faq.md](faq.md#when-should-i-run-make-migrate) |
+| Run API dev server | `make run-api` | Foreground on port `5000`; pair with `make setup` / `make db-up` for database-backed routes — see [faq.md](faq.md#when-should-i-run-make-run-api) |
+| Run Angular dev server | `make run-frontend` | Foreground on port `4200`; needs reachable API for UI auth — see [faq.md](faq.md#when-should-i-run-make-run-frontend) |
 | Running services snapshot | `make status` | Informational Docker/API/front-end report (always exit `0`) — see [faq.md](faq.md#when-should-i-run-make-status) |
 | API liveness only | `make health` | Strict `GET /health` contract; fails fast with non-zero exit — see [faq.md](faq.md#when-should-i-run-make-health) |
 | JWT for curl or REST Client | `make token` | Health check then dev login; prints token on stdout — see [faq.md](faq.md#when-should-i-run-make-token) |
