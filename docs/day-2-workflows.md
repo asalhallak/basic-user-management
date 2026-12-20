@@ -43,6 +43,7 @@ make ci               # compile check before you start coding
 | You are not sure which `make` target to use | `make help` — see [faq.md](faq.md#when-should-i-run-make-help) |
 | New machine or missing CLI on `PATH` | `make check-deps` — see [faq.md](faq.md#when-should-i-run-make-check-deps) |
 | `check-deps` warns `dotnet-ef` is missing | `make install-ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
+| Unsure which dev servers or Docker are running | `make status` — see [faq.md](faq.md#when-should-i-run-make-status) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
 | `Migrations/` | `make migrate` (database container must be up) |

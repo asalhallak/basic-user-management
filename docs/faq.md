@@ -187,6 +187,19 @@ Stop **`make run-api`** (or any tool with an open SQL connection) before `db-dow
 
 The `db` service must already be running (`make db-up` or `make setup`). If logs show unrecoverable corruption, use [`make db-reset`](#when-should-i-run-make-db-reset) instead of guessing. VS Code: **Terminal → Run Task… → db-logs**. See [database.md — Start and stop](database.md#start-and-stop), [README — Troubleshooting](../README.md#troubleshooting), and [glossary.md](glossary.md).
 
+### When should I run `make status`?
+
+**`make status`** runs [`scripts/status.sh`](../scripts/status.sh) and prints a short report for the SQL Server container, API (`GET /health` liveness when possible), and Angular dev server. It **always exits `0`** — use it to see what appears to be up, not as a pass/fail gate before a pull request.
+
+| Situation | Prefer |
+|-----------|--------|
+| You forgot whether `make run-api` or `make run-frontend` is still running | `make status` |
+| Smoke tests fail and you need a quick three-layer snapshot | `make status` before `make health` or `make verify` |
+| You need CI to pass on API liveness only | `make health` — fails with non-zero when `GET /health` is wrong |
+| You need full runtime checks (JWT, login, users API, UI port) | `make verify` or `make verify-api` |
+
+Unreachable HTTP endpoints can take up to about **10 seconds per probe** — see [Why can `make status` take several seconds when a service is stopped?](#why-can-make-status-take-several-seconds-when-a-service-is-stopped). Override URLs with `API_URL` and `FRONTEND_URL` (trailing slashes are normalized in `scripts/defaults.sh`). VS Code: **Terminal → Run Task… → status**. See [scripts.md — status.sh](scripts.md#statussh), [manual-testing.md](manual-testing.md), and [glossary.md](glossary.md).
+
 ### `make ci` passes but `make verify` fails — why?
 
 `make ci` builds the API and front end and runs headless front-end unit tests (same as GitHub Actions). It does **not** start Docker, the API, or the Angular dev server. Smoke checks need a running stack:
