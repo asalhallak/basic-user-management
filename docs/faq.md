@@ -162,7 +162,7 @@ All three run unit tests **without** Docker, dev servers, or `npm ci`. Run **`ma
 | `make test-frontend` | Angular Karma once (ChromeHeadless) | Front-end TypeScript or template changes |
 | `make test` | `test-api` then `test-frontend` | You touched both stacks and already built |
 
-For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [When should I run `make test-api`?](#when-should-i-run-make-test-api), [When should I run `make test-frontend`?](#when-should-i-run-make-test-frontend), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
+For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [When should I run `make test`?](#when-should-i-run-make-test), [When should I run `make test-api`?](#when-should-i-run-make-test-api), [When should I run `make test-frontend`?](#when-should-i-run-make-test-frontend), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
 
 ### When should I run `make test-api`?
 
@@ -185,10 +185,23 @@ Run **`make test-frontend`** when you changed **Angular TypeScript, templates, o
 |-----------|--------|
 | You edited `front-end/src/` or `*.spec.ts` files | `make build-frontend` then `make test-frontend` |
 | You also want TSLint before a PR | Add **`make lint-frontend`** — CI does not run lint |
-| You changed both stacks | `make test` after `make build` — see [What is the difference between `make test`, `make test-api`, and `make test-frontend`?](#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
+| You changed both stacks | `make test` after `make build` — see [When should I run `make test`?](#when-should-i-run-make-test) |
 | Before opening a PR | `make ci` still runs production `npm run build` plus these tests |
 
 Requires `npm install` in `front-end/` (or `make install`). On Node 17+, the Makefile sets `NODE_OPTIONS=--openssl-legacy-provider` via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh). VS Code: **Terminal → Run Task… → test-frontend**. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
+
+### When should I run `make test`?
+
+Run **`make test`** when you changed **both** the .NET solution and the Angular app and want **all unit tests** in one command without the extra restore and `npm ci` steps that **`make ci`** performs. It runs **`make test-api`** then **`make test-frontend`** in sequence — same suites as CI, but only after you have already built.
+
+| Situation | Prefer |
+|-----------|--------|
+| Full-stack feature touching API and `front-end/src/` | `make build` then `make test` |
+| Only `UserManagementAPI/` or guarded docs/scripts | `make test-api` — see [When should I run `make test-api`?](#when-should-i-run-make-test-api) |
+| Only Angular sources or specs | `make test-frontend` — see [When should I run `make test-frontend`?](#when-should-i-run-make-test-frontend) |
+| Before opening a PR (lockfile-clean install + production front-end build) | `make ci` — see [When should I run `make ci`?](#when-should-i-run-make-ci) |
+
+Requires **`make build`** (or `build-api` + `build-frontend`) and **`make install`** (or existing `node_modules` plus restored NuGet packages). It does **not** start Docker or dev servers. VS Code: **Terminal → Run Task… → test** (runs the composite Makefile target). For how the three test commands differ, see [What is the difference between `make test`, `make test-api`, and `make test-frontend`?](#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend). See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
 
 ### When should I run `make ci`?
 
