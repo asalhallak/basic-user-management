@@ -48,10 +48,10 @@ make ci               # compile check before you start coding
 | You need a JWT for curl or `api-examples.http` | `make token` — see [faq.md](faq.md#when-should-i-run-make-token) |
 | Runtime behavior changed and you need full-stack smoke checks | `make verify` — see [faq.md](faq.md#when-should-i-run-make-verify) |
 | API-only runtime checks (no Angular dev server) | `make verify-api` — see [faq.md](faq.md#when-should-i-run-make-verify-api) |
-| `package-lock.json` | `make install` or `cd front-end && npm ci` |
-| `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
+| `package-lock.json` | `make install` or `cd front-end && npm ci` — see [faq.md — When should I run `make install`?](faq.md#when-should-i-run-make-install) |
+| `*.csproj` / solution | `make install` or `cd UserManagementAPI && dotnet restore` — see [faq.md — When should I run `make install`?](faq.md#when-should-i-run-make-install) |
 | `Migrations/` | `make migrate` (database container must be up) — see [faq.md](faq.md#when-should-i-run-make-migrate) |
-| `docker-compose.yml` | Review connection string alignment; `make db-down && make setup` if ports or passwords changed |
+| `docker-compose.yml` | Review connection string alignment; `make db-down && make setup` if ports or passwords changed — see [faq.md — `make db-down`](faq.md#when-should-i-run-make-db-down) and [faq.md — `make setup`](faq.md#when-should-i-run-make-setup) |
 | Docs only | No runtime steps required |
 | `UserManagementAPI/` only | `make build-api` and `make test-api` — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
 | `front-end/src/` only | `make build-frontend`, then `make test-frontend` or `make lint-frontend` as needed — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
