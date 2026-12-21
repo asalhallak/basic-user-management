@@ -89,7 +89,7 @@ Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md
 make ci
 ```
 
-When to run `make ci` versus `make build`, `make test*`, or smoke checks: [faq.md — When should I run `make ci`?](faq.md#when-should-i-run-make-ci).
+When to run `make build`, `make ci`, `make test*`, or smoke checks: [faq.md — When should I run `make build`?](faq.md#when-should-i-run-make-build), [faq.md — When should I run `make ci`?](faq.md#when-should-i-run-make-ci).
 
 When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [faq.md — When should I run `make lint-frontend`?](faq.md#when-should-i-run-make-lint-frontend) and [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
 
