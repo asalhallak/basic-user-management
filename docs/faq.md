@@ -72,6 +72,20 @@ Yes. `scripts/defaults.sh` strips trailing slashes from both variables before bu
 
 Use **`make build`** (or `make build-api` / `make build-frontend`) while iterating locally. Run **`make test`** after `make build` when you want unit tests without reinstalling npm packages. Run **`make ci`** before opening a pull request so your branch matches CI. Neither target starts Docker or dev servers — use `make verify` when you need a runtime smoke check. Details: [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences) and [glossary.md](glossary.md).
 
+### When should I run `make build`?
+
+**`make build`** runs **`make build-api`** then **`make build-frontend`**: it compiles the full solution using existing `node_modules` (no `npm ci`, no unit tests). It does not start Docker, SQL Server, or dev servers.
+
+| Situation | Prefer |
+|-----------|--------|
+| You changed both `UserManagementAPI/` and `front-end/src/` and want a quick compile | `make build` |
+| You only touched one stack | `make build-api` or `make build-frontend` — see [When should I run `make build-api` or `make build-frontend`?](#when-should-i-run-make-build-api-or-make-build-frontend) |
+| Before opening or updating a pull request | `make ci` — matches GitHub Actions (`npm ci` + unit tests) |
+| After `git pull` when `package-lock.json` or `.csproj` dependencies changed | `make install` first, then `make build` or `make ci` |
+| Strange compile errors after switching branches | `make clean` then `make build` |
+
+Run **`make test`** after `make build` when you want unit tests without reinstalling npm packages. On Node 17+, the front-end step sets `NODE_OPTIONS=--openssl-legacy-provider` via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh). VS Code: run **build-api** and **build-frontend** tasks separately, or use **ci** when you want the full GitHub Actions-equivalent pipeline. See [What is the difference between `make build` and `make ci`?](#what-is-the-difference-between-make-build-and-make-ci), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
+
 ### When should I run `make build-api` or `make build-frontend`?
 
 **`make build-api`** compiles the .NET solution only (`dotnet build` in `UserManagementAPI/`). **`make build-frontend`** runs a production Angular build via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh) and writes output under `front-end/dist/`. **`make build`** runs both in sequence. None of these targets run unit tests, run `npm ci`, or start Docker or dev servers.
