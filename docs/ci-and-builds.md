@@ -17,7 +17,7 @@ The workflow uses **.NET SDK 3.1.x** and **Node.js 16** (matching [`.nvmrc`](../
 
 ### Workflow concurrency
 
-CI uses a single concurrency group per ref (`${{ github.workflow }}-${{ github.ref }}` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) with `cancel-in-progress: true`. When you push new commits to an open pull request (or to `main`), any still-running build for that ref is cancelled so only the latest commit is verified. This avoids queueing redundant runs during rapid iteration; a cancelled run is not a test failure.
+CI uses a single concurrency group per ref (`${{ github.workflow }}-${{ github.ref }}` in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml)) with `cancel-in-progress: true`. When you push new commits to an open pull request (or to `main`), any still-running build for that ref is cancelled so only the latest commit is verified. This avoids queueing redundant runs during rapid iteration; a cancelled run is not a test failure. See [faq.md — Why did GitHub Actions cancel my CI run?](faq.md#why-did-github-actions-cancel-my-ci-run).
 
 ### Documentation sync guards
 
@@ -114,6 +114,7 @@ If CI passes locally with `make ci` but `make build` fails, run `npm ci` in `fro
 
 | Symptom | Likely cause | Fix |
 |---------|--------------|-----|
+| GitHub Actions status **cancelled** on a PR or `main` push | `cancel-in-progress` stopped an older run when a newer commit was pushed | Wait for the latest workflow run; this is not a test failure — see [faq.md — Why did GitHub Actions cancel my CI run?](faq.md#why-did-github-actions-cancel-my-ci-run) and [Workflow concurrency](#workflow-concurrency) above |
 | `dotnet build` errors | API compile or package issues | Run `make build-api` locally and fix reported errors |
 | `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, or `MakefileSyncTests` fails | Doc, script, task, or Makefile text out of sync with `AuthService`, `HealthLiveness`, `verify-stack.sh`, `.vscode/tasks.json`, or the README Makefile shortcuts table | Update all guarded paths cited in the test failure and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests) |
 | `dotnet test` fails with `libssl.so.1.1` / OpenSSL errors on Ubuntu 22.04+ | .NET Core 3.1 test host needs libssl1.1 | Install libssl1.1 as in [`.github/workflows/ci.yml`](../.github/workflows/ci.yml), or run tests on a machine with the library available |
