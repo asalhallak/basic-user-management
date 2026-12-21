@@ -12,6 +12,8 @@ make install
 make setup
 ```
 
+When to run those steps: [faq.md — `make check-deps`](faq.md#when-should-i-run-make-check-deps), [`make install`](faq.md#when-should-i-run-make-install), and [`make setup`](faq.md#when-should-i-run-make-setup).
+
 Run the stack in two terminals, then smoke-test:
 
 ```bash
@@ -70,9 +72,9 @@ Good low-risk ways to learn the codebase:
 make ci
 ```
 
-When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). See [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests).
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI) — [faq.md — `make lint-frontend`](faq.md#when-should-i-run-make-lint-frontend). See [CONTRIBUTING.md — Pull requests](../CONTRIBUTING.md#pull-requests) and [faq.md — `make ci`](faq.md#when-should-i-run-make-ci).
 
-When your change affects runtime behavior, also run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md).
+When your change affects runtime behavior, also run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md) — [faq.md — `make verify`](faq.md#when-should-i-run-make-verify) and [faq.md — `make verify-api`](faq.md#when-should-i-run-make-verify-api). For unit tests without reinstalling npm packages, use `make test` after `make build` — [faq.md — `make test`](faq.md#when-should-i-run-make-test).
 
 Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.
 
