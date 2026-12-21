@@ -176,6 +176,20 @@ These three targets overlap but serve different steps. **`make setup`** is the u
 
 `make migrate` does not start Docker — if the `db` service is down, run `make db-up` or `make setup` first. VS Code: **setup**, **db-up**, or run migrations via **setup** after **db-up**. See [database.md](database.md), [quick-start.md](quick-start.md), and [glossary.md](glossary.md).
 
+### When should I run `make setup`?
+
+**`make setup`** runs **`make db-up`** then **`make migrate`**: it starts the SQL Server container and applies pending EF Core migrations. It does **not** remove the Docker volume, so existing `Users` and `Address` rows stay on disk.
+
+| Situation | Prefer |
+|-----------|--------|
+| First clone after `make install` | `make setup` before `make run-api` or smoke checks |
+| You need container and schema in one step | `make setup` |
+| `db` is already running but `Migrations/` changed after `git pull` | `make migrate` only — see [When should I run `make migrate`?](#when-should-i-run-make-migrate) |
+| Database was stopped with `make db-down` and schema unchanged | `make db-up` — not full `setup` unless migrations may have changed |
+| Empty or corrupt database | `make db-reset` — wipes the volume, then runs `make setup` |
+
+Prerequisites: Docker with Compose V2 (`make check-deps`), and `dotnet-ef` (`make install` or `make install-ef`). VS Code: **Terminal → Run Task… → setup**. For how `setup` relates to `db-up` and `migrate`, see [What is the difference between `make setup`, `make db-up`, and `make migrate`?](#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate). See [quick-start.md](quick-start.md), [database.md — Start and stop](database.md#start-and-stop), and [glossary.md](glossary.md).
+
 ### When should I run `make migrate`?
 
 **`make migrate`** runs [`wait-for-db.sh`](../scripts/wait-for-db.sh) until the SQL Server container is ready, then applies pending EF Core migrations with `dotnet ef database update`. The Makefile retries the EF step up to **three** times with **5 seconds** between failures when the container is healthy but the first connection still fails. It does **not** start Docker or wipe the volume — existing `Users` and `Address` rows stay on disk.

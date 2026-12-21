@@ -64,6 +64,7 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Match CI exactly | `make ci` | Uses `npm ci` (clean install from lockfile) — see [faq.md](faq.md#when-should-i-run-make-ci) |
 | Install dependencies | `make install` | `npm install`, `dotnet restore`, and `install-ef` after clone or lockfile changes — see [faq.md](faq.md#when-should-i-run-make-install) |
 | EF global tool only | `make install-ef` | When `check-deps` warns `dotnet-ef` is missing or `make migrate` cannot find `dotnet ef` — see [faq.md](faq.md#when-should-i-run-make-install-ef) |
+| First-time database bootstrap | `make setup` | `make db-up` then `make migrate` — see [faq.md](faq.md#when-should-i-run-make-setup) |
 | Start SQL Server container | `make db-up` | `docker compose up -d` for `db`; does not run migrations — see [faq.md](faq.md#when-should-i-run-make-db-up) |
 | Apply EF Core migrations | `make migrate` | After `git pull` when `Migrations/` changed; `db` must be up — see [faq.md](faq.md#when-should-i-run-make-migrate) |
 | Run API dev server | `make run-api` | Foreground on port `5000`; pair with `make setup` / `make db-up` for database-backed routes — see [faq.md](faq.md#when-should-i-run-make-run-api) |

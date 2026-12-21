@@ -72,6 +72,7 @@ Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md
 
 | Goal | Command | Notes |
 |------|---------|-------|
+| First clone or need container plus schema | `make setup` | `db-up` + `migrate` — see [faq.md](faq.md#when-should-i-run-make-setup) |
 | Start SQL Server after `db-down` | `make db-up` | Keeps existing data in the Docker volume — see [faq.md](faq.md#when-should-i-run-make-db-up) |
 | Stop services | `make db-down` | Stops SQL Server container; API and front end stop when you close their terminals — see [faq.md](faq.md#when-should-i-run-make-db-down) |
 | Debug SQL Server startup | `make db-logs` | Follow container logs (**Ctrl+C** stops tailing only) — see [faq.md](faq.md#when-should-i-run-make-db-logs) |
