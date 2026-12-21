@@ -67,7 +67,7 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 | `make db-logs` | Follow SQL Server container logs |
 | `make db-reset` | Wipe data and re-apply migrations |
 
-Database connection details, migrations, and sqlcmd examples: [database.md](database.md).
+Not sure which command fits your situation? See [faq.md](faq.md) — each `make` target above has a **When should I run…** entry (search the page for `make help`, `make ci`, `make test`, or `make verify`). Database connection details, migrations, and sqlcmd examples: [database.md](database.md).
 
 ## Before opening a pull request
 
@@ -77,7 +77,7 @@ From the repository root:
 make ci
 ```
 
-When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When runtime behavior changed, run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md).
+When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI) — see [faq.md — When should I run `make lint-frontend`?](faq.md#when-should-i-run-make-lint-frontend). When runtime behavior changed, run `make verify` (or `make verify-api` for API-only work) and follow [manual-testing.md](manual-testing.md); see [faq.md — `make verify`](faq.md#when-should-i-run-make-verify) and [faq.md — `make verify-api`](faq.md#when-should-i-run-make-verify-api). For how `make ci` compares to `make test` / `make build`, see [faq.md — `make ci`](faq.md#when-should-i-run-make-ci) and [faq.md — `make test`](faq.md#when-should-i-run-make-test).
 
 Documentation-only changes don't require `make verify`; `make ci` is still the minimum check before opening a PR.
 
