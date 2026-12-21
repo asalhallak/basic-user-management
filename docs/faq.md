@@ -358,22 +358,27 @@ Use `make health` when you only need to confirm the API process is listening (fo
 |-----------|--------|
 | Before opening a PR when API routes, auth, database, scripts, or front-end API calls changed | `make setup`, `make run-api`, `make run-frontend`, then `make verify` |
 | `make ci` is green but you touched runtime behavior | `make verify` — CI does not start Docker or dev servers |
-| API, auth, or scripts only (no UI or port `4200`) | `make verify-api` — see [When should I use `make verify-api` instead of `make verify`?](#when-should-i-use-make-verify-api-instead-of-make-verify) |
+| API, auth, or scripts only (no UI or port `4200`) | `make verify-api` — see [When should I run `make verify-api`?](#when-should-i-run-make-verify-api) |
 | Documentation-only or compile-only changes | `make ci` — skip verify |
 | You only need API liveness before `make token` | `make health` — not the full smoke script |
 
 Requires Docker (`make setup` or `make db-up`), a running API (`make run-api`), and **`make run-frontend`** for the default target (or use **`make verify-api`** with `SKIP_FRONTEND=1`). VS Code: **Terminal → Run Task… → verify**. When verify fails after a green CI run, see [`make ci` passes but `make verify` fails — why?](#make-ci-passes-but-make-verify-fails--why). See [manual-testing.md](manual-testing.md), [scripts.md — verify-stack.sh](scripts.md#verify-stacksh), and [glossary.md](glossary.md).
 
-### When should I use `make verify-api` instead of `make verify`?
+### When should I run `make verify-api`?
 
-Both run [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) and fail on the first problem. **`make verify-api`** sets `SKIP_FRONTEND=1`, so the script does **not** require `make run-frontend` or a reachable `http://localhost:4200`.
+**`make verify-api`** runs the same [`scripts/verify-stack.sh`](../scripts/verify-stack.sh) as **`make verify`**, but sets **`SKIP_FRONTEND=1`**, so the script skips the Angular dev server probe on port `4200`. You still get the SQL Server container check, API liveness (`GET /health`), JWT guards on user routes, login validation, authenticated `GET /users`, and the missing-id `404` check. The script **fails on the first check** that does not pass and exits non-zero.
 
-| Situation | Command |
-|-----------|---------|
-| API, auth, database, or script changes only | `make setup`, `make run-api`, then `make verify-api` |
-| Front-end or end-to-end UI behavior changed | Also run `make run-frontend` and `make verify` |
+| Situation | Prefer |
+|-----------|--------|
+| Before opening a PR when only the API, auth, database, or `scripts/` smoke paths changed | `make setup`, `make run-api`, then `make verify-api` — no `make run-frontend` |
+| You are on the [API-only workflow](day-2-workflows.md#api-only-workflow) (REST Client or curl) | `make verify-api` after `make run-api` |
+| Front-end templates, routing, or UI behavior changed | `make run-frontend` and **`make verify`** — see [When should I run `make verify`?](#when-should-i-run-make-verify) |
+| Documentation-only or compile-only changes | `make ci` — skip smoke scripts |
+| You only need a JWT or API liveness | `make token` or `make health` — not the full smoke script |
 
-`make ci` still does not replace either smoke target — it does not start Docker or dev servers. See [manual-testing.md](manual-testing.md) and [glossary.md](glossary.md).
+Requires Docker (`make setup` or `make db-up`) and a running API (`make run-api`). It does **not** require the Angular dev server. Equivalent to `SKIP_FRONTEND=1 make verify`. VS Code: **Terminal → Run Task… → verify-api**. When smoke tests fail after a green CI run, see [`make ci` passes but `make verify` fails — why?](#make-ci-passes-but-make-verify-fails--why). See [manual-testing.md](manual-testing.md), [scripts.md — verify-stack.sh](scripts.md#verify-stacksh), and [glossary.md](glossary.md).
+
+`make ci` still does not replace `make verify-api` — CI does not start Docker or dev servers.
 
 ### Why can `make status` take several seconds when a service is stopped?
 

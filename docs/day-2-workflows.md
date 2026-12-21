@@ -46,7 +46,8 @@ make ci               # compile check before you start coding
 | Unsure which dev servers or Docker are running | `make status` — see [faq.md](faq.md#when-should-i-run-make-status) |
 | API is running but smoke tests fail immediately | `make health` — see [faq.md](faq.md#when-should-i-run-make-health) |
 | You need a JWT for curl or `api-examples.http` | `make token` — see [faq.md](faq.md#when-should-i-run-make-token) |
-| Runtime behavior changed and you need full-stack smoke checks | `make verify` (or `make verify-api` API-only) — see [faq.md](faq.md#when-should-i-run-make-verify) |
+| Runtime behavior changed and you need full-stack smoke checks | `make verify` — see [faq.md](faq.md#when-should-i-run-make-verify) |
+| API-only runtime checks (no Angular dev server) | `make verify-api` — see [faq.md](faq.md#when-should-i-run-make-verify-api) |
 | `package-lock.json` | `make install` or `cd front-end && npm ci` |
 | `*.csproj` / solution | `cd UserManagementAPI && dotnet restore` |
 | `Migrations/` | `make migrate` (database container must be up) — see [faq.md](faq.md#when-should-i-run-make-migrate) |
@@ -59,7 +60,7 @@ If migrations fail with a connection error, wait 15–30 seconds after `make db-
 
 ## API-only workflow
 
-You can develop and test the back end without the Angular dev server:
+You can develop and test the back end without the Angular dev server. When to run API-only smoke checks: [faq.md — When should I run `make verify-api`?](faq.md#when-should-i-run-make-verify-api).
 
 ```bash
 make setup
