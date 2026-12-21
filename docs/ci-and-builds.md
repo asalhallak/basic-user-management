@@ -72,9 +72,9 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | Running services snapshot | `make status` | Informational Docker/API/front-end report (always exit `0`) — see [faq.md](faq.md#when-should-i-run-make-status) |
 | API liveness only | `make health` | Strict `GET /health` contract; fails fast with non-zero exit — see [faq.md](faq.md#when-should-i-run-make-health) |
 | JWT for curl or REST Client | `make token` | Health check then dev login; prints token on stdout — see [faq.md](faq.md#when-should-i-run-make-token) |
-| Quick local build | `make build` | Uses existing `node_modules`; faster for iterative work |
-| API compile only | `make build-api` | .NET solution only |
-| Front-end production build | `make build-frontend` | Angular `dist/` output |
+| Quick local build | `make build` | Uses existing `node_modules`; faster for iterative work — see [faq.md](faq.md#what-is-the-difference-between-make-build-and-make-ci) |
+| API compile only | `make build-api` | .NET solution only — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
+| Front-end production build | `make build-frontend` | Angular `dist/` output — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
 | All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) — see [faq.md](faq.md#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
 | API unit tests | `make test-api` | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) |
 | Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI |
