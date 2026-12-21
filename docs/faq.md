@@ -72,6 +72,20 @@ Yes. `scripts/defaults.sh` strips trailing slashes from both variables before bu
 
 Use **`make build`** (or `make build-api` / `make build-frontend`) while iterating locally. Run **`make test`** after `make build` when you want unit tests without reinstalling npm packages. Run **`make ci`** before opening a pull request so your branch matches CI. Neither target starts Docker or dev servers — use `make verify` when you need a runtime smoke check. Details: [ci-and-builds.md — CI vs local build differences](ci-and-builds.md#ci-vs-local-build-differences) and [glossary.md](glossary.md).
 
+### When should I run `make build-api` or `make build-frontend`?
+
+**`make build-api`** compiles the .NET solution only (`dotnet build` in `UserManagementAPI/`). **`make build-frontend`** runs a production Angular build via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh) and writes output under `front-end/dist/`. **`make build`** runs both in sequence. None of these targets run unit tests, run `npm ci`, or start Docker or dev servers.
+
+| Situation | Prefer |
+|-----------|--------|
+| You changed only C# under `UserManagementAPI/` | `make build-api`, then `make test-api` when you want tests |
+| You changed only files under `front-end/src/` | `make build-frontend`, then `make test-frontend` or `make lint-frontend` as needed |
+| You touched both stacks | `make build` or run `build-api` and `build-frontend` separately |
+| Before opening a pull request | `make ci` — matches GitHub Actions (`npm ci` + headless tests) |
+| Strange compile errors after switching branches | `make clean` then `make build` or targeted `build-*` targets |
+
+Requires `make install` (or at least existing `node_modules` and restored NuGet packages). On Node 17+, the Makefile sets `NODE_OPTIONS=--openssl-legacy-provider` for `build-frontend` the same way as `make run-frontend` and `make ci`. See [What is the difference between `make build` and `make ci`?](#what-is-the-difference-between-make-build-and-make-ci), [What is the difference between `make test`, `make test-api`, and `make test-frontend`?](#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
+
 ### When should I run `make install`?
 
 Run **`make install`** once after cloning the repository, on a new machine, or whenever `package-lock.json` or a `.csproj` / `packages.config` dependency changes. It runs `npm install` in `front-end/`, `dotnet restore` in `UserManagementAPI/`, and **`make install-ef`** so the global `dotnet-ef` tool is available for `make migrate`.
