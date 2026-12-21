@@ -53,8 +53,8 @@ make ci               # compile check before you start coding
 | `Migrations/` | `make migrate` (database container must be up) — see [faq.md](faq.md#when-should-i-run-make-migrate) |
 | `docker-compose.yml` | Review connection string alignment; `make db-down && make setup` if ports or passwords changed — see [faq.md — `make db-down`](faq.md#when-should-i-run-make-db-down) and [faq.md — `make setup`](faq.md#when-should-i-run-make-setup) |
 | Docs only | No runtime steps required |
-| `UserManagementAPI/` only | `make build-api` and `make test-api` — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
-| `front-end/src/` only | `make build-frontend`, then `make test-frontend` or `make lint-frontend` as needed — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
+| `UserManagementAPI/` only | `make build-api` and `make test-api` — see [faq.md — `make test-api`](faq.md#when-should-i-run-make-test-api) and [faq.md — `make build-api` / `make build-frontend`](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
+| `front-end/src/` only | `make build-frontend`, then `make test-frontend` or `make lint-frontend` as needed — see [faq.md — `make test-frontend`](faq.md#when-should-i-run-make-test-frontend) and [faq.md — `make build-api` / `make build-frontend`](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
 
 If migrations fail with a connection error, wait 15–30 seconds after `make db-up`, or run `make db-logs` to watch SQL Server startup.
 
