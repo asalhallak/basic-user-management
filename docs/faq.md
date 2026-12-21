@@ -162,7 +162,33 @@ All three run unit tests **without** Docker, dev servers, or `npm ci`. Run **`ma
 | `make test-frontend` | Angular Karma once (ChromeHeadless) | Front-end TypeScript or template changes |
 | `make test` | `test-api` then `test-frontend` | You touched both stacks and already built |
 
-For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
+For a pull request, **`make ci`** still matches GitHub Actions (restore, build, test, `npm ci`, production front-end build, and headless tests). Use the `make test*` targets for faster feedback after a local build. See [When should I run `make test-api`?](#when-should-i-run-make-test-api), [When should I run `make test-frontend`?](#when-should-i-run-make-test-frontend), [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents), and [glossary.md](glossary.md).
+
+### When should I run `make test-api`?
+
+Run **`make test-api`** when you changed the **.NET solution** and want fast feedback without running Angular tests or `npm ci`. It runs the same xUnit suite as GitHub Actions, including **documentation sync guards** (`DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, `MakefileSyncTests`).
+
+| Situation | Prefer |
+|-----------|--------|
+| You edited `UserManagementAPI/`, shell scripts, Makefile, or guarded docs | `make build-api` then `make test-api` |
+| You only changed `front-end/src/` | `make test-frontend` — see [When should I run `make test-frontend`?](#when-should-i-run-make-test-frontend) |
+| Before opening a PR (full CI parity) | `make ci` — see [When should I run `make ci`?](#when-should-i-run-make-ci) |
+| Sync guard failure after README/Makefile/script edits | Fix every path cited in the test output and [solution-structure.md — UserManagement.API.Tests](solution-structure.md#usermanagementapitests), then re-run `make test-api` |
+
+Run **`make build-api`** (or `make build`) first so `dotnet test` can use compiled assemblies. On Ubuntu 22.04+, a missing `libssl.so.1.1` error means install **libssl1.1** as described in [ci-and-builds.md — .NET Core 3.1 and OpenSSL on Ubuntu](ci-and-builds.md#net-core-31-and-openssl-on-ubuntu). VS Code: **Terminal → Run Task… → test-api**. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
+
+### When should I run `make test-frontend`?
+
+Run **`make test-frontend`** when you changed **Angular TypeScript, templates, or Karma specs** and want headless unit tests without rebuilding the API or running xUnit. It uses the same Karma command as CI (`ChromeHeadless`, single run).
+
+| Situation | Prefer |
+|-----------|--------|
+| You edited `front-end/src/` or `*.spec.ts` files | `make build-frontend` then `make test-frontend` |
+| You also want TSLint before a PR | Add **`make lint-frontend`** — CI does not run lint |
+| You changed both stacks | `make test` after `make build` — see [What is the difference between `make test`, `make test-api`, and `make test-frontend`?](#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
+| Before opening a PR | `make ci` still runs production `npm run build` plus these tests |
+
+Requires `npm install` in `front-end/` (or `make install`). On Node 17+, the Makefile sets `NODE_OPTIONS=--openssl-legacy-provider` via [`scripts/npm-front-end.sh`](../scripts/npm-front-end.sh). VS Code: **Terminal → Run Task… → test-frontend**. See [ci-and-builds.md — Local equivalents](ci-and-builds.md#local-equivalents) and [glossary.md](glossary.md).
 
 ### When should I run `make ci`?
 

@@ -79,8 +79,8 @@ A green CI badge means the solution builds; it does not prove the stack runs end
 | API compile only | `make build-api` | .NET solution only — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
 | Front-end production build | `make build-frontend` | Angular `dist/` output — see [faq.md](faq.md#when-should-i-run-make-build-api-or-make-build-frontend) |
 | All unit tests | `make test` | Runs `test-api` then `test-frontend` (run after `make build`) — see [faq.md](faq.md#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
-| API unit tests | `make test-api` | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) — see [faq.md](faq.md#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
-| Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI — see [faq.md](faq.md#what-is-the-difference-between-make-test-make-test-api-and-make-test-frontend) |
+| API unit tests | `make test-api` | Same xUnit run as CI, including documentation sync guards (run after `make build-api`) — see [faq.md](faq.md#when-should-i-run-make-test-api) |
+| Front-end unit tests | `make test-frontend` | Headless Karma run; same command as CI — see [faq.md](faq.md#when-should-i-run-make-test-frontend) |
 | Front-end lint | `make lint-frontend` | TSLint via `scripts/npm-front-end.sh run lint`; not run in CI — see [faq.md](faq.md#when-should-i-run-make-lint-frontend) |
 | Remove build artifacts | `make clean` | Deletes `bin`/`obj` and `front-end/dist` — see [faq.md](faq.md#when-should-i-run-make-clean) |
 | Full runtime smoke check | `make verify` | `verify-stack.sh` (37 checks through JWT, login, authenticated users, missing-id `404`; requires Docker, running API, and Angular dev server). See [faq.md](faq.md#when-should-i-run-make-verify). Step list: [scripts.md — verify-stack.sh](scripts.md#verify-stacksh) |
