@@ -14,12 +14,16 @@ Formatting and line-ending rules are documented in [docs/coding-standards.md](do
    make check-deps
    ```
 
+   When to run it: [docs/faq.md — `make check-deps`](docs/faq.md#when-should-i-run-make-check-deps).
+
 4. Install dependencies and prepare the database:
 
    ```bash
    make install
    make setup
    ```
+
+   When to run those: [docs/faq.md — `make install`](docs/faq.md#when-should-i-run-make-install) and [`make setup`](docs/faq.md#when-should-i-run-make-setup).
 
 ## Local development workflow
 
@@ -45,13 +49,15 @@ make health     # same liveness probe as verify-stack uses first
 make verify-api
 ```
 
+When to use each smoke command: [docs/faq.md — `make run-api`](docs/faq.md#when-should-i-run-make-run-api), [`make run-frontend`](docs/faq.md#when-should-i-run-make-run-frontend), [`make status`](docs/faq.md#when-should-i-run-make-status), [`make health`](docs/faq.md#when-should-i-run-make-health), [`make verify`](docs/faq.md#when-should-i-run-make-verify), and [`make verify-api`](docs/faq.md#when-should-i-run-make-verify-api).
+
 ### API testing
 
 - **Documentation index:** See [`docs/README.md`](docs/README.md) for script usage, environment variables, and related assets. Per-script behavior and Makefile equivalents: [`docs/scripts.md`](docs/scripts.md).
 - **VS Code:** See [`docs/vscode-setup.md`](docs/vscode-setup.md) for debugging the API (F5), workspace tasks, and extension setup.
 - **REST Client:** Follow [`docs/rest-client-guide.md`](docs/rest-client-guide.md), then open [`docs/api-examples.http`](docs/api-examples.http) in VS Code or a JetBrains IDE. The [recommended extensions](.vscode/extensions.json) include REST Client.
-- **API liveness:** Run `make health` or [`scripts/health.sh`](scripts/health.sh) to confirm `GET /health` returns `200` before longer smoke tests.
-- **curl:** Use [`scripts/get-token.sh`](scripts/get-token.sh) or `make token`, then follow the examples in [README — Try it with curl](README.md#try-it-with-curl).
+- **API liveness:** Run `make health` or [`scripts/health.sh`](scripts/health.sh) to confirm `GET /health` returns `200` before longer smoke tests — see [docs/faq.md — `make health`](docs/faq.md#when-should-i-run-make-health).
+- **curl:** Use [`scripts/get-token.sh`](scripts/get-token.sh) or `make token`, then follow the examples in [README — Try it with curl](README.md#try-it-with-curl) and [docs/faq.md — `make token`](docs/faq.md#when-should-i-run-make-token).
 
 ### Builds
 
@@ -64,6 +70,8 @@ make lint-frontend  # TSLint on the Angular app (not part of CI; run for TS/HTML
 make ci             # Same steps as GitHub Actions (restore + npm ci + production build + tests)
 make clean          # Remove .NET bin/obj and front-end dist (before a fresh build)
 ```
+
+When to run each build target: [docs/faq.md — `make build`](docs/faq.md#when-should-i-run-make-build), [`make build-api` / `make build-frontend`](docs/faq.md#when-should-i-run-make-build-api-or-make-build-frontend), [`make test`](docs/faq.md#when-should-i-run-make-test), [`make test-api`](docs/faq.md#when-should-i-run-make-test-api), [`make test-frontend`](docs/faq.md#when-should-i-run-make-test-frontend), [`make lint-frontend`](docs/faq.md#when-should-i-run-make-lint-frontend), [`make ci`](docs/faq.md#when-should-i-run-make-ci), and [`make clean`](docs/faq.md#when-should-i-run-make-clean).
 
 CI runs `make ci` on every push and pull request to `main` (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)). For what CI covers (and does not), how it differs from `make build` and `make verify`, and common failure fixes, see [`docs/ci-and-builds.md`](docs/ci-and-builds.md).
 
@@ -80,7 +88,7 @@ CI runs `make ci` on every push and pull request to `main` (see [`.github/workfl
 ## Pull requests
 
 1. Branch from `main` with a descriptive name (for example `docs/add-troubleshooting-note`).
-2. Run `make ci` (or `make build` during iteration). When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI). When your change affects runtime behavior, also run `make health` and then `make verify` (full stack) or `make verify-api` (API, auth, database, or scripts only), and follow the [manual testing checklist](docs/manual-testing.md).
+2. Run `make ci` (or `make build` during iteration) — [docs/faq.md — `make ci`](docs/faq.md#when-should-i-run-make-ci) and [`make build`](docs/faq.md#when-should-i-run-make-build). When you change Angular TypeScript or templates, also run `make lint-frontend` (TSLint is not part of CI) — see [docs/faq.md — `make lint-frontend`](docs/faq.md#when-should-i-run-make-lint-frontend). When your change affects runtime behavior, also run `make health` and then `make verify` (full stack) or `make verify-api` (API, auth, database, or scripts only), and follow the [manual testing checklist](docs/manual-testing.md); see [docs/faq.md — `make health`](docs/faq.md#when-should-i-run-make-health), [`make verify`](docs/faq.md#when-should-i-run-make-verify), and [`make verify-api`](docs/faq.md#when-should-i-run-make-verify-api).
 3. Open a pull request against `main`. GitHub pre-fills [`.github/pull_request_template.md`](.github/pull_request_template.md) with a short checklist—fill in the summary and check applicable boxes.
 4. Link related issues when applicable.
 
