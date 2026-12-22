@@ -2,6 +2,8 @@
 
 How an HTTP request moves through the ASP.NET Core API from the network to SQL Server and back. For endpoint shapes and example JSON, see [api-responses.md](api-responses.md). For where to edit code, see [code-map.md](code-map.md).
 
+For short answers on middleware order vs CORS/JWT behavior, `GET /health` vs smoke scripts, and common `401` / `404` outcomes on protected routes, see [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), [faq.md — Authentication and users](faq.md#authentication-and-users), and [faq.md — API behavior](faq.md#api-behavior).
+
 ## HTTP pipeline
 
 `Startup.Configure` wires middleware in this order:
@@ -119,3 +121,4 @@ Controllers receive services through constructor injection.
 - [api-errors.md](api-errors.md) — `401`, constraint failures, and missing-user edge cases
 - [database.md](database.md) — connection string, migrations, and inspection
 - [code-map.md](code-map.md) — file locations when changing endpoints or persistence
+- [faq.md](faq.md) — pipeline-related smoke commands, JWT/session pitfalls, and status-code FAQs
