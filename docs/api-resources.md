@@ -4,6 +4,8 @@ Request and response shapes for `/api/v1` endpoints. DTO classes live in `UserMa
 
 For example response bodies, see [api-responses.md](api-responses.md). For entity ↔ database mapping, see [domain-model.md](domain-model.md). For AutoMapper usage in controllers, see [automapper-mapping.md](automapper-mapping.md).
 
+For short answers on `userName` (login) vs `loginName` (user records), whitespace-only validation `400`s, and duplicate `loginName` `409`s, see [faq.md — Authentication and users](faq.md#authentication-and-users) and [faq.md — API behavior](faq.md#api-behavior).
+
 ## Overview
 
 ```mermaid
@@ -162,3 +164,4 @@ The Angular register form still uses legacy tutorial labels in the UI (`username
 - [automapper-mapping.md](automapper-mapping.md) — mapping profile and controller usage
 - [front-end-models.md](front-end-models.md) — Angular form fields vs API JSON
 - [code-map.md](code-map.md) — where to change endpoints and DTOs
+- [faq.md](faq.md) — login field naming, validation edge cases, and duplicate user handling

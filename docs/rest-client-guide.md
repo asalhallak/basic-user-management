@@ -2,6 +2,8 @@
 
 Step-by-step instructions for exercising the API with [`api-examples.http`](api-examples.http) in VS Code or a JetBrains IDE. For response shapes, see [api-responses.md](api-responses.md).
 
+For short answers on dev login defaults, refreshing JWTs after `401`, `make token` vs re-sending **Log in**, and `GET /health` vs smoke scripts, see [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined), [faq.md — Authentication and users](faq.md#authentication-and-users), [faq.md — When should I run `make token`?](faq.md#when-should-i-run-make-token), and [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify).
+
 ## Prerequisites
 
 1. Start the API: `make run-api` (listens on `http://localhost:5000`).
@@ -113,3 +115,4 @@ Run `make test-api` (or `make ci`) before opening a PR — sync guard failures p
 - [api-responses.md](api-responses.md) — example JSON response bodies
 - [quick-start.md](quick-start.md) — install and run the stack
 - [README — API examples (HTTP Client)](../README.md#api-examples-http-client)
+- [faq.md](faq.md) — REST Client / `api-examples.http` credentials, `make token`, and protected-route `401` pitfalls
