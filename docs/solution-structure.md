@@ -1,6 +1,6 @@
 # Solution structure
 
-How the .NET solution and Angular app are organized. For where to change behavior, see [code-map.md](code-map.md). For pinned versions, see [technology-stack.md](technology-stack.md).
+How the .NET solution and Angular app are organized. For where to change behavior, see [code-map.md](code-map.md). For pinned versions, see [technology-stack.md](technology-stack.md). When you are unsure which `make` target to run while exploring the tree, see [faq.md](faq.md) (for example [setup vs `db-up` vs `migrate`](faq.md#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate) and [health vs `status` vs `verify`](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify)).
 
 ## Overview
 
