@@ -1,6 +1,6 @@
 # CI and local builds
 
-How GitHub Actions verifies changes and how to run the same checks on your machine. For day-to-day setup, see [quick-start.md](quick-start.md). For pull request expectations, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+How GitHub Actions verifies changes and how to run the same checks on your machine. For day-to-day setup, see [quick-start.md](quick-start.md). For pull request expectations, see [CONTRIBUTING.md](../CONTRIBUTING.md). For when to run `make ci`, `make test`, and the other Makefile targets in the tables below, see [faq.md](faq.md).
 
 ## What CI runs
 
@@ -157,6 +157,9 @@ flowchart LR
 
 ## Related docs
 
+- [faq.md](faq.md) — when to run `make ci`, `make test`, `make test-api`, `make test-frontend`, and `make lint-frontend`
+- [faq.md — Why did GitHub Actions cancel my CI run?](faq.md#why-did-github-actions-cancel-my-ci-run)
+- [faq.md — What is the difference between `make build` and `make ci`?](faq.md#what-is-the-difference-between-make-build-and-make-ci)
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — pull request checklist
 - [README — Continuous integration](../README.md#continuous-integration)
 - [README — Testing](../README.md#testing) — unit test scope and documentation sync guards
