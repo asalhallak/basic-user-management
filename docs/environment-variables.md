@@ -2,6 +2,8 @@
 
 A single index of settings used across Docker, the API, the Angular app, shell scripts, and CI. Values must stay aligned when you change ports or passwords locally.
 
+For short answers on script overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`), smoke commands (`make token`, `make verify`), and common misconfiguration pitfalls, see [faq.md](faq.md).
+
 ## Quick alignment checklist
 
 When changing local ports or credentials, update these together:
@@ -119,6 +121,7 @@ User records in SQL Server are separate from login accounts. See [README — Aut
 
 ## Related docs
 
+- [faq.md](faq.md) — script variables, smoke targets, and configuration pitfalls
 - [database.md](database.md) — connection string, migrations, sqlcmd, reset
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login, token signing, and bearer validation
 - [front-end-auth.md](front-end-auth.md) — JWT storage and interceptors
