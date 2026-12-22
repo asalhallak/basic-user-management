@@ -1,6 +1,6 @@
 # Code map
 
-A quick reference for where to change common behavior. For architecture and setup, see the [repository README](../README.md).
+A quick reference for where to change common behavior. For architecture and setup, see the [repository README](../README.md). When you are unsure which `make` target to run while editing, see [faq.md](faq.md) (for example [setup vs `db-up` vs `migrate`](faq.md#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate) and [health vs `status` vs `verify`](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify)).
 
 ## By task
 
@@ -36,7 +36,7 @@ dotnet ef migrations add <MigrationName> --startup-project ../UserManagement.API
 make migrate   # or: dotnet ef database update --startup-project ../UserManagement.API
 ```
 
-Document any new setup steps in the README if migrations require manual intervention.
+When to run `make migrate` versus a full `make setup`: [faq.md — setup vs `db-up` vs `migrate`](faq.md#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate). Document any new setup steps in the README if migrations require manual intervention.
 
 ## API-only development
 
@@ -51,6 +51,8 @@ make token         # GET /health, then JWT for curl or docs/api-examples.http
 ```
 
 Use [`api-examples.http`](api-examples.http) or the [curl examples](../README.md#try-it-with-curl) in the README. Expected response shapes are in [api-responses.md](api-responses.md).
+
+When to run API-only smoke checks: [faq.md — `make verify-api`](faq.md#when-should-i-run-make-verify-api), [`make health`](faq.md#when-should-i-run-make-health), and [`make token`](faq.md#when-should-i-run-make-token).
 
 ## API endpoints (V1)
 
@@ -94,6 +96,7 @@ Route definitions: `front-end/src/app/app-routing.module.ts`, `auth/auth-routing
 - [api-request-flow.md](api-request-flow.md) — middleware pipeline and controller → service → repository flow
 - [database.md](database.md) — connection settings, migrations, sqlcmd, and reset
 - [quick-start.md](quick-start.md) — install, run, verify
+- [faq.md](faq.md) — short answers for Makefile targets, auth vs user records, and common pitfalls
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login, JWT signing, and bearer validation
 - [front-end-auth.md](front-end-auth.md) — JWT storage, interceptors, and route guards
 - [front-end-interceptors.md](front-end-interceptors.md) — JwtInterceptor, ErrorInterceptor, chain order, and error re-throw flow
