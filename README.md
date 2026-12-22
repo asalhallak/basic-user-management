@@ -280,6 +280,9 @@ The script checks the database container, confirms `GET /health` returns `200`, 
 | `FRONTEND_URL` | `http://localhost:4200` | Angular dev server to smoke-check |
 | `AUTH_USER` | `admin` | Login username for the auth check |
 | `AUTH_PASSWORD` | `123456789` | Login password for the auth check |
+| `HEALTH_LIVENESS_HEALTHY_BODY` | `Healthy` | Expected plain-text body for HTTP `200` on `GET /health` (mirrors `HealthLiveness.HealthyBody` in the API) |
+| `HEALTH_LIVENESS_UNHEALTHY_BODY` | `Unhealthy` | Recognized body for HTTP `503` when registered health checks fail |
+| `HEALTH_LIVENESS_CONTENT_TYPE` | `text/plain` | Expected `Content-Type` prefix for `GET /health` |
 | `SKIP_FRONTEND` | `0` | Set to `1` to skip the front-end check (API-only workflow) |
 
 Override defaults when needed:
