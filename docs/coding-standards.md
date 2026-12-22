@@ -57,6 +57,7 @@ For the full contributor workflow, see [CONTRIBUTING.md](../CONTRIBUTING.md) and
 
 ## Related docs
 
+- [faq.md](faq.md) — when to run `make ci`, avoiding formatting-only diffs, and common pitfalls
 - [vscode-setup.md](vscode-setup.md) — recommended extensions and workspace settings
 - [onboarding.md](onboarding.md) — setup and first tasks
 - [code-map.md](code-map.md) — where to change API, auth, and UI code
