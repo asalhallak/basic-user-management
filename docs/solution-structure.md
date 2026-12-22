@@ -1,6 +1,6 @@
 # Solution structure
 
-How the .NET solution and Angular app are organized. For where to change behavior, see [code-map.md](code-map.md). For pinned versions, see [technology-stack.md](technology-stack.md).
+How the .NET solution and Angular app are organized. For where to change behavior, see [code-map.md](code-map.md). For pinned versions, see [technology-stack.md](technology-stack.md). For when to run `make test-api` after Makefile or guarded-doc edits and how sync guard failures map to [UserManagement.API.Tests](#usermanagementapitests), see [faq.md — When should I run `make test-api`?](faq.md#when-should-i-run-make-test-api).
 
 ## Overview
 
@@ -159,6 +159,7 @@ Top-level routing is in `app-routing.module.ts`. Feature modules define their ow
 
 ## Related docs
 
+- [faq.md](faq.md) — `make test-api`, documentation sync guards, and common setup questions
 - [cors-configuration.md](cors-configuration.md) — cross-origin policy for Angular ↔ API
 - [code-map.md](code-map.md) — where to change endpoints, auth, schema, and UI
 - [api-request-flow.md](api-request-flow.md) — HTTP pipeline and controller → SQL flow
