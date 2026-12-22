@@ -2,6 +2,8 @@
 
 What to expect when requests fail or hit unusual inputs. For successful response shapes, see [api-responses.md](api-responses.md). For request examples, see [api-examples.http](api-examples.http).
 
+For short answers to common auth `401`, session expiry, duplicate `loginName` `409`, and validation `400` cases, see [faq.md — Authentication and users](faq.md#authentication-and-users) and [faq.md — API behavior](faq.md#api-behavior).
+
 This sample API intentionally keeps validation and error handling minimal. The tables below describe **current behavior**, including gaps you may want to fix when extending the project.
 
 ## Authentication
@@ -69,6 +71,7 @@ In **non-Development** environments, unhandled exceptions return a generic `500`
 
 ## Related docs
 
+- [faq.md](faq.md) — `userName` vs `loginName`, JWT/session pitfalls, and when `GET /users/{id}` returns `404`
 - [api-responses.md](api-responses.md) — success response JSON
 - [api-examples.http](api-examples.http) — includes invalid-login, missing-field `400` cases, missing-token examples, and expired JWT `401` cases on all user routes
 - [code-map.md](code-map.md) — where to change `UsersController` and `UsersService`
