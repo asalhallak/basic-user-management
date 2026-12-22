@@ -2,6 +2,8 @@
 
 How the Angular app and ASP.NET Core API each enforce authentication independently. For JWT signing and bearer validation on the API, see [api-jwt-authentication.md](api-jwt-authentication.md). For Angular session storage and interceptors, see [front-end-auth.md](front-end-auth.md).
 
+For short answers on `userName` vs `loginName`, why guards can pass while API calls return `401`, database users vs dev login, and the `returnUrl` query parameter, see [faq.md — Authentication and users](faq.md#authentication-and-users).
+
 ## Why two layers exist
 
 Full-stack apps typically check auth in **two places**:
@@ -202,3 +204,4 @@ See [README — Authentication vs user data](../README.md#authentication-vs-user
 - [api-controllers.md](api-controllers.md) — `[Authorize]` on `UsersController`
 - [improvement-ideas.md](improvement-ideas.md) — auth hardening and fake-backend removal
 - [glossary.md](glossary.md) — JWT, AuthGuard, and login vs user record terms
+- [faq.md — Why can I open protected pages but API calls fail with "session expired"?](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired) — client checks token presence, not expiry

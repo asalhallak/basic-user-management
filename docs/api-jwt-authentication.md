@@ -2,6 +2,8 @@
 
 How the ASP.NET Core API issues, validates, and protects routes with JWT bearer tokens. For controller structure and routing conventions, see [api-controllers.md](api-controllers.md). For the Angular client flow (localStorage, interceptors, guards), see [front-end-auth.md](front-end-auth.md). For middleware order in the HTTP pipeline, see [api-request-flow.md](api-request-flow.md).
 
+For short answers on default login credentials, `401` with missing or invalid Bearer tokens, `userName` vs `loginName`, and login `400` validation, see [faq.md — Authentication and users](faq.md#authentication-and-users) and [faq.md — API behavior](faq.md#api-behavior).
+
 ## Overview
 
 ```mermaid
@@ -151,3 +153,4 @@ See also [code-map.md](code-map.md) and [improvement-ideas.md](improvement-ideas
 - [environment-variables.md](environment-variables.md) — `JwtSecret` and configuration overrides
 - [SECURITY.md](../SECURITY.md) — known limitations before deployment
 - [glossary.md](glossary.md) — JWT, bearer token, and login vs user record terms
+- [faq.md — Where are the default login credentials defined?](faq.md#where-are-the-default-login-credentials-defined) — dev `admin` / `123456789` and guarded doc paths

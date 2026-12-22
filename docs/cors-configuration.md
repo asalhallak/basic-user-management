@@ -4,6 +4,8 @@ How cross-origin requests from the Angular dev server reach the API during local
 
 For the HTTP middleware order, see [api-request-flow.md](api-request-flow.md). For where CORS is registered in the solution, see [solution-structure.md](solution-structure.md).
 
+For short answers when curl or smoke scripts succeed but the browser UI fails, blank-page symptoms after bad `localStorage`, and distinguishing CORS blocks from JWT `401` responses, see [faq.md — Does HTTP `200` on `/health` mean the smoke scripts will pass?](faq.md#does-http-200-on-health-mean-the-smoke-scripts-will-pass), [faq.md — The Angular app shows a blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened), [faq.md — Why does `GET /api/v1/users` return `401` without a token?](faq.md#why-does-get-apiv1users-return-401-without-a-token), and [faq.md — protected pages but session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired).
+
 ## Why CORS matters here
 
 Browsers block JavaScript from calling a different **origin** (scheme + host + port) unless the server explicitly allows it. During local development:
@@ -91,7 +93,7 @@ Track this work under [improvement-ideas.md — Security and configuration](impr
 | Browser console: blocked by CORS policy | API not running, wrong `apiUrl`, or CORS middleware missing | Confirm `make run-api` is active; verify `environment.ts` → `apiUrl` is `http://localhost:5000` |
 | Preflight `OPTIONS` fails | CORS not registered or middleware order wrong | Confirm `AddCorsOrigin()` in `ConfigureServices` and `UseCorsOrigin()` before `UseRouting` in `Configure` |
 | curl works but the UI does not | CORS is browser-only | Use browser dev tools Network tab; compare request origin to API URL |
-| `401` on API calls from the UI | Missing or expired JWT (not a CORS issue) | Log in again; see [front-end-auth.md](front-end-auth.md) |
+| `401` on API calls from the UI | Missing or expired JWT (not a CORS issue) | Log in again; see [front-end-auth.md](front-end-auth.md) and [faq.md — invalid Bearer token](faq.md#why-does-get-apiv1users-return-401-when-i-send-authorization-bearer) |
 
 ## Related docs
 
@@ -101,3 +103,4 @@ Track this work under [improvement-ideas.md — Security and configuration](impr
 - [code-map.md](code-map.md) — file location for CORS changes
 - [SECURITY.md](../SECURITY.md) — deployment limitations and reporting
 - [improvement-ideas.md](improvement-ideas.md) — tightening CORS before non-local use
+- [faq.md — Authentication and users](faq.md#authentication-and-users) — `401`, session expiry, and browser vs curl behavior
