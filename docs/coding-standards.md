@@ -49,7 +49,7 @@ If you see unexpected `^M` characters or whole-file diffs on Windows, ensure you
 
 Before opening a PR:
 
-1. Run `make ci` (see [ci-and-builds.md](ci-and-builds.md)).
+1. Run `make ci` (see [ci-and-builds.md](ci-and-builds.md); when to use it: [faq.md — `make ci`](faq.md#when-should-i-run-make-ci)).
 2. Avoid unrelated formatting-only changes mixed with behavior changes—reviewers cannot tell what mattered.
 3. Do not commit secrets; see [SECURITY.md](../SECURITY.md) and [environment-variables.md](environment-variables.md).
 

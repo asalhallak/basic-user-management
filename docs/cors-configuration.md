@@ -2,7 +2,7 @@
 
 How cross-origin requests from the Angular dev server reach the API during local development, and what to change before deploying beyond `localhost`.
 
-For the HTTP middleware order, see [api-request-flow.md](api-request-flow.md). For where CORS is registered in the solution, see [solution-structure.md](solution-structure.md).
+For the HTTP middleware order, see [api-request-flow.md](api-request-flow.md). For where CORS is registered in the solution, see [solution-structure.md](solution-structure.md). When the UI cannot reach the API (blocked requests, wrong port), start from [faq.md — `make run-frontend`](faq.md#when-should-i-run-make-run-frontend) and confirm `apiUrl` in [environment-variables.md](environment-variables.md).
 
 ## Why CORS matters here
 

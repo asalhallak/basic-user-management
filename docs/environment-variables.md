@@ -17,7 +17,7 @@ See [database.md](database.md) for connection-string details and [README — Con
 
 ## Shell script variables
 
-Scripts under `scripts/` and Makefile smoke targets accept the same overrides. Run `./scripts/<name>.sh --help` for usage. For per-script behavior, exit codes, and when to use `status` vs `verify`, see [scripts.md](scripts.md).
+Scripts under `scripts/` and Makefile smoke targets accept the same overrides. Run `./scripts/<name>.sh --help` for usage. For per-script behavior, exit codes, and when to use `status` vs `verify`, see [scripts.md](scripts.md) and [faq.md — health vs `status` vs `verify`](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify).
 
 `API_URL` and `FRONTEND_URL` may include a trailing slash; `scripts/defaults.sh` strips it so paths like `${API_URL}/health` do not become `//health`.
 
@@ -119,6 +119,7 @@ User records in SQL Server are separate from login accounts. See [README — Aut
 
 ## Related docs
 
+- [faq.md](faq.md) — default login credentials, Makefile targets, and smoke-check commands
 - [database.md](database.md) — connection string, migrations, sqlcmd, reset
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login, token signing, and bearer validation
 - [front-end-auth.md](front-end-auth.md) — JWT storage and interceptors
