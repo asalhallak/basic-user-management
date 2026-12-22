@@ -17,6 +17,8 @@ A short pre-pull-request checklist for verifying changes locally. CI builds the 
 | API-only smoke test | `make verify-api` | Docker, running API (`SKIP_FRONTEND=1`; same script, no port `4200` check) |
 | Get a JWT for curl | `make token` | Running API (`GET /health` liveness before login) |
 
+When to run each command above: [faq.md — `make ci`](faq.md#when-should-i-run-make-ci), [`make test`](faq.md#when-should-i-run-make-test), [`make test-api`](faq.md#when-should-i-run-make-test-api), [`make test-frontend`](faq.md#when-should-i-run-make-test-frontend), [`make lint-frontend`](faq.md#when-should-i-run-make-lint-frontend), [`make status`](faq.md#when-should-i-run-make-status), [`make health`](faq.md#when-should-i-run-make-health), [`make verify`](faq.md#when-should-i-run-make-verify), [`make verify-api`](faq.md#when-should-i-run-make-verify-api), and [`make token`](faq.md#when-should-i-run-make-token).
+
 ## Pre-PR checklist
 
 Copy this into your pull request description when you changed runtime behavior:
@@ -37,9 +39,9 @@ From the repository root:
 make ci
 ```
 
-This matches [GitHub Actions CI](../.github/workflows/ci.yml): `dotnet restore`, `dotnet build`, `dotnet test`, then `npm ci`, production Angular build, and headless `npm test`. No database or dev servers required.
+This matches [GitHub Actions CI](../.github/workflows/ci.yml): `dotnet restore`, `dotnet build`, `dotnet test`, then `npm ci`, production Angular build, and headless `npm test`. No database or dev servers required. See [faq.md — `make ci`](faq.md#when-should-i-run-make-ci) and [`make test`](faq.md#when-should-i-run-make-test) vs [`make test-api`](faq.md#when-should-i-run-make-test-api) / [`make test-frontend`](faq.md#when-should-i-run-make-test-frontend).
 
-For faster iterative builds during development, `make build` is fine; run `make ci` before opening the PR.
+For faster iterative builds during development, `make build` is fine — [faq.md — `make build`](faq.md#when-should-i-run-make-build); run `make ci` before opening the PR.
 
 ### Documentation sync guards
 
@@ -64,6 +66,8 @@ make setup        # first time or after db-reset
 make run-api      # terminal 1
 make run-frontend # terminal 2 (skip for API-only changes)
 ```
+
+When to run those targets: [faq.md — `make setup`](faq.md#when-should-i-run-make-setup), [`make run-api`](faq.md#when-should-i-run-make-run-api), and [`make run-frontend`](faq.md#when-should-i-run-make-run-frontend).
 
 Check status, confirm API liveness, then run automated smoke checks:
 
@@ -130,22 +134,23 @@ make migrate
 make verify-api
 ```
 
-Inspect schema or data with sqlcmd examples in [database.md](database.md).
+When to prefer each database target: [faq.md — `make db-reset`](faq.md#when-should-i-run-make-db-reset), [`make migrate`](faq.md#when-should-i-run-make-migrate), and [`make verify-api`](faq.md#when-should-i-run-make-verify-api). Inspect schema or data with sqlcmd examples in [database.md](database.md).
 
 ## When something fails
 
 | Failure | First step |
 |---------|------------|
 | `make ci` — `DevCredentialsSyncTests`, `HealthLivenessSyncTests`, `VerifyStackSyncTests`, `VsCodeTasksSyncTests`, or `MakefileSyncTests` | Align API code, scripts, tasks, Makefile, and every doc path cited in the test failure; see [Documentation sync guards](#documentation-sync-guards) and [ci-and-builds.md](ci-and-builds.md#documentation-sync-guards) |
-| `make ci` — OpenSSL / Webpack error | Use Node.js 16 (`.nvmrc`); see [ci-and-builds.md](ci-and-builds.md) |
-| `make migrate` — connection refused or timed out | Ensure `make db-up` ran; `make migrate` polls until the container is **healthy** (see `scripts/wait-for-db.sh`). If it fails, `make db-logs`, wait, and retry |
-| `make verify` — front end check fails | Confirm `make run-frontend` is running, or use `make verify-api` |
+| `make ci` — OpenSSL / Webpack error | Use Node.js 16 (`.nvmrc`); see [faq.md — Node.js version](faq.md#which-nodejs-version-should-i-use) and [ci-and-builds.md](ci-and-builds.md) |
+| `make migrate` — connection refused or timed out | Ensure `make db-up` ran; see [faq.md — `make migrate`](faq.md#when-should-i-run-make-migrate) and [`make db-logs`](faq.md#when-should-i-run-make-db-logs) |
+| `make verify` — front end check fails | Confirm `make run-frontend` is running, or use `make verify-api` — [faq.md — `make verify`](faq.md#when-should-i-run-make-verify) vs [`make verify-api`](faq.md#when-should-i-run-make-verify-api) |
 | UI login works in curl but not browser | Clear `localStorage` for `http://localhost:4200`; confirm `environment.apiUrl` matches the API |
 
-Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting).
+Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting). Command picker: [faq.md](faq.md).
 
 ## Related docs
 
+- [faq.md](faq.md) — when to run Makefile targets and common setup/auth answers
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — pull request workflow
 - [quick-start.md](quick-start.md) — install, run, and everyday commands
 - [ci-and-builds.md](ci-and-builds.md) — what CI runs vs local smoke checks (including documentation sync guards)
