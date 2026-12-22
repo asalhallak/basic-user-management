@@ -2,6 +2,8 @@
 
 Example response bodies for the public **health** endpoint and `/api/v1` routes. For request shapes and curl examples, see the [README API reference](../README.md#api-reference) and [`api-examples.http`](api-examples.http).
 
+For short answers on `GET /health` vs `make status` / `make verify`, dev login response fields, and common `401` / `404` / `409` outcomes, see [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), [faq.md — Authentication and users](faq.md#authentication-and-users), and [faq.md — API behavior](faq.md#api-behavior).
+
 All successful user payloads use **camelCase** property names (for example `loginName`, `displayName`).
 
 ## Health (liveness)
@@ -224,6 +226,7 @@ Empty body.
 
 ## Related docs
 
+- [faq.md](faq.md) — `make health` / `make verify` expectations, auth vs user records, and status-code pitfalls
 - [README — API reference](../README.md#api-reference) — endpoints, request models, and status codes
 - [api-errors.md](api-errors.md) — error statuses and edge cases
 - [api-examples.http](api-examples.http) — send requests with REST Client
