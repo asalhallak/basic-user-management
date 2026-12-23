@@ -2,6 +2,8 @@
 
 How the Angular app shows success and error messages to the user. For login flow and HTTP error handling, see [front-end-auth.md](front-end-auth.md).
 
+For short answers on global error banners from `ErrorInterceptor`, session-expiry toasts while guards still pass, ASP.NET validation `400` bodies surfaced in alerts, and expected `401` responses without a valid bearer token, see [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), [faq.md — whitespace-only validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings), [faq.md — `401` without a token](faq.md#why-does-get-apiv1users-return-401-without-a-token), and [faq.md — `401` with `Authorization: Bearer`](faq.md#why-does-get-apiv1users-return-401-when-i-send-authorization-bearer).
+
 ## Overview
 
 The UI uses a small publish/subscribe pattern:
@@ -146,6 +148,7 @@ Run them with `make test-frontend` or as part of `make ci`.
 
 ## Related docs
 
+- [faq.md](faq.md) — session-expiry toasts, validation `400` messages, and common `401` pitfalls
 - [front-end-auth.md](front-end-auth.md) — JWT session, interceptors, and logout on `401`
 - [front-end-interceptors.md](front-end-interceptors.md) — ErrorInterceptor re-throw flow and status handling
 - [front-end-shell.md](front-end-shell.md) — global `<alert>` placement in AppComponent
