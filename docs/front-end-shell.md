@@ -2,6 +2,8 @@
 
 How the root Angular layout wraps every route: navigation bar, global alerts, nested `router-outlet`s, and the post-login home page. For route definitions and guards, see [angular-routing.md](angular-routing.md). For JWT session state that drives the navbar, see [front-end-auth.md](front-end-auth.md).
 
+For short answers on a blank page after corrupted `localStorage`, redirect to login despite a `user` entry, `returnUrl` after hitting a protected route, navbar visibility when the session looks valid but the JWT is expired, and `userName` vs legacy tutorial field names on the home greeting, see [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened), [faq.md — redirected to login](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry), [faq.md — `returnUrl`](faq.md#what-is-the-returnurl-query-parameter-on-the-login-page), [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), and [faq.md — `userName` vs `loginName`](faq.md#what-is-the-difference-between-username-loginname-and-username).
+
 ## Layout overview
 
 ```mermaid
@@ -153,3 +155,4 @@ The legacy TypeScript `User` model in [`models/user.ts`](../front-end/src/app/mo
 - [fake-backend.md](fake-backend.md) — legacy tutorial fake backend (not registered by default)
 - [solution-structure.md](solution-structure.md) — Angular folder layout and module overview
 - [code-map.md](code-map.md) — where to change UI shell and navigation
+- [faq.md](faq.md) — troubleshooting navbar, session, and shell-related UI behavior
