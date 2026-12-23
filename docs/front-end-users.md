@@ -2,6 +2,8 @@
 
 How the Angular **Users** module lists, creates, edits, and deletes user records. For HTTP calls and session storage, see [account-service.md](account-service.md). For route URLs and lazy loading, see [angular-routing.md](angular-routing.md).
 
+For short answers on `userName` vs `loginName`, duplicate `loginName` `409` responses, protected routes when the JWT is missing or expired, the login `returnUrl` query string, and the native delete confirmation dialog, see [faq.md — `userName` vs `loginName`](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), [faq.md — `returnUrl`](faq.md#what-is-the-returnurl-query-parameter-on-the-login-page), and [faq.md — delete confirmation](faq.md#why-does-delete-ask-for-confirmation-in-the-browser).
+
 ## Overview
 
 ```mermaid
@@ -196,6 +198,7 @@ Follow the user-management steps in [manual-testing.md — Manual UI walkthrough
 
 ## Related docs
 
+- [faq.md](faq.md) — user-record field naming, auth vs CRUD pitfalls, and UI delete confirmation
 - [account-service.md](account-service.md) — HTTP methods, session, and component usage table
 - [front-end-models.md](front-end-models.md) — form fields vs API JSON shapes
 - [front-end-alerts.md](front-end-alerts.md) — AlertService and form feedback patterns
