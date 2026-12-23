@@ -2,6 +2,8 @@
 
 How `AuthService` and `UsersService` sit between controllers and persistence. For HTTP routing and controller conventions, see [api-controllers.md](api-controllers.md). For per-endpoint Users CRUD flows, see [api-users-crud.md](api-users-crud.md). For repository calls inside `UsersService`, see [repository-pattern.md](repository-pattern.md).
 
+For short answers on where default login credentials are defined, case-sensitive dev login, why SQL user records are not login accounts, duplicate `loginName` conflicts, and validation `400` for whitespace-only strings, see [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined), [faq.md — case-sensitive login](faq.md#is-the-development-login-case-sensitive), [faq.md — created user vs login](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 Both services live in `UserManagementAPI/UserManagement.API/Services/` and are registered as **scoped** in `Startup.ConfigureServices`:
