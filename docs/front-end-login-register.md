@@ -2,6 +2,8 @@
 
 How the Angular **Auth** module handles sign-in and the register form under `/account`. For JWT storage and interceptors, see [front-end-auth.md](front-end-auth.md). For field-name mapping to API JSON, see [front-end-models.md](front-end-models.md).
 
+For short answers on `userName` vs `loginName` vs legacy `username`, why register redirects when you are logged out or returns `401`, navigation to the user list after a successful register, [default login credentials](../README.md#default-login), case-sensitive dev login, why new user records are not login accounts, and the `returnUrl` query string, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — register redirect](faq.md#why-does-accountregister-redirect-to-login), [faq.md — register `401`](faq.md#why-does-the-register-page-return-401), [faq.md — register success navigation](faq.md#why-does-register-send-me-to-the-user-list-after-success), [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined), [faq.md — case-sensitive login](faq.md#is-the-development-login-case-sensitive), [faq.md — created users vs login](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), and [faq.md — `returnUrl`](faq.md#what-is-the-returnurl-query-parameter-on-the-login-page).
+
 ## Overview
 
 ```mermaid
@@ -234,4 +236,5 @@ Full checklist: [manual-testing.md — Manual UI walkthrough](manual-testing.md#
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login endpoint and token signing
 - [manual-testing.md](manual-testing.md) — pre-PR UI walkthrough checklist
 - [code-map.md](code-map.md) — where to change login and register UI
+- [faq.md](faq.md) — register auth requirements, credentials, `returnUrl`, and field-name confusion
 - [improvement-ideas.md](improvement-ideas.md) — register alignment and auth hardening
