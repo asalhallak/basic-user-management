@@ -4,6 +4,8 @@
 
 For JWT attachment and auto-logout behavior, see [front-end-auth.md](front-end-auth.md). For form field names vs API JSON, see [front-end-models.md](front-end-models.md).
 
+For short answers on corrupted or stale `localStorage`, blank-page symptoms on startup, redirects when `user` lacks a token, why creating a user does not create a login account, and the `userName` vs `loginName` distinction, see [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened), [faq.md — redirected to login](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry), [faq.md — created user cannot log in](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), and [faq.md — `userName` vs `loginName`](faq.md#what-is-the-difference-between-username-loginname-and-username).
+
 ## Overview
 
 ```mermaid
@@ -122,6 +124,10 @@ Despite the method name, `register()` posts to **`POST /api/v1/users`**, not a d
 
 ## Related docs
 
+- [faq.md](faq.md) — short answers on `localStorage` session shape, auth vs user records, and common login pitfalls
+- [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened)
+- [faq.md — redirected to login despite `localStorage`](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry)
+- [faq.md — protected pages but session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired)
 - [front-end-auth.md](front-end-auth.md) — JWT flow, interceptors, and route guards
 - [front-end-interceptors.md](front-end-interceptors.md) — JwtInterceptor and ErrorInterceptor behavior
 - [front-end-login-register.md](front-end-login-register.md) — login/register forms, returnUrl, and register quirks
