@@ -2,6 +2,8 @@
 
 How the SPA splits code across `AppModule` and lazy-loaded feature modules. For route URLs and `AuthGuard`, see [angular-routing.md](angular-routing.md). For the root navbar and nested layouts, see [front-end-shell.md](front-end-shell.md).
 
+For short answers on why `/account/register` redirects to login before the lazy `AuthModule` loads, stale `localStorage` and redirect to login, blank-page symptoms tied to corrupted session JSON, and protected lazy routes when the JWT is expired, see [faq.md — register redirect](faq.md#why-does-accountregister-redirect-to-login), [faq.md — redirected to login](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry), [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened), and [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired).
+
 ## Module map
 
 ```mermaid
@@ -164,6 +166,7 @@ Module and routing entry points include JSDoc comments that link back to this pa
 
 ## Related docs
 
+- [faq.md](faq.md) — lazy-route auth redirects, session pitfalls, and module-related troubleshooting
 - [angular-routing.md](angular-routing.md) — route map, lazy loading, and `AuthGuard` flow
 - [front-end-shell.md](front-end-shell.md) — AppComponent navbar, nested layouts, and home page
 - [front-end-interceptors.md](front-end-interceptors.md) — interceptor registration order in `AppModule`
