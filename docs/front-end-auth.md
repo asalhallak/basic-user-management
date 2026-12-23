@@ -2,6 +2,8 @@
 
 How the Angular app signs in, stores the JWT, and attaches it to API requests. For login credentials and API endpoints, see the [README](../README.md#default-login) and [API reference](../README.md#api-reference).
 
+For short answers on default login credentials, stale `localStorage`, blank-page symptoms, why `AuthGuard` can pass while API calls return `401`, and the `userName` vs `loginName` distinction, see [faq.md — Where are the default login credentials defined?](faq.md#where-are-the-default-login-credentials-defined), [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened), [faq.md — protected pages but session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), and [faq.md — Authentication and users](faq.md#authentication-and-users).
+
 > **Security note:** `AuthGuard`, interceptors, and `localStorage` control navigation and UX in the browser only. Protected API routes still require a valid JWT on every request — clients can bypass Angular entirely. See [client-server-auth.md](client-server-auth.md) for how the client and server layers fit together.
 
 ## Overview
@@ -105,6 +107,7 @@ Public routes live under `/account` (login and register). Route tables are liste
 
 ## Related docs
 
+- [faq.md](faq.md) — default credentials, JWT/session pitfalls, blank page, and auth-vs-user-record FAQs
 - [client-server-auth.md](client-server-auth.md) — how client route protection differs from API JWT enforcement
 - [front-end-interceptors.md](front-end-interceptors.md) — JwtInterceptor, ErrorInterceptor, chain order, and debugging
 - [front-end-login-register.md](front-end-login-register.md) — AuthModule login/register forms, returnUrl, and register quirks
