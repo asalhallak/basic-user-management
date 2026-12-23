@@ -2,6 +2,8 @@
 
 How the SPA maps URLs to components, lazy-loads feature modules, and protects routes with `AuthGuard`. For JWT storage and interceptors, see [front-end-auth.md](front-end-auth.md). For form fields vs API JSON, see [front-end-models.md](front-end-models.md).
 
+For short answers on the `returnUrl` query parameter, redirects when `localStorage` has a stale `user` entry, why `/account/register` sends visitors to login, and opening protected routes with an expired JWT, see [faq.md — `returnUrl`](faq.md#what-is-the-returnurl-query-parameter-on-the-login-page), [faq.md — redirected to login](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry), [faq.md — register redirect](faq.md#why-does-accountregister-redirect-to-login), and [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired).
+
 ## Route map
 
 All routes are defined under `front-end/src/app/`. The root module wires top-level paths; feature modules (`auth`, `users`) define nested routes.
@@ -104,6 +106,7 @@ Example: a read-only `/reports` area would add a `ReportsModule`, lazy-load it f
 
 ## Related docs
 
+- [faq.md](faq.md) — routing-related auth, `returnUrl`, and session behavior
 - [front-end-auth.md](front-end-auth.md) — JWT storage, interceptors, and login flow
 - [front-end-login-register.md](front-end-login-register.md) — login/register forms and `returnUrl` handling
 - [front-end-shell.md](front-end-shell.md) — AppComponent navbar, nested layouts, and HomeComponent
