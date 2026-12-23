@@ -4,6 +4,8 @@ The Angular app includes a **fake backend** — an HTTP interceptor left over fr
 
 For the real JWT flow, see [front-end-auth.md](front-end-auth.md). For field-name mismatches between the tutorial UI and the API, see [front-end-models.md](front-end-models.md).
 
+For short answers on removing the fake backend, legacy `fake-jwt-token` entries in `localStorage`, tutorial `username` vs API `loginName`, and blank-page symptoms after corrupted session JSON, see [faq.md — fake backend](faq.md#should-i-remove-the-fake-backend), [faq.md — `userName` vs `loginName`](faq.md#what-is-the-difference-between-username-loginname-and-username), and [faq.md — blank page on load](faq.md#the-angular-app-shows-a-blank-page-on-load--what-happened).
+
 ## What it does
 
 `FakeBackendInterceptor` (`front-end/src/app/helpers/fake-backend.ts`) is **not registered** in current `app.module.ts`. The file remains for reference if you need to understand the original tutorial behavior or re-enable the mock locally.
@@ -121,6 +123,6 @@ providers: [
 - [account-service.md](account-service.md) — HTTP endpoints the app actually calls
 - [front-end-models.md](front-end-models.md) — tutorial field names vs API JSON
 - [improvement-ideas.md](improvement-ideas.md) — removing the fake backend as a good first task
-- [faq.md](faq.md) — "Should I remove the fake backend?"
+- [faq.md — Should I remove the fake backend?](faq.md#should-i-remove-the-fake-backend) — default registration status and clearing tutorial tokens
 - [code-map.md](code-map.md) — file locations for auth and integration changes
 - [README — Front-end and API integration](../README.md#front-end-and-api-integration) — integration checklist
