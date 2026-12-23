@@ -2,6 +2,8 @@
 
 How Angular forms and TypeScript types relate to the API JSON shape. For entity ↔ SQL mapping on the back end, see [domain-model.md](domain-model.md). For JWT and interceptors, see [front-end-auth.md](front-end-auth.md).
 
+For short answers on `userName` vs `loginName` vs `username`, why created users cannot sign in, register `401` responses, duplicate `loginName` conflicts, and `400` validation on whitespace-only strings, see [faq.md — `userName` vs `loginName`](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — created user login](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — register `401`](faq.md#why-does-the-register-page-return-401), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 The Angular app mixes two naming styles:
@@ -94,3 +96,4 @@ Optional follow-ups: rename form controls to match API field names, update `mode
 - [api-responses.md](api-responses.md) — example JSON bodies
 - [README — Front-end and API integration](../README.md#front-end-and-api-integration) — fake backend and integration checklist
 - [code-map.md](code-map.md) — where to change login, register, and user editor UI
+- [faq.md](faq.md) — short answers on field names, register auth, and validation errors
