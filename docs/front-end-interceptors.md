@@ -2,6 +2,8 @@
 
 How Angular `HttpClient` requests pass through the app's interceptors before reaching the ASP.NET Core API. For session storage and route guards, see [front-end-auth.md](front-end-auth.md). For the tutorial fake backend, see [fake-backend.md](fake-backend.md).
 
+For short answers on session expiry toasts from `ErrorInterceptor`, empty or stale tokens in `localStorage`, expected `401` responses without a valid bearer token, and legacy fake-backend tokens in DevTools, see [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired), [faq.md — redirected to login with a `user` entry](faq.md#why-am-i-redirected-to-login-even-though-localstorage-has-a-user-entry), [faq.md — `401` without a token](faq.md#why-does-get-apiv1users-return-401-without-a-token), [faq.md — `401` with `Authorization: Bearer`](faq.md#why-does-get-apiv1users-return-401-when-i-send-authorization-bearer), and [faq.md — fake backend](faq.md#should-i-remove-the-fake-backend).
+
 ## Registration order
 
 All interceptors are registered in `front-end/src/app/app.module.ts`. Angular runs them in **registration order** for outgoing requests and in **reverse order** for the response stream.
@@ -163,5 +165,6 @@ sequenceDiagram
 - [front-end-login-register.md](front-end-login-register.md) — login flow before a token exists
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API-side token validation and `[Authorize]`
 - [environment-variables.md](environment-variables.md) — `apiUrl` and script overrides
-- [improvement-ideas.md](improvement-ideas.md) — wiring ErrorInterceptor to AlertService globally
+- [faq.md](faq.md) — session expiry, bearer `401`s, stale `localStorage`, and fake-backend pitfalls
+- [improvement-ideas.md](improvement-ideas.md) — known gaps and contribution ideas
 - [code-map.md](code-map.md) — where to change auth and HTTP behavior
