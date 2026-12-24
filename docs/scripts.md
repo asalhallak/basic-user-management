@@ -2,6 +2,8 @@
 
 Helper scripts under `scripts/` wrap common local development tasks. Each script supports `--help` (or `-h`). Most have a matching Makefile target — run `make help` for the full list.
 
+For short answers on `make health` vs `make status` vs `make verify`, when to run `make status` or `make verify`, slow probes when a service is stopped, and why `make token` or `get-token.sh` fails, see [faq.md — health, status, and verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), [faq.md — when to run `make status`](faq.md#when-should-i-run-make-status), [faq.md — when to run `make verify`](faq.md#when-should-i-run-make-verify), [faq.md — slow `make status`](faq.md#why-can-make-status-take-several-seconds-when-a-service-is-stopped), and [faq.md — token failures](faq.md#why-does-make-token-or-get-tokensh-fail).
+
 Smoke and status scripts (`health.sh`, `status.sh`, `get-token.sh`, `verify-stack.sh`) load shared defaults from [`defaults.sh`](../scripts/defaults.sh). That file defines `HEALTH_LIVENESS_HEALTHY_BODY`, `HEALTH_LIVENESS_UNHEALTHY_BODY`, and `HEALTH_LIVENESS_CONTENT_TYPE` (aligned with `HealthLiveness` in the API and guarded by `HealthLivenessSyncTests`), `db_container_health` (used by `status.sh`, `verify-stack.sh`, and `wait-for-db.sh`), and `check_api_liveness` (used by `health.sh`, `get-token.sh`, `status.sh`, and `verify-stack.sh` for the plain-text `Healthy` contract). `check_api_liveness` uses `curl --connect-timeout 2 --max-time 10` so a stopped API fails in a few seconds instead of hanging on the default TCP timeout. It also normalizes `API_URL` and `FRONTEND_URL` by removing trailing slashes before building request URLs. URL and login defaults mirror `AuthService` and the README configuration tables so shell helpers stay aligned when defaults change.
 
 ## At a glance
@@ -197,6 +199,7 @@ Use this after starting `make run-api` (and `make run-frontend` for full-stack c
 
 ## Related docs
 
+- [faq.md](faq.md) — when to run smoke scripts, `status` vs `verify`, and common token or migrate failures
 - [environment-variables.md](environment-variables.md) — script and application configuration
 - [manual-testing.md](manual-testing.md) — pre-PR smoke and UI checklist
 - [quick-start.md](quick-start.md) — install, run, and everyday commands
