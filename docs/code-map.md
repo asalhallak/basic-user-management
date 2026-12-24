@@ -98,6 +98,7 @@ Route definitions: `front-end/src/app/app-routing.module.ts`, `auth/auth-routing
 - [quick-start.md](quick-start.md) — install, run, verify
 - [faq.md](faq.md) — short answers for Makefile targets, auth vs user records, and common pitfalls
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login, JWT signing, and bearer validation
+- [client-server-auth.md](client-server-auth.md) — Angular session storage vs API JWT middleware and `[Authorize]`
 - [front-end-auth.md](front-end-auth.md) — JWT storage, interceptors, and route guards
 - [front-end-interceptors.md](front-end-interceptors.md) — JwtInterceptor, ErrorInterceptor, chain order, and error re-throw flow
 - [fake-backend.md](fake-backend.md) — tutorial fake-backend routes, storage, and removal
