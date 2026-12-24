@@ -4,6 +4,8 @@ Per-endpoint walkthrough for `/api/v1/users`: controller actions, service method
 
 All user routes require a valid JWT (`Authorization: Bearer <token>`). Obtain a token with `POST /api/v1/auth/login` — see [api-jwt-authentication.md](api-jwt-authentication.md).
 
+For short answers on `userName` vs `loginName`, why `GET /api/v1/users` returns `401` without a token or with an invalid Bearer value, what `GET /api/v1/users/{id}` returns for a missing user, why new SQL user rows are not login accounts, duplicate `loginName` conflicts, and validation `400` for whitespace-only strings, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — 401 without token](faq.md#why-does-get-apiv1users-return-401-without-a-token), [faq.md — invalid Bearer](faq.md#why-does-get-apiv1users-return-401-when-i-send-authorization-bearer), [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user), [faq.md — created user vs login](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 ```mermaid
