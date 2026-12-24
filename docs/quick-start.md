@@ -133,3 +133,13 @@ Angular route guards and JWT interceptors improve UX; the API enforces every req
 Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting). Common questions: [faq.md](faq.md).
 
 For everyday work after the first setup, see [day-2-workflows.md](day-2-workflows.md).
+
+## Related docs
+
+- [faq.md](faq.md) — `make setup` vs `migrate`, smoke checks, auth vs users, and common pitfalls
+- [onboarding.md](onboarding.md) — reading order, first tasks, and documentation sync guards before your first PR
+- [day-2-workflows.md](day-2-workflows.md) — daily loop, `git pull` follow-up, and troubleshooting flow
+- [manual-testing.md](manual-testing.md) — pre-PR checklist beyond `make ci`
+- [ci-and-builds.md](ci-and-builds.md) — what `make ci` covers vs runtime `make verify`
+- [docs/README.md](README.md) — full documentation index
+- [CONTRIBUTING.md](../CONTRIBUTING.md) — branch workflow and pull request expectations
