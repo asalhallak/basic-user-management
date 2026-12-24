@@ -4,6 +4,8 @@ How the ASP.NET Core HTTP adapters in `Controllers/V1/` expose the REST API. Con
 
 For per-endpoint Users CRUD behavior, see [api-users-crud.md](api-users-crud.md). For JWT login and bearer validation, see [api-jwt-authentication.md](api-jwt-authentication.md). For middleware order before a request reaches a controller, see [api-request-flow.md](api-request-flow.md).
 
+For short answers on `userName` vs `loginName`, why `GET /api/v1/users` returns `401` without a token or with an invalid Bearer value, what `GET /api/v1/users/{id}` returns for a missing user, duplicate `loginName` conflicts, and validation `400` for whitespace-only strings, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — 401 without token](faq.md#why-does-get-apiv1users-return-401-without-a-token), [faq.md — invalid Bearer](faq.md#why-does-get-apiv1users-return-401-when-i-send-authorization-bearer), [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 ```mermaid
@@ -159,3 +161,4 @@ public class ReportsController : ControllerBase
 - [solution-structure.md](solution-structure.md) — project layout and DI registration
 - [code-map.md](code-map.md) — file locations by task
 - [improvement-ideas.md](improvement-ideas.md) — known gaps and good first fixes
+- [faq.md](faq.md) — short answers on auth, `401`/`404`/`409`/`400` controller outcomes, and field naming
