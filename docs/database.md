@@ -2,6 +2,8 @@
 
 How the SQL Server database is configured, migrated, and inspected during local development. For the entity-relationship diagram and column list, see [README — Database schema](../README.md#database-schema). For a field-by-field map between entities, API JSON, and SQL columns, see [domain-model.md](domain-model.md). For a full list of Docker and connection-string settings alongside other configuration, see [environment-variables.md](environment-variables.md).
 
+For short answers on `make setup` vs `db-up` vs `migrate`, when to run `make migrate` or `make db-reset`, streaming container logs during migration failures, and connection errors right after `docker compose up`, see [faq.md — setup vs db-up vs migrate](faq.md#what-is-the-difference-between-make-setup-make-db-up-and-make-migrate), [faq.md — `make migrate`](faq.md#when-should-i-run-make-migrate), [faq.md — `make db-reset`](faq.md#when-should-i-run-make-db-reset), [faq.md — `make db-logs`](faq.md#when-should-i-run-make-db-logs), and [faq.md — migrate connection error](faq.md#why-does-make-migrate-fail-with-a-connection-error-right-after-docker-compose-up).
+
 ## Local connection
 
 | Setting | Value | Where it is defined |
@@ -110,8 +112,9 @@ Full troubleshooting: [README — Troubleshooting](../README.md#troubleshooting)
 
 ## Related docs
 
-- [faq.md](faq.md#when-should-i-run-make-db-reset) — when to run `make db-reset` vs `make migrate`
-- [faq.md](faq.md#when-should-i-run-make-db-logs) — when to stream SQL Server container logs
+- [faq.md](faq.md) — `make setup` / `db-up` / `migrate`, `db-reset`, `db-logs`, and common SQL Server startup pitfalls
+- [domain-model.md](domain-model.md) — entity ↔ API JSON ↔ SQL column mapping
+- [environment-variables.md](environment-variables.md) — connection strings, Docker, and script overrides
 - [code-map.md](code-map.md) — entity and repository file locations
 - [api-errors.md](api-errors.md) — duplicate `loginName` and constraint errors
 - [quick-start.md](quick-start.md) — first-time `make setup` workflow
