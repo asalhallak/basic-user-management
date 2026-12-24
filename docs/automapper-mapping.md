@@ -2,6 +2,8 @@
 
 How the API translates between domain entities (`User`, `Address`) and JSON DTOs (`UserResource`, `AddressResource`). For DTO class reference and endpoint usage, see [api-resources.md](api-resources.md). For field-level mapping tables, see [domain-model.md](domain-model.md). For where mapping fits in the HTTP pipeline, see [api-request-flow.md](api-request-flow.md).
 
+For short answers on `userName` vs `loginName`, duplicate `loginName` conflicts, validation `400` for whitespace-only DTO fields, and missing-user `404` before outbound mapping, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings), and [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user).
+
 ## Why AutoMapper is used
 
 Controllers should stay thin and work with HTTP-friendly DTOs. Services and repositories work with domain entities. AutoMapper bridges the two layers so controllers do not hand-copy every property.
@@ -98,6 +100,7 @@ Run `make ci` after changes to confirm the solution still builds.
 
 ## Related docs
 
+- [faq.md](faq.md) — field-name confusion, duplicate keys, validation errors before mapping, and missing-user behavior
 - [api-users-crud.md](api-users-crud.md) — per-endpoint Users CRUD behavior and quirks
 - [domain-model.md](domain-model.md) — entity ↔ resource ↔ SQL column mapping
 - [api-request-flow.md](api-request-flow.md) — where AutoMapper runs in the request pipeline
