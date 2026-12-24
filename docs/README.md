@@ -2,6 +2,8 @@
 
 Supplementary guides and assets for local development. The main setup guide lives in the [repository README](../README.md).
 
+For short answers on pre-merge checks (`make ci` vs runtime smoke tests), health probes vs stack verification, and where to start in this index, see [faq.md — when to run `make ci`](faq.md#when-should-i-run-make-ci), [faq.md — CI passes but verify fails](faq.md#make-ci-passes-but-make-verify-fails--why), [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), and [faq.md — setup and tooling](faq.md#setup-and-tooling).
+
 ## Contents
 
 | Resource | Description |
@@ -72,6 +74,14 @@ For the full guide, follow [Getting started](../README.md#getting-started) in th
 Script overrides (`API_URL`, `AUTH_USER`, `AUTH_PASSWORD`, `FRONTEND_URL`, `SKIP_FRONTEND`) and application settings (connection strings, JWT secret, Angular `apiUrl`) are documented in **[environment-variables.md](environment-variables.md)**. Default script values are defined in **[../scripts/defaults.sh](../scripts/defaults.sh)** (aligned with `AuthService` dev credentials).
 
 For per-script behavior, Makefile equivalents, and when to use `status` vs `verify`, see **[scripts.md](scripts.md)**. Run `./scripts/<name>.sh --help` for inline usage.
+
+## Related docs
+
+- [faq.md](faq.md) — Makefile targets, smoke scripts, CI vs `make verify`, and common pitfalls
+- [quick-start.md](quick-start.md) — one-page install, run, and pre-PR command checklist
+- [onboarding.md](onboarding.md) — reading order, first tasks, and documentation sync guards
+- [manual-testing.md](manual-testing.md) — pre-PR smoke and UI walkthrough beyond `make ci`
+- [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution ideas
 
 ## Related project docs
 

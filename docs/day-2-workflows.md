@@ -132,6 +132,7 @@ Full troubleshooting table: [README — Troubleshooting](../README.md#troublesho
 
 ## Related docs
 
+- [faq.md](faq.md) — daily Makefile commands, `health` vs `status` vs `verify`, and troubleshooting shortcuts
 - [quick-start.md](quick-start.md) — first-time install and verify
 - [onboarding.md](onboarding.md) — reading order and first tasks
 - [scripts.md](scripts.md) — when to use `status` vs `verify`
