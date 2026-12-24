@@ -2,6 +2,8 @@
 
 How data access is structured in the API layer. For entity and JSON field mapping, see [domain-model.md](domain-model.md). For the full HTTP path, see [api-request-flow.md](api-request-flow.md).
 
+For short answers on `userName` vs `loginName`, what `GET /api/v1/users/{id}` returns for a missing user, duplicate `loginName` conflicts, and validation `400` for whitespace-only strings, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 The API keeps EF Core types out of controllers and services by routing persistence through **repository interfaces** in the domain layer and a **unit of work** that coordinates `SaveChanges`:
@@ -166,6 +168,7 @@ Keep repository interfaces in `UserManagement.Domain` free of EF types so tests 
 
 ## Related docs
 
+- [faq.md](faq.md) — duplicate `loginName`, missing-user behavior, and field-name confusion
 - [domain-model.md](domain-model.md) — entity ↔ JSON ↔ SQL field mapping
 - [api-request-flow.md](api-request-flow.md) — middleware pipeline and controller → SQL sequence
 - [database.md](database.md) — connection string, migrations, and reset
