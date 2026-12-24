@@ -45,6 +45,7 @@ Read in this order the first time you touch the project:
 | 5 | [code-map.md](code-map.md) | Where to change API, auth, schema, and UI |
 | 6 | [faq.md](faq.md) | Common pitfalls (auth vs users, `status` vs `verify`) |
 | 7 | [improvement-ideas.md](improvement-ideas.md) | Known gaps and good first tasks if you are looking for what to build |
+| 8 | [SECURITY.md](../SECURITY.md) | Intentional demo limitations (hardcoded login, JWT secret, CORS) and how to report vulnerabilities |
 
 Then branch by what you are changing:
 
@@ -86,4 +87,5 @@ In VS Code, **Terminal → Run Task… → ci** (or **test**, **lint-frontend**,
 
 - [docs/README.md](README.md) — full documentation index
 - [CONTRIBUTING.md](../CONTRIBUTING.md) — branch naming, PR checklist, conventions
+- [SECURITY.md](../SECURITY.md) — sample-app security limitations, safe local use, and CI documentation sync guards
 - [README](../README.md) — architecture, API reference, troubleshooting
