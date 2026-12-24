@@ -2,6 +2,8 @@
 
 How user data flows between the C# domain entities, API JSON resources, and SQL Server tables. For DTO field reference and endpoint matrix, see [api-resources.md](api-resources.md). For endpoint examples, see [api-responses.md](api-responses.md). For schema operations, see [database.md](database.md).
 
+For short answers on `loginName` vs `userName`, when to run `make migrate` or `make db-reset` after schema changes, duplicate `loginName` failures, and whitespace-only validation `400` responses, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — `make migrate`](faq.md#when-should-i-run-make-migrate), [faq.md — `make db-reset`](faq.md#when-should-i-run-make-db-reset), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), and [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings).
+
 ## Overview
 
 ```mermaid
@@ -105,6 +107,7 @@ See [README — Authentication vs user data](../README.md#authentication-vs-user
 
 ## Related docs
 
+- [faq.md](faq.md) — field names, migrations, duplicate `loginName`, and validation pitfalls
 - [automapper-mapping.md](automapper-mapping.md) — AutoMapper profile, inbound/outbound mapping, and POST response note
 - [api-responses.md](api-responses.md) — example JSON request and response bodies
 - [database.md](database.md) — connection, migrations, and sqlcmd inspection
