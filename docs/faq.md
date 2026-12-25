@@ -602,6 +602,7 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 - [scripts.md](scripts.md) — shell scripts and Makefile targets
 - [environment-variables.md](environment-variables.md) — configuration reference
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
+- [glossary.md](glossary.md) — JWT, `loginName` vs `userName`, layers, Makefile sync guards, and local-dev commands
 - [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution tasks
 - [SECURITY.md](../SECURITY.md) — sample-app security policy, known limitations, and documentation sync guards
 - [../AGENTS.md](../AGENTS.md) — guidance for automated and AI-assisted contributors
