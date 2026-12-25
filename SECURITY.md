@@ -2,6 +2,8 @@
 
 This repository is a **sample application for learning and local development**. It is not hardened for production use.
 
+For short answers on deployment safety, default dev credentials, login vs user records, register `401`, and JWT session expiry vs route guards, see [docs/faq.md — deploy safety](docs/faq.md#is-this-project-safe-to-deploy), [faq — default credentials](docs/faq.md#where-are-the-default-login-credentials-defined), [faq — login vs user record](docs/faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq — register `401`](docs/faq.md#why-does-the-register-page-return-401), and [faq — session expired](docs/faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired).
+
 ## Supported versions
 
 Only the latest commit on the `main` branch is maintained. There are no long-term release branches or security backports.
