@@ -1,5 +1,8 @@
 .PHONY: help check-deps install install-ef setup db-up db-down db-logs db-reset migrate run-api run-frontend build-api build-frontend lint-frontend test-api test-frontend test build ci clean status verify verify-api health token
 
+# Aligns with Microsoft.EntityFrameworkCore 5.0.x in UserManagement.DataAccess.EFCore.
+DOTNET_EF_VERSION := 5.0.17
+
 help: ## Show available targets
 	@grep -E '^[a-zA-Z0-9_-]+:.*##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*## "}; {printf "  %-16s %s\n", $$1, $$2}'
 
@@ -10,12 +13,16 @@ install: install-ef ## Install npm packages, restore .NET dependencies, and ensu
 	cd front-end && npm install
 	cd UserManagementAPI && dotnet restore
 
-install-ef: ## Install the dotnet-ef global tool if it is not already present
-	@if dotnet tool list -g 2>/dev/null | grep -q 'dotnet-ef'; then \
-		echo "OK: dotnet-ef already installed"; \
+install-ef: ## Install or update the dotnet-ef global tool to match EF Core 5 (DOTNET_EF_VERSION)
+	@installed="$$(dotnet tool list -g 2>/dev/null | awk '/^[[:space:]]*dotnet-ef[[:space:]]/{print $$2; exit}')"; \
+	if [ -z "$$installed" ]; then \
+		echo "Installing dotnet-ef $(DOTNET_EF_VERSION) global tool..."; \
+		dotnet tool install --global dotnet-ef --version $(DOTNET_EF_VERSION); \
+	elif [ "$$installed" != "$(DOTNET_EF_VERSION)" ]; then \
+		echo "Updating dotnet-ef from $$installed to $(DOTNET_EF_VERSION)..."; \
+		dotnet tool update --global dotnet-ef --version $(DOTNET_EF_VERSION); \
 	else \
-		echo "Installing dotnet-ef global tool..."; \
-		dotnet tool install --global dotnet-ef; \
+		echo "OK: dotnet-ef $(DOTNET_EF_VERSION) already installed"; \
 	fi
 
 setup: db-up migrate ## Start the database and apply migrations (first-time setup)

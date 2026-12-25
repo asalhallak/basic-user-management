@@ -54,6 +54,7 @@ A run with status **cancelled** is normal in that situation — it is not a test
 | Warning | Meaning |
 |---------|---------|
 | `dotnet-ef` not installed | Run `make install-ef` before `make migrate`, or **Terminal → Run Task… → install-ef** in VS Code |
+| `dotnet-ef` major version is not 5 | Run `make install-ef` to install EF Core 5–compatible **5.0.17** (see `DOTNET_EF_VERSION` in the `Makefile`) |
 | .NET SDK below 3.1 | This solution targets ASP.NET Core 3.1 — install a 3.1+ SDK |
 | Node.js major version not 16 | Prefer Node 16; otherwise use `make build-frontend` / `make ci` (they call `npm-front-end.sh`) or set `NODE_OPTIONS=--openssl-legacy-provider` before raw `npm` in `front-end/` |
 
@@ -124,7 +125,9 @@ VS Code: **Terminal → Run Task… → install** or **install-ef**. See [quick-
 | Fresh clone before first `make setup` | `make install` — covers `install-ef` plus npm and .NET restore |
 | You already ran `make install` successfully | Skip — `install-ef` is idempotent but redundant |
 
-The target prints **OK: dotnet-ef already installed** when the global tool is present. After install, ensure your shell `PATH` includes the .NET tools directory (often `~/.dotnet/tools`). VS Code: **Terminal → Run Task… → install-ef**. See [database.md — Migrations](database.md#migrations), [scripts.md — check-deps.sh](scripts.md#check-depssh), and [glossary.md](glossary.md).
+The target installs or updates the global tool to **5.0.17**, matching **EF Core 5.0.x** in `UserManagement.DataAccess.EFCore` (`DOTNET_EF_VERSION` in the root `Makefile`). A newer global `dotnet-ef` (for example 8.x or 9.x) can break `make migrate` against this sample. When the pinned version is already installed, it prints **OK: dotnet-ef 5.0.17 already installed**.
+
+After install, ensure your shell `PATH` includes the .NET tools directory (often `~/.dotnet/tools`). VS Code: **Terminal → Run Task… → install-ef**. See [database.md — Migrations](database.md#migrations), [scripts.md — check-deps.sh](scripts.md#check-depssh), [technology-stack.md](technology-stack.md), and [glossary.md](glossary.md).
 
 ### When should I run `make db-reset`?
 

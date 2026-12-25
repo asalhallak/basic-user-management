@@ -99,8 +99,16 @@ fi
 
 echo ""
 echo "==> Optional tools"
+RECOMMENDED_DOTNET_EF_VERSION="5.0.17"
 if dotnet tool list -g 2>/dev/null | grep -q 'dotnet-ef'; then
-  echo "OK: dotnet-ef global tool"
+  dotnet_ef_version="$(dotnet tool list -g 2>/dev/null | awk '/^[[:space:]]*dotnet-ef[[:space:]]/{print $2; exit}')"
+  echo "OK: dotnet-ef global tool (${dotnet_ef_version:-unknown version})"
+  if [[ -n "${dotnet_ef_version}" && "${dotnet_ef_version%%.*}" != "5" ]]; then
+    echo ""
+    echo "WARN: dotnet-ef ${dotnet_ef_version} may not match EF Core 5.0.x in this solution"
+    echo "      Run: make install-ef  (pins ${RECOMMENDED_DOTNET_EF_VERSION})"
+    echo "      See docs/technology-stack.md and docs/faq.md#when-should-i-run-make-install-ef"
+  fi
 else
   echo "WARN: dotnet-ef not installed (run: make install-ef)"
 fi
