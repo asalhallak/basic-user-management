@@ -2,6 +2,8 @@
 
 Practical commands for everyday work after you have completed [first-time setup](quick-start.md). For architecture and API details, see the [repository README](../README.md).
 
+For short answers on `make build` vs `make ci`, cancelled GitHub Actions runs during rapid pushes, `health` vs `status` vs `verify`, and which Makefile targets to run after `git pull`, see [faq.md — build vs ci](faq.md#what-is-the-difference-between-make-build-and-make-ci), [faq.md — cancelled CI runs](faq.md#why-did-github-actions-cancel-my-ci-run), [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), and [faq.md — setup and tooling](faq.md#setup-and-tooling).
+
 ## Daily development loop
 
 Most days you only need three terminals:
