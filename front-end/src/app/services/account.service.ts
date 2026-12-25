@@ -61,7 +61,10 @@ export class AccountService {
         return this.userSubject.value;
     }
 
-    /** True when the stored session includes a non-empty JWT string. Shared by AuthGuard and JwtInterceptor. */
+    /**
+     * True when the stored session includes a non-empty JWT string (AuthGuard, JwtInterceptor).
+     * Does not decode or validate expiry — the API rejects expired tokens; the UI learns via ErrorInterceptor.
+     */
     public isLoggedIn(): boolean {
         const token = this.userValue?.token;
         return typeof token === 'string' && token.length > 0;

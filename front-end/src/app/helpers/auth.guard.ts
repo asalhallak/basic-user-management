@@ -3,7 +3,12 @@ import { Router, CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot } from
 
 import { AccountService } from '../services';
 
-/** Blocks unauthenticated navigation and redirects to login with `returnUrl`. Requires a non-empty JWT on the stored session. */
+/**
+ * Blocks navigation when there is no stored session and redirects to login with `returnUrl`.
+ * Uses `AccountService.isLoggedIn()`, which checks for a non-empty JWT string only — not the `exp` claim.
+ * Expired tokens may still pass the guard until an API call returns `401`/`403` and `ErrorInterceptor` logs out.
+ * See `docs/faq.md` (session expired) and `docs/client-server-auth.md` (hardening ideas).
+ */
 @Injectable({ providedIn: 'root' })
 export class AuthGuard implements CanActivate {
     constructor(
