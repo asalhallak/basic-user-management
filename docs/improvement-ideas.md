@@ -4,6 +4,8 @@ This sample app intentionally keeps auth, validation, and error handling simple 
 
 For security limitations before any deployment, see [SECURITY.md](../SECURITY.md). For API error details, see [api-errors.md](api-errors.md).
 
+For short answers on login vs user records, default dev credentials, fake-backend removal, register-page `401` responses, deployment safety, and JWT expiry vs route guards, see [faq.md — login vs user record](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined), [faq.md — fake backend](faq.md#should-i-remove-the-fake-backend), [faq.md — register `401`](faq.md#why-does-the-register-page-return-401), [faq.md — deploy safety](faq.md#is-this-project-safe-to-deploy), and [faq.md — session expired](faq.md#why-can-i-open-protected-pages-but-api-calls-fail-with-session-expired).
+
 ## Quick reference
 
 | Area | Current state | Good first step |
@@ -87,7 +89,7 @@ Before exposing this stack beyond `localhost`, work through [SECURITY.md](../SEC
 - [api-errors.md](api-errors.md) — current error statuses and edge cases
 - [code-map.md](code-map.md) — file locations by task
 - [repository-pattern.md](repository-pattern.md) — repository interfaces, UnitOfWork, and CRUD flow
-- [faq.md](faq.md) — auth vs users, `status` vs `verify`, deploy safety
+- [faq.md](faq.md) — [login vs user records](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [deploy safety](faq.md#is-this-project-safe-to-deploy), [fake backend](faq.md#should-i-remove-the-fake-backend), and Makefile smoke-test targets
 - [angular-routing.md](angular-routing.md) — route map, lazy modules, and AuthGuard flow
 - [front-end-modules.md](front-end-modules.md) — AppModule vs lazy feature modules and shared services
 - [account-service.md](account-service.md) — front-end HTTP client, session, and endpoint mapping
