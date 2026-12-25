@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-Short answers to common setup and behavior questions. For step-by-step setup, see [quick-start.md](quick-start.md). For full troubleshooting, see [README — Troubleshooting](../README.md#troubleshooting).
+Short answers to common setup and behavior questions. For step-by-step setup, see [quick-start.md](quick-start.md). For the contributor workflow, build targets, and pull request checklist, see [CONTRIBUTING.md](../CONTRIBUTING.md). For full troubleshooting, see [README — Troubleshooting](../README.md#troubleshooting).
 
 ## Setup and tooling
 
@@ -597,6 +597,7 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 
 ## Related docs
 
+- [CONTRIBUTING.md](../CONTRIBUTING.md) — local workflow, verification commands, and pull request expectations
 - [quick-start.md](quick-start.md) — install, run, verify
 - [manual-testing.md](manual-testing.md) — pre-PR checklist
 - [scripts.md](scripts.md) — shell scripts and Makefile targets
