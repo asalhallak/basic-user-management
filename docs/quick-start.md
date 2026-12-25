@@ -63,6 +63,7 @@ make verify-api      # API only (SKIP_FRONTEND=1)
 | `make test` | Run API and front-end unit tests (after `make build`) |
 | `make lint-frontend` | Run TSLint on the Angular app |
 | `make ci` | Same build steps as GitHub Actions (build + test; no database) |
+| `make clean` | Remove .NET `bin`/`obj` and `front-end/dist` (use before `make build` after branch switches) |
 | `make db-down` | Stop the SQL Server container |
 | `make db-logs` | Follow SQL Server container logs |
 | `make db-reset` | Wipe data and re-apply migrations |
@@ -126,6 +127,7 @@ Angular route guards and JWT interceptors improve UX; the API enforces every req
 | Symptom | Quick fix |
 |---------|-----------|
 | Migration connection error | Run `make migrate` from the repo root (waits for SQL Server **healthy** via `scripts/wait-for-db.sh`). If it still fails, `make db-logs`, wait, and retry `make migrate` |
+| Strange compile or test errors after `git pull` / branch switch | `make clean` then `make build` or `make ci` — see [faq.md — `make clean`](faq.md#when-should-i-run-make-clean) |
 | API unreachable | Run `make health` for a quick check, then confirm `make run-api` is running on port 5000 |
 | Front end cannot reach API | Check `front-end/src/environments/environment.ts` → `apiUrl` |
 | `401` on user endpoints | Log in again; JWT may have expired |
