@@ -2,6 +2,8 @@
 
 Short definitions for terms used across the README, API, Angular app, and scripts. For where to change behavior, see [code-map.md](code-map.md).
 
+For short answers on `userName` vs `loginName`, default dev credentials, login vs user records, health vs `status` vs `verify`, Makefile smoke targets, and fake-backend removal, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — default credentials](faq.md#where-are-the-default-login-credentials-defined), [faq.md — login vs user record](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq.md — health vs status vs verify](faq.md#what-is-the-difference-between-make-health-make-status-and-make-verify), [faq.md — setup and tooling](faq.md#setup-and-tooling), and [faq.md — fake backend](faq.md#should-i-remove-the-fake-backend).
+
 ## Authentication and security
 
 | Term | Meaning in this project |
@@ -100,7 +102,7 @@ Short definitions for terms used across the README, API, Angular app, and script
 ## Related docs
 
 - [solution-structure.md](solution-structure.md) — .NET solution layout, namespaces, and Angular folders
-- [faq.md](faq.md) — common questions about auth, CI, and API quirks
+- [faq.md](faq.md) — [field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [login vs user records](faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), Makefile targets, and smoke-test pitfalls
 - [improvement-ideas.md](improvement-ideas.md) — known gaps and good first contribution tasks
 - [code-map.md](code-map.md) — where to change endpoints, auth, schema, and UI
 - [api-jwt-authentication.md](api-jwt-authentication.md) — API login, token signing, and bearer validation
