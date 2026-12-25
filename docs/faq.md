@@ -601,4 +601,5 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 - [environment-variables.md](environment-variables.md) — configuration reference
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
 - [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution tasks
+- [../AGENTS.md](../AGENTS.md) — guidance for automated and AI-assisted contributors
 - [front-end-models.md](front-end-models.md) — Angular form fields vs API JSON
