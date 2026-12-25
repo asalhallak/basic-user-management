@@ -14,7 +14,7 @@ For short answers on Node.js version alignment with CI, `make check-deps` warnin
 | Node.js | **16** | [`.nvmrc`](../.nvmrc), [`front-end/package.json`](../front-end/package.json) (`engines.node`), CI workflow |
 | npm | Bundled with Node 16 | Used via `npm ci` / `npm install` in `front-end/` |
 | Docker | Required for SQL Server | [docker-compose.yml](../docker-compose.yml) |
-| dotnet-ef | Global tool (latest compatible) | Installed by `make install-ef` |
+| dotnet-ef | Global tool **5.0.17** (EF Core 5 CLI) | `make install-ef` (`DOTNET_EF_VERSION` in the root `Makefile`) |
 
 Verify prerequisites:
 

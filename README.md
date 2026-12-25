@@ -161,7 +161,7 @@ make migrate
 Manual alternative:
 
 ```bash
-dotnet tool install --global dotnet-ef
+make install-ef
 cd UserManagementAPI/UserManagement.DataAccess.EFCore
 dotnet ef database update --startup-project ../UserManagement.API
 ```
@@ -784,7 +784,8 @@ This restores and builds the API, runs API unit tests, then runs `npm ci`, a pro
 | Login works in curl but not in the UI | Stale local storage from an older tutorial run | Clear browser local storage for `http://localhost:4200` and log in again |
 | Register fails with `401` | User endpoints require a JWT | Log in first; register is not a public endpoint (see [Authentication vs user data](#authentication-vs-user-data)) |
 | `docker compose` not found or `make db-up` fails | Legacy `docker-compose` v1 binary only, or Compose plugin missing | Install the **Docker Compose V2** plugin (`docker compose`; used by the Makefile and scripts). The standalone `docker-compose` command is not supported. Run `make check-deps` to verify; see [docs/faq.md](docs/faq.md#why-does-make-db-up-fail-with-docker-compose-not-found) |
-| `dotnet ef` command not found | EF Core CLI tool not installed | Run `make install-ef` or `dotnet tool install --global dotnet-ef` |
+| `dotnet ef` command not found | EF Core CLI tool not installed | Run `make install-ef` (pins **dotnet-ef 5.0.17** for EF Core 5) |
+| `make migrate` fails with EF tooling errors | Global `dotnet-ef` version mismatch | Run `make install-ef` to align with `DOTNET_EF_VERSION` in the `Makefile`; see [docs/faq.md](docs/faq.md#when-should-i-run-make-install-ef) |
 | `npm run build` fails with OpenSSL error on Node 17+ | Angular 11 Webpack incompatibility | Use Node.js 16 (as in CI), or run `make build-frontend` / `make ci` (they call [`scripts/npm-front-end.sh`](scripts/npm-front-end.sh)), or `NODE_OPTIONS=--openssl-legacy-provider npm run build` in `front-end/` |
 | `dotnet test` fails with `libssl.so.1.1` on Ubuntu 22.04+ | .NET Core 3.1 test host requires libssl1.1 | See [docs/ci-and-builds.md](docs/ci-and-builds.md#net-core-31-and-openssl-on-ubuntu) and the install step in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) |
 
