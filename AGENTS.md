@@ -15,6 +15,9 @@ Full-stack sample: ASP.NET Core 3.1 API + Angular 11 SPA + SQL Server (Docker). 
 | Find the right files | [docs/code-map.md](docs/code-map.md) |
 | API behavior and errors | [docs/api-errors.md](docs/api-errors.md), [docs/api-responses.md](docs/api-responses.md) |
 | CI and pre-PR checks | [docs/ci-and-builds.md](docs/ci-and-builds.md), [docs/manual-testing.md](docs/manual-testing.md) |
+| Common setup and workflow questions | [docs/faq.md](docs/faq.md) |
+
+For short answers on Makefile targets (`check-deps`, `install`, `setup`, `ci`, `test-api`), default dev credentials, login vs user records, and whether the sample is safe to deploy, see [docs/faq.md — default credentials](docs/faq.md#where-are-the-default-login-credentials-defined), [faq — login vs user record](docs/faq.md#i-created-a-user--why-cant-i-log-in-with-that-account), [faq — `make ci`](docs/faq.md#when-should-i-run-make-ci), and [faq — deploy safety](docs/faq.md#is-this-project-safe-to-deploy).
 
 ## Commands (repository root)
 
