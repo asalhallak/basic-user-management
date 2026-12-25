@@ -2,6 +2,8 @@
 
 Thank you for improving this sample project. The goal is to keep changes small, well documented, and easy to review.
 
+For short answers on pre-PR checks (`make ci` vs runtime smoke), when to run `make lint-frontend`, cancelled GitHub Actions runs on rapid pushes, and where dev credentials must stay aligned after doc edits, see [docs/faq.md — when to run `make ci`](docs/faq.md#when-should-i-run-make-ci), [faq — `make verify`](docs/faq.md#when-should-i-run-make-verify), [faq — `make lint-frontend`](docs/faq.md#when-should-i-run-make-lint-frontend), [faq — cancelled CI runs](docs/faq.md#why-did-github-actions-cancel-my-ci-run), and [faq — default credentials](docs/faq.md#where-are-the-default-login-credentials-defined).
+
 Formatting and line-ending rules are documented in [docs/coding-standards.md](docs/coding-standards.md) (`.editorconfig` and `.gitattributes`).
 
 ## Before you start
