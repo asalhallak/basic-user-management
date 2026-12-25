@@ -589,6 +589,8 @@ The user list uses the native `window.confirm` dialog before calling `DELETE /ap
 
 ## Security
 
+For vulnerability reporting, the known-limitations table, safe local use, and how to change dev login defaults without breaking CI sync guards, see [SECURITY.md](../SECURITY.md).
+
 ### Is this project safe to deploy?
 
 No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CORS, and HTTP-friendly JWT settings. It is intended for **localhost learning only**. See [SECURITY.md](../SECURITY.md) before exposing it beyond your machine.
@@ -601,5 +603,6 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 - [environment-variables.md](environment-variables.md) — configuration reference
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
 - [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution tasks
+- [SECURITY.md](../SECURITY.md) — sample-app security policy, known limitations, and documentation sync guards
 - [../AGENTS.md](../AGENTS.md) — guidance for automated and AI-assisted contributors
 - [front-end-models.md](front-end-models.md) — Angular form fields vs API JSON
