@@ -572,6 +572,10 @@ When a logged-in session receives `401` or `403`, `ErrorInterceptor` calls `logo
 
 ## API behavior
 
+### Where is AutoMapper configured and when is it used?
+
+Mapping profiles live in `UserManagementAPI/UserManagement.API/Mapper/DomainToResourceMappingProfile.cs`. `Startup` registers AutoMapper via `AddAutoMapper`, and controllers (for example `UsersController`) inject `IMapper` to convert between domain entities (`User`, `Address`) and JSON DTOs (`UserResource`, `AddressResource`) at the HTTP boundary — services and repositories stay on entities only. See [automapper-mapping.md](automapper-mapping.md), [api-request-flow.md](api-request-flow.md), and [code-map.md](code-map.md).
+
 ### What does `GET /api/v1/users/{id}` return for a missing user?
 
 `404 Not Found` with an empty body. The controller checks for a missing record before mapping the result. See [api-errors.md](api-errors.md) for other edge cases.
@@ -606,6 +610,7 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 - [manual-testing.md](manual-testing.md) — pre-PR checklist
 - [scripts.md](scripts.md) — shell scripts and Makefile targets
 - [environment-variables.md](environment-variables.md) — configuration reference
+- [automapper-mapping.md](automapper-mapping.md) — entity ↔ DTO mapping with AutoMapper
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
 - [glossary.md](glossary.md) — JWT, `loginName` vs `userName`, layers, Makefile sync guards, and local-dev commands
 - [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution tasks
