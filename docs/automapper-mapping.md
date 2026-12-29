@@ -2,7 +2,7 @@
 
 How the API translates between domain entities (`User`, `Address`) and JSON DTOs (`UserResource`, `AddressResource`). For DTO class reference and endpoint usage, see [api-resources.md](api-resources.md). For field-level mapping tables, see [domain-model.md](domain-model.md). For where mapping fits in the HTTP pipeline, see [api-request-flow.md](api-request-flow.md).
 
-For short answers on `userName` vs `loginName`, duplicate `loginName` conflicts, validation `400` for whitespace-only DTO fields, and missing-user `404` before outbound mapping, see [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings), and [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user).
+For short answers on where AutoMapper is registered, `userName` vs `loginName`, duplicate `loginName` conflicts, validation `400` for whitespace-only DTO fields, and missing-user `404` before outbound mapping, see [faq.md — AutoMapper](faq.md#where-is-automapper-configured-and-when-is-it-used), [faq.md — field names](faq.md#what-is-the-difference-between-username-loginname-and-username), [faq.md — duplicate `loginName`](faq.md#why-does-creating-a-user-with-a-duplicate-loginname-fail), [faq.md — whitespace validation](faq.md#why-does-login-or-user-createupdate-return-400-for-whitespace-only-strings), and [faq.md — missing user](faq.md#what-does-get-apiv1usersid-return-for-a-missing-user).
 
 ## Why AutoMapper is used
 
