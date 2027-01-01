@@ -106,7 +106,12 @@ make health
 
 # Custom API base URL
 API_URL=http://localhost:5050 ./scripts/health.sh
+
+# Override liveness expectations (must stay aligned with HealthLiveness.cs — see environment-variables.md)
+HEALTH_LIVENESS_HEALTHY_BODY=Healthy HEALTH_LIVENESS_CONTENT_TYPE=text/plain ./scripts/health.sh
 ```
+
+`HEALTH_LIVENESS_UNHEALTHY_BODY` is not asserted on success; `check_api_liveness` uses it to recognize HTTP `503` responses and print a clear failure hint. All three variables are defined in [`defaults.sh`](../scripts/defaults.sh) and documented in [environment-variables.md — Shell script variables](environment-variables.md#shell-script-variables).
 
 ## get-token.sh
 
