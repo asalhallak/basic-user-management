@@ -13,6 +13,10 @@ namespace UserManagementAPI.Services
     {
         private readonly IUnitOfWork _unitOfWork;
 
+        /// <summary>
+        /// Creates the service with a unit-of-work for user persistence.
+        /// </summary>
+        /// <param name="unitOfWork">Coordinates repositories and transaction commits.</param>
         public UsersService(IUnitOfWork unitOfWork)
         {
             _unitOfWork = unitOfWork;

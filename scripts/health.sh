@@ -10,9 +10,10 @@ Call GET /health on the local API and print the response body to stdout.
 Useful for a quick liveness check before longer smoke tests.
 
 Environment variables:
-  API_URL                      Base API URL (default: http://localhost:5000)
-  HEALTH_LIVENESS_HEALTHY_BODY   Expected liveness body on HTTP 200 (default: Healthy)
-  HEALTH_LIVENESS_CONTENT_TYPE   Expected Content-Type prefix (default: text/plain)
+  API_URL                        Base API URL (default: http://localhost:5000)
+  HEALTH_LIVENESS_HEALTHY_BODY     Expected liveness body on HTTP 200 (default: Healthy)
+  HEALTH_LIVENESS_UNHEALTHY_BODY   Recognized body on HTTP 503 when checks fail (default: Unhealthy)
+  HEALTH_LIVENESS_CONTENT_TYPE     Expected Content-Type prefix (default: text/plain)
 
 Exit code 0 when GET /health matches the HEALTH_LIVENESS_* contract; 1 otherwise
 (degraded liveness returns HTTP 503 with body Unhealthy — see docs/api-responses.md#health-liveness).
