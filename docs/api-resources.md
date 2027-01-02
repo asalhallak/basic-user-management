@@ -4,7 +4,7 @@ Request and response shapes for `/api/v1` endpoints. DTO classes live in `UserMa
 
 For example response bodies, see [api-responses.md](api-responses.md). For entity ↔ database mapping, see [domain-model.md](domain-model.md). For AutoMapper usage in controllers, see [automapper-mapping.md](automapper-mapping.md).
 
-For short answers on `userName` (login) vs `loginName` (user records), whitespace-only validation `400`s, and duplicate `loginName` `409`s, see [faq.md — Authentication and users](faq.md#authentication-and-users) and [faq.md — API behavior](faq.md#api-behavior).
+For short answers on where DTO classes live, `userName` (login) vs `loginName` (user records), whitespace-only validation `400`s, and duplicate `loginName` `409`s, see [faq.md — API DTOs](faq.md#where-are-api-request-and-response-dtos-defined), [faq.md — Authentication and users](faq.md#authentication-and-users), and [faq.md — API behavior](faq.md#api-behavior).
 
 ## Overview
 

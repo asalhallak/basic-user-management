@@ -572,6 +572,10 @@ When a logged-in session receives `401` or `403`, `ErrorInterceptor` calls `logo
 
 ## API behavior
 
+### Where are API request and response DTOs defined?
+
+JSON shapes for `/api/v1` live under `UserManagement.API/Resources/` as `Credentials`, `Claims`, `UserResource`, and `AddressResource`. Each public property uses Newtonsoft.Json `[JsonProperty("camelCaseName")]` so wire names stay explicit and stable for the Angular app and [`api-examples.http`](api-examples.http). Controllers accept and return these DTOs; AutoMapper maps domain entities at the HTTP boundary. See [api-resources.md](api-resources.md) for validation attributes and field tables, plus [api-responses.md](api-responses.md) and [domain-model.md](domain-model.md) for example bodies and persistence mapping.
+
 ### Where is AutoMapper configured and when is it used?
 
 Mapping profiles live in `UserManagementAPI/UserManagement.API/Mapper/DomainToResourceMappingProfile.cs`. `Startup` registers AutoMapper via `AddAutoMapper`, and controllers (for example `UsersController`) inject `IMapper` to convert between domain entities (`User`, `Address`) and JSON DTOs (`UserResource`, `AddressResource`) at the HTTP boundary — services and repositories stay on entities only. See [automapper-mapping.md](automapper-mapping.md), [api-request-flow.md](api-request-flow.md), and [code-map.md](code-map.md).
@@ -611,6 +615,7 @@ No, not as-is. It uses hardcoded credentials, a sample JWT secret, permissive CO
 - [scripts.md](scripts.md) — shell scripts and Makefile targets
 - [environment-variables.md](environment-variables.md) — configuration reference
 - [automapper-mapping.md](automapper-mapping.md) — entity ↔ DTO mapping with AutoMapper
+- [api-resources.md](api-resources.md) — DTO classes, validation attributes, and JSON property names
 - [code-map.md](code-map.md) — where to change API, auth, schema, and UI
 - [glossary.md](glossary.md) — JWT, `loginName` vs `userName`, layers, Makefile sync guards, and local-dev commands
 - [improvement-ideas.md](improvement-ideas.md) — intentional gaps and good first contribution tasks
